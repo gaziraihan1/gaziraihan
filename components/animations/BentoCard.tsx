@@ -41,10 +41,10 @@ export function BentoCard({ children, className, accent = 'none' }: BentoCardPro
     <div
       className={cn(
         'group relative overflow-hidden rounded-2xl border border-white/10',
-        'bg-white/[0.04] transition-all duration-200',
+        'bg-white/[0.04] transition-all duration-300',
         'shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]',
-        'hover:-translate-y-0.5 hover:bg-white/[0.05]',
-        'hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_8px_30px_-12px_rgba(0,0,0,0.5)]',
+        'hover:-translate-y-1 hover:bg-white/[0.06]',
+        'hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_16px_40px_-16px_rgba(0,0,0,0.6)]',
         styles.hover,
         className
       )}

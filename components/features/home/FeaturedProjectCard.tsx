@@ -53,9 +53,9 @@ export function FeaturedProjectsCard({ projects }: FeaturedProjectsCardProps) {
             {projects.map((project, index) => (
               <motion.div
                 key={project.id}
-                initial={{ opacity: 0, y: 15 }}
+                initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.05, duration: 0.3 }}
+                transition={{ delay: index * 0.1 }}
                 className="group relative overflow-hidden rounded-lg bg-white/5 border border-white/10 hover:border-white/20 transition-all"
               >
                 <div className="relative h-32 overflow-hidden">

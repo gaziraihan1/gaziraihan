@@ -41,9 +41,9 @@ export function TechStackCard({ skills }: TechStackCardProps) {
               {topSkills.map((skill, index) => (
                 <motion.div
                   key={skill.id}
-                  initial={{ opacity: 0, y: 8 }}
+                  initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.25, delay: index * 0.03 }}
+                  transition={{ duration: 0.3, delay: index * 0.05 }}
                 >
                   <div className="flex items-center justify-between mb-1.5">
                     <span className="text-sm font-medium text-gray-200">{skill.name}</span>
@@ -61,8 +61,8 @@ export function TechStackCard({ skills }: TechStackCardProps) {
                       className="h-full rounded-full bg-linear-to-r from-amber-500/80 to-amber-400"
                       initial={{ width: 0 }}
                       whileInView={{ width: `${skill.proficiency}%` }}
-                      viewport={{ once: true, margin: "-50px" }}
-                      transition={{ duration: 0.6, ease: 'easeOut', delay: index * 0.03 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.8, ease: 'easeOut', delay: index * 0.05 }}
                     />
                   </div>
                 </motion.div>
