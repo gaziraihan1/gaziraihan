@@ -153,7 +153,6 @@ export function BlogTable({ posts }: { posts: BlogPost[] }) {
                             alt={post.title}
                             fill
                             className="object-cover"
-                            fetchpriority='high'
                             loading='lazy'
                           />
                         </div>

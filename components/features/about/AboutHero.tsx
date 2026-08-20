@@ -23,7 +23,6 @@ export function AboutHero() {
               alt="Mohammad Raihan Gazi"
               fill
               className="object-cover"
-              fetchpriority="high"
               loading="eager"
               sizes="(max-width: 768px) 100vw, 50vw"
             />
