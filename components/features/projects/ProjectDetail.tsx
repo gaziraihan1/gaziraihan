@@ -31,7 +31,7 @@ export function ProjectDetail({ project, previousProject, nextProject }: Project
   const status = statusStyles[project.status] ?? { label: project.status, dot: 'bg-gray-500' };
 
   return (
-    <article className="min-h-screen">
+<article className="min-h-screen">
       {/* Back Button */}
       <div className="container mx-auto px-4 py-16">
         <Button variant="ghost" size="sm" asChild className="gap-2">
@@ -72,7 +72,7 @@ export function ProjectDetail({ project, previousProject, nextProject }: Project
             </p>
           </div>
 
-          {/* Meta Info */}
+{/* Meta Info */}
           <div className="flex flex-wrap gap-x-6 gap-y-3 text-sm text-gray-500 mb-8 pb-8 border-b border-white/10">
             <div className="flex items-center gap-2">
               <Calendar className="w-4 h-4 text-amber-400/70" />

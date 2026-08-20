@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useForm, Controller, SubmitHandler } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { Eye, EyeOff, Save, Plus, X, Loader2 } from 'lucide-react';
+import { Eye, EyeOff, Save, Plus, X, Loader2, ArrowUp, ArrowDown, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -88,6 +88,12 @@ export function ProjectForm({ project, availableTags }: ProjectFormProps) {
     project?.metrics?.length ? project.metrics : [{ label: '', value: '' }]
   );
 
+  const [galleryImages, setGalleryImages] = useState<string[]>(
+    project?.images || []
+  );
+  const [newImageUrl, setNewImageUrl] = useState('');
+  const [imageError, setImageError] = useState<string | null>(null);
+
   const {
     register,
     handleSubmit,
@@ -133,6 +139,7 @@ export function ProjectForm({ project, availableTags }: ProjectFormProps) {
         endDate: data.isCurrent ? null : (data.endDate || null),
         isCurrent: data.isCurrent ?? false,
         tags: selectedTags,
+        images: galleryImages,
         metrics: metrics.filter((m) => m.label.trim() && m.value.trim()),
       };
       
@@ -165,6 +172,47 @@ export function ProjectForm({ project, availableTags }: ProjectFormProps) {
         ? prev.filter((t) => t !== tagSlug)
         : [...prev, tagSlug]
     );
+  };
+
+  const validateImageUrl = (url: string): boolean => {
+    try {
+      new URL(url);
+      return true;
+    } catch {
+      return false;
+    }
+  };
+
+  const addGalleryImage = () => {
+    if (!newImageUrl.trim()) return;
+
+    if (!validateImageUrl(newImageUrl)) {
+      setImageError('Please enter a valid image URL');
+      return;
+    }
+
+    if (galleryImages.includes(newImageUrl)) {
+      setImageError('This image is already in the gallery');
+      return;
+    }
+
+    setGalleryImages([...galleryImages, newImageUrl]);
+    setNewImageUrl('');
+    setImageError(null);
+  };
+
+  const removeGalleryImage = (index: number) => {
+    setGalleryImages(galleryImages.filter((_, i) => i !== index));
+  };
+
+  const moveGalleryImage = (index: number, direction: 'up' | 'down') => {
+    const newImages = [...galleryImages];
+    const newIndex = direction === 'up' ? index - 1 : index + 1;
+
+    if (newIndex < 0 || newIndex >= newImages.length) return;
+
+    [newImages[index], newImages[newIndex]] = [newImages[newIndex], newImages[index]];
+    setGalleryImages(newImages);
   };
 
   const addMetric = () => {
@@ -271,6 +319,82 @@ export function ProjectForm({ project, availableTags }: ProjectFormProps) {
                 placeholder="https://github.com/..." 
               />
             </div>
+          </div>
+
+          <div className="space-y-2">
+            <Label className="text-gray-300">Gallery Images</Label>
+
+            <div className="flex gap-2">
+              <Input
+                value={newImageUrl}
+                onChange={(e) => {
+                  setNewImageUrl(e.target.value);
+                  setImageError(null);
+                }}
+                onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), addGalleryImage())}
+                placeholder="https://example.com/image.jpg"
+                className="bg-white/5 border-white/10 text-white flex-1"
+              />
+              <Button type="button" onClick={addGalleryImage} size="sm">
+                <Plus className="w-4 h-4" />
+              </Button>
+            </div>
+            {imageError && <p className="text-sm text-red-400">{imageError}</p>}
+
+            {galleryImages.length > 0 && (
+              <div className="grid grid-cols-3 sm:grid-cols-4 gap-2 mt-3">
+                {galleryImages.map((url, index) => (
+                  <div key={index} className="relative group aspect-square rounded-lg overflow-hidden border border-white/10 bg-white/5">
+                    <Image
+                      src={url}
+                      alt={`Gallery ${index + 1}`}
+                      fill
+                      className="object-cover"
+                      onError={(e) => {
+                        (e.target as HTMLImageElement).style.display = 'none';
+                      }}
+                    />
+                    <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-1">
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="icon"
+                        className="h-7 w-7 text-white hover:bg-white/20"
+                        onClick={() => moveGalleryImage(index, 'up')}
+                        disabled={index === 0}
+                        title="Move up"
+                      >
+                        <ArrowUp className="w-3 h-3" />
+                      </Button>
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="icon"
+                        className="h-7 w-7 text-white hover:bg-white/20"
+                        onClick={() => moveGalleryImage(index, 'down')}
+                        disabled={index === galleryImages.length - 1}
+                        title="Move down"
+                      >
+                        <ArrowDown className="w-3 h-3" />
+                      </Button>
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="icon"
+                        className="h-7 w-7 text-red-400 hover:bg-red-500/20"
+                        onClick={() => removeGalleryImage(index)}
+                        title="Remove image"
+                      >
+                        <Trash2 className="w-3 h-3" />
+                      </Button>
+                    </div>
+                    <div className="absolute top-1 left-1 bg-black/70 text-white text-xs px-1.5 py-0.5 rounded">
+                      {index + 1}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
 
           <div className="space-y-2">

@@ -3,36 +3,22 @@
 
 import { prisma } from '@/lib/prisma';
 import { cachedQuery } from '@/lib/cache';
+import { UsesSkill,UsesHardware, UsesSoftware } from '@/types/uses';
 
-export type UsesSkill = {
-  id: string;
-  name: string;
-  category: string;
-  icon?: string | null;
-  proficiency: number;
-  order: number;
-};
 
-export type UsesItem = {
-  name: string;
-  description?: string;
-  url?: string;
-  image?: string;
-  price?: string;
-  isFavorite?: boolean;
-  category?: string;
-  isPaid?: boolean;
-};
-
+// ✅ Cache configuration
 const USES_CACHE_KEY = 'uses:data';
 const USES_CACHE_TTL = 24 * 60 * 60 * 1000; // 24 hours
 
+// ✅ Fetch all uses data from correct sources
 export async function getUsesData() {
   return cachedQuery(
     USES_CACHE_KEY,
     async () => {
+      console.log('🔍 Fetching uses page data...');
       const fetchStart = Date.now();
       
+      // ✅ 1. Fetch skills from Prisma (NO N+1)
       const skills = await prisma.skill.findMany({
         select: {
           id: true,
@@ -46,6 +32,7 @@ export async function getUsesData() {
         orderBy: [{ category: 'asc' }, { order: 'asc' }],
       }) as UsesSkill[];
       
+      // ✅ Group skills by category
       const skillsByCategory = skills.reduce((acc, skill) => {
         if (!acc[skill.category]) {
           acc[skill.category] = [];
@@ -54,10 +41,42 @@ export async function getUsesData() {
         return acc;
       }, {} as Record<string, UsesSkill[]>);
       
+      // ✅ 2. Fetch hardware from Hardware table (NOT SiteConfig)
+      const hardware = await prisma.hardware.findMany({
+        select: {
+          id: true,
+          name: true,
+          category: true,
+          description: true,
+          imageUrl: true,
+          purchaseUrl: true,
+          price: true,
+          isFavorite: true,
+          order: true,
+        },
+        orderBy: [{ category: 'asc' }, { order: 'asc' }],
+      }) as UsesHardware[];
+      
+      // ✅ 3. Fetch software from Software table (NOT SiteConfig)
+      const software = await prisma.software.findMany({
+        select: {
+          id: true,
+          name: true,
+          category: true,
+          description: true,
+          websiteUrl: true,
+          isPaid: true,
+          isFavorite: true,
+          order: true,
+        },
+        orderBy: [{ category: 'asc' }, { order: 'asc' }],
+      }) as UsesSoftware[];
+      
+      // ✅ 4. Fetch workflow/learning from SiteConfig (still JSON)
       const configEntries = await prisma.siteConfig.findMany({
         where: {
           key: {
-            in: ['uses_hardware', 'uses_software', 'uses_workflow', 'uses_learning'],
+            in: ['uses_workflow', 'uses_learning'],
           },
         },
         select: { key: true, value: true },
@@ -68,11 +87,12 @@ export async function getUsesData() {
       );
       
       const fetchTime = Date.now() - fetchStart;
+      console.log(`✅ Fetched uses data in ${fetchTime}ms`);
       
       return {
         skillsByCategory,
-        hardware: configMap.uses_hardware || [],
-        software: configMap.uses_software || [],
+        hardware, // ✅ From Hardware table
+        software, // ✅ From Software table
         workflow: configMap.uses_workflow || [],
         learning: configMap.uses_learning || [],
       };

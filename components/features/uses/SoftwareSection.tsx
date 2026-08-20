@@ -1,14 +1,13 @@
-// components/features/uses/SoftwareSection.tsx
 'use client';
 
 import { motion } from 'framer-motion';
 import { Code, Globe, Terminal, Palette, FileText, ExternalLink, Star } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { UsesItem } from '@/actions/uses';
+import { UsesSoftware } from '@/types/uses';
 
 interface SoftwareSectionProps {
-  software: UsesItem[];
+  software: UsesSoftware[]; // ✅ Use correct type
 }
 
 const softwareIcons: Record<string, React.ReactNode> = {
@@ -28,7 +27,7 @@ export function SoftwareSection({ software }: SoftwareSectionProps) {
     if (!acc[category]) acc[category] = [];
     acc[category].push(item);
     return acc;
-  }, {} as Record<string, UsesItem[]>);
+  }, {} as Record<string, UsesSoftware[]>);
 
   return (
     <motion.section
@@ -54,7 +53,7 @@ export function SoftwareSection({ software }: SoftwareSectionProps) {
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {items.map((item, index) => (
                 <motion.div
-                  key={item.name}
+                  key={item.id} // ✅ Use item.id
                   initial={{ opacity: 0, x: -20 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
@@ -84,15 +83,14 @@ export function SoftwareSection({ software }: SoftwareSectionProps) {
                       </div>
                     </div>
                     
-                    {/* Link */}
-                    {item.url && (
+                    {item.websiteUrl && (
                       <Button
                         variant="ghost"
                         size="icon"
                         className="shrink-0"
                         asChild
                       >
-                        <a href={item.url} target="_blank" rel="noopener noreferrer">
+                        <a href={item.websiteUrl} target="_blank" rel="noopener noreferrer">
                           <ExternalLink className="w-4 h-4" />
                         </a>
                       </Button>

@@ -35,7 +35,6 @@ export function AdminLoginForm() {
       if (result?.error) {
         setError('Invalid email or password');
       } else if (result?.ok) {
-        // which then redirects to /admin automatically
         const callbackUrl = searchParams.get('callbackUrl') || '/admin';
         router.replace(callbackUrl);
         router.refresh();

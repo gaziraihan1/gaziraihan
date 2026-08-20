@@ -1,4 +1,3 @@
-// components/features/projects/project-filters.tsx
 'use client';
 
 import { useState, useRef, useCallback, useEffect } from 'react';
@@ -9,8 +8,6 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { ProjectTag } from '@/types/project';
-
-
 
 interface ProjectFiltersProps {
   tags: ProjectTag[];
@@ -194,7 +191,6 @@ export function ProjectFilters({
       role="search"
       aria-label="Project filters"
     >
-      {/* Search Bar */}
       <form onSubmit={handleSearch} className="relative" role="search">
         <Search 
           className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500 pointer-events-none" 
@@ -224,7 +220,6 @@ export function ProjectFilters({
         )}
       </form>
 
-      {/* Filter Toggle (Mobile) */}
       <div className="flex items-center justify-between md:hidden">
         <Button
           variant="outline"
@@ -254,7 +249,6 @@ export function ProjectFilters({
         )}
       </div>
 
-      {/* Filters Content */}
       <AnimatePresence>
         {(isFilterOpen || typeof window === 'undefined' || window.innerWidth >= 768) && (
           <motion.div
@@ -301,7 +295,6 @@ export function ProjectFilters({
                 </div>
               </div>
 
-              {/* Tags */}
               <div>
                 <p className="text-xs text-gray-500 mb-2" id="tags-label">Technologies</p>
                 <div 
@@ -333,7 +326,6 @@ export function ProjectFilters({
                 </div>
               </div>
 
-              {/* Active Filters */}
               <AnimatePresence>
                 {hasActiveFilters && (
                   <motion.div

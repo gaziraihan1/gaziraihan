@@ -1,4 +1,3 @@
-// components/features/uses/UsesHero.tsx
 'use client';
 
 import { motion } from 'framer-motion';
@@ -14,7 +13,7 @@ export function UsesHero() {
     >
       <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-sm">
         <Sparkles className="w-4 h-4" />
-        Kept up to date
+        Updated January 2026
       </div>
       
       <h1 className="text-4xl md:text-5xl font-bold text-white leading-tight">
@@ -22,8 +21,8 @@ export function UsesHero() {
       </h1>
       
       <p className="text-xl text-gray-400 max-w-2xl mx-auto">
-        The hardware, software, and workflows I actually use day to day — not a
-        wish list. If something on this page stopped being useful, it gets replaced.
+        A curated list of the hardware, software, and workflows that power my development process 
+        and help me ship quality products.
       </p>
       
       {/* Quick Stats */}
