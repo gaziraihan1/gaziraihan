@@ -23,6 +23,36 @@ const nextConfig = {
   typescript: {
     ignoreBuildErrors: false,
   },
+  // Optimize production builds
+  productionBrowserSourceMaps: false,
+  // Headers for better caching and performance
+  async headers() {
+    return [
+      {
+        source: '/:all*(svg|jpg|jpeg|png|gif|webp|avif)',
+        locale: false,
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=31536000, immutable',
+          },
+        ],
+      },
+      {
+        source: '/static/:path*',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=31536000, immutable',
+          },
+        ],
+      },
+    ];
+  },
+  // Redirects for better performance
+  async redirects() {
+    return [];
+  },
 };
 
 module.exports = nextConfig;

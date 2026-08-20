@@ -54,9 +54,9 @@ interface StatRowProps {
 function StatRow({ icon, label, value, title, delay }: StatRowProps) {
   return (
     <motion.div
-      initial={{ opacity: 0, x: -20 }}
+      initial={{ opacity: 0, x: -15 }}
       animate={{ opacity: 1, x: 0 }}
-      transition={{ delay, duration: 0.3 }}
+      transition={{ delay: delay * 0.7, duration: 0.25 }}
       className="flex items-center justify-between group"
     >
       <div className="flex items-center gap-2 text-gray-400 group-hover:text-gray-300 transition-colors">
@@ -189,7 +189,7 @@ export function GitHubStatsCard({ initialStats }: GitHubStatsCardProps) {
                 <motion.div
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
-                  transition={{ delay: 0.4 }}
+                  transition={{ delay: 0.3, duration: 0.3 }}
                   className="pt-4 mt-4 border-t border-white/10"
                 >
                   <p className="text-xs text-gray-500 mb-2">Top Repos</p>

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { BrandLoader } from './BrandLoader';
 
@@ -14,6 +14,15 @@ export function PageTransitionLoader() {
 
 function TransitionOverlay() {
   const [done, setDone] = useState(false);
+
+  useEffect(() => {
+    // Force removal after animation completes to prevent hanging
+    const timer = setTimeout(() => {
+      setDone(true);
+    }, 700); // Match animation duration
+
+    return () => clearTimeout(timer);
+  }, []);
 
   if (done) return null;
 

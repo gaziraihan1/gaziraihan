@@ -35,9 +35,9 @@ export function ExperienceCard({ experience }: ExperienceCardProps) {
             {experience.map((job, index) => (
               <motion.div
                 key={job.id}
-                initial={{ opacity: 0, x: -20 }}
+                initial={{ opacity: 0, x: -15 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: index * 0.1 }}
+                transition={{ delay: index * 0.05, duration: 0.3 }}
                 className="relative pl-6 border-l-2 border-amber-400/20"
               >
                 <div className="absolute -left-1.25 top-0 w-2.5 h-2.5 rounded-full bg-amber-400" />
