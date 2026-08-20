@@ -2,7 +2,7 @@ import { Suspense } from 'react';
 import { Metadata } from 'next';
 import { siteConfig } from '@/config/site';
 import { prisma } from '@/lib/prisma';
-import { cachedQuery } from '@/lib/cache'; // ✅ Import cache utilities
+import { cachedQuery } from '@/lib/cache';
 import { ProjectsHeader } from '@/components/features/projects/ProjectsHeader';
 import { ProjectFilters } from '@/components/features/projects/ProjectFilters';
 import { EmptyState } from '@/components/ui/emptyState';
@@ -39,8 +39,6 @@ async function getFilterOptions() {
   return cachedQuery(
     FILTER_CACHE_KEY,
     async () => {
-      console.log('🔍 Fetching project filter options from database...');
-      
       const [tags, categories] = await Promise.all([
         prisma.tag.findMany({
           select: { id: true, name: true, slug: true, color: true },
@@ -77,15 +75,11 @@ async function getProjects({
   tag?: string;
   category?: string;
 }) {
-  const totalStart = Date.now()
   const cacheKey = `projects:page=${page}:limit=${limit}:search=${search || ''}:tag=${tag || ''}:category=${category || ''}`;
   
   return cachedQuery(
     cacheKey,
     async () => {
-      console.log(`🔍 Fetching projects from database (page ${page})...`);
-      const queryStart = Date.now();
-      
       const skip = (page - 1) * limit;
 
       const where: any = {
@@ -139,11 +133,6 @@ async function getProjects({
         prisma.project.count({ where }),
       ]);
 
-      const queryTime = Date.now() - queryStart;
-      console.log(`✅ Fetched ${projects.length} projects in ${queryTime}ms (total: ${totalCount})`);
-        console.log(`⏱️ Total getProjects: ${Date.now() - totalStart}ms`);
-
-
       return {
         projects,
         pagination: {
@@ -171,8 +160,6 @@ interface ProjectsPageProps {
 export default async function ProjectsPage({ searchParams }: ProjectsPageProps) {
   const params = await searchParams;
   const page = parseInt(params.page || '1');
-  
-  console.log(`🚀 Rendering projects page (page ${page}, search: ${params.search}, tag: ${params.tag}, category: ${params.category})`);
 
   const [filterOptions, { projects, pagination }] = await Promise.all([
     getFilterOptions(),

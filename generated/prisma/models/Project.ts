@@ -46,6 +46,9 @@ export type ProjectMinAggregateOutputType = {
   repoUrl: string | null
   featured: boolean | null
   order: number | null
+  startDate: Date | null
+  endDate: Date | null
+  isCurrent: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -62,6 +65,9 @@ export type ProjectMaxAggregateOutputType = {
   repoUrl: string | null
   featured: boolean | null
   order: number | null
+  startDate: Date | null
+  endDate: Date | null
+  isCurrent: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -79,6 +85,9 @@ export type ProjectCountAggregateOutputType = {
   repoUrl: number
   featured: number
   order: number
+  startDate: number
+  endDate: number
+  isCurrent: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -105,6 +114,9 @@ export type ProjectMinAggregateInputType = {
   repoUrl?: true
   featured?: true
   order?: true
+  startDate?: true
+  endDate?: true
+  isCurrent?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -121,6 +133,9 @@ export type ProjectMaxAggregateInputType = {
   repoUrl?: true
   featured?: true
   order?: true
+  startDate?: true
+  endDate?: true
+  isCurrent?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -138,6 +153,9 @@ export type ProjectCountAggregateInputType = {
   repoUrl?: true
   featured?: true
   order?: true
+  startDate?: true
+  endDate?: true
+  isCurrent?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -242,6 +260,9 @@ export type ProjectGroupByOutputType = {
   repoUrl: string | null
   featured: boolean
   order: number
+  startDate: Date | null
+  endDate: Date | null
+  isCurrent: boolean
   createdAt: Date
   updatedAt: Date
   _count: ProjectCountAggregateOutputType | null
@@ -282,6 +303,9 @@ export type ProjectWhereInput = {
   repoUrl?: Prisma.StringNullableFilter<"Project"> | string | null
   featured?: Prisma.BoolFilter<"Project"> | boolean
   order?: Prisma.IntFilter<"Project"> | number
+  startDate?: Prisma.DateTimeNullableFilter<"Project"> | Date | string | null
+  endDate?: Prisma.DateTimeNullableFilter<"Project"> | Date | string | null
+  isCurrent?: Prisma.BoolFilter<"Project"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Project"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Project"> | Date | string
   tags?: Prisma.TagListRelationFilter
@@ -301,6 +325,9 @@ export type ProjectOrderByWithRelationInput = {
   repoUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   featured?: Prisma.SortOrder
   order?: Prisma.SortOrder
+  startDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  endDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  isCurrent?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   tags?: Prisma.TagOrderByRelationAggregateInput
@@ -323,6 +350,9 @@ export type ProjectWhereUniqueInput = Prisma.AtLeast<{
   repoUrl?: Prisma.StringNullableFilter<"Project"> | string | null
   featured?: Prisma.BoolFilter<"Project"> | boolean
   order?: Prisma.IntFilter<"Project"> | number
+  startDate?: Prisma.DateTimeNullableFilter<"Project"> | Date | string | null
+  endDate?: Prisma.DateTimeNullableFilter<"Project"> | Date | string | null
+  isCurrent?: Prisma.BoolFilter<"Project"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Project"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Project"> | Date | string
   tags?: Prisma.TagListRelationFilter
@@ -342,6 +372,9 @@ export type ProjectOrderByWithAggregationInput = {
   repoUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   featured?: Prisma.SortOrder
   order?: Prisma.SortOrder
+  startDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  endDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  isCurrent?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.ProjectCountOrderByAggregateInput
@@ -367,6 +400,9 @@ export type ProjectScalarWhereWithAggregatesInput = {
   repoUrl?: Prisma.StringNullableWithAggregatesFilter<"Project"> | string | null
   featured?: Prisma.BoolWithAggregatesFilter<"Project"> | boolean
   order?: Prisma.IntWithAggregatesFilter<"Project"> | number
+  startDate?: Prisma.DateTimeNullableWithAggregatesFilter<"Project"> | Date | string | null
+  endDate?: Prisma.DateTimeNullableWithAggregatesFilter<"Project"> | Date | string | null
+  isCurrent?: Prisma.BoolWithAggregatesFilter<"Project"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Project"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Project"> | Date | string
 }
@@ -384,6 +420,9 @@ export type ProjectCreateInput = {
   repoUrl?: string | null
   featured?: boolean
   order?: number
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  isCurrent?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   tags?: Prisma.TagCreateNestedManyWithoutProjectsInput
@@ -403,6 +442,9 @@ export type ProjectUncheckedCreateInput = {
   repoUrl?: string | null
   featured?: boolean
   order?: number
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  isCurrent?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   tags?: Prisma.TagUncheckedCreateNestedManyWithoutProjectsInput
@@ -422,6 +464,9 @@ export type ProjectUpdateInput = {
   repoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   order?: Prisma.IntFieldUpdateOperationsInput | number
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isCurrent?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tags?: Prisma.TagUpdateManyWithoutProjectsNestedInput
@@ -441,6 +486,9 @@ export type ProjectUncheckedUpdateInput = {
   repoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   order?: Prisma.IntFieldUpdateOperationsInput | number
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isCurrent?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tags?: Prisma.TagUncheckedUpdateManyWithoutProjectsNestedInput
@@ -460,6 +508,9 @@ export type ProjectCreateManyInput = {
   repoUrl?: string | null
   featured?: boolean
   order?: number
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  isCurrent?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -477,6 +528,9 @@ export type ProjectUpdateManyMutationInput = {
   repoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   order?: Prisma.IntFieldUpdateOperationsInput | number
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isCurrent?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -494,6 +548,9 @@ export type ProjectUncheckedUpdateManyInput = {
   repoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   order?: Prisma.IntFieldUpdateOperationsInput | number
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isCurrent?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -511,6 +568,9 @@ export type ProjectCountOrderByAggregateInput = {
   repoUrl?: Prisma.SortOrder
   featured?: Prisma.SortOrder
   order?: Prisma.SortOrder
+  startDate?: Prisma.SortOrder
+  endDate?: Prisma.SortOrder
+  isCurrent?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -531,6 +591,9 @@ export type ProjectMaxOrderByAggregateInput = {
   repoUrl?: Prisma.SortOrder
   featured?: Prisma.SortOrder
   order?: Prisma.SortOrder
+  startDate?: Prisma.SortOrder
+  endDate?: Prisma.SortOrder
+  isCurrent?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -547,6 +610,9 @@ export type ProjectMinOrderByAggregateInput = {
   repoUrl?: Prisma.SortOrder
   featured?: Prisma.SortOrder
   order?: Prisma.SortOrder
+  startDate?: Prisma.SortOrder
+  endDate?: Prisma.SortOrder
+  isCurrent?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -648,6 +714,9 @@ export type ProjectCreateWithoutMetricsInput = {
   repoUrl?: string | null
   featured?: boolean
   order?: number
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  isCurrent?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   tags?: Prisma.TagCreateNestedManyWithoutProjectsInput
@@ -666,6 +735,9 @@ export type ProjectUncheckedCreateWithoutMetricsInput = {
   repoUrl?: string | null
   featured?: boolean
   order?: number
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  isCurrent?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   tags?: Prisma.TagUncheckedCreateNestedManyWithoutProjectsInput
@@ -700,6 +772,9 @@ export type ProjectUpdateWithoutMetricsInput = {
   repoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   order?: Prisma.IntFieldUpdateOperationsInput | number
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isCurrent?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tags?: Prisma.TagUpdateManyWithoutProjectsNestedInput
@@ -718,6 +793,9 @@ export type ProjectUncheckedUpdateWithoutMetricsInput = {
   repoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   order?: Prisma.IntFieldUpdateOperationsInput | number
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isCurrent?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tags?: Prisma.TagUncheckedUpdateManyWithoutProjectsNestedInput
@@ -736,6 +814,9 @@ export type ProjectCreateWithoutTagsInput = {
   repoUrl?: string | null
   featured?: boolean
   order?: number
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  isCurrent?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   metrics?: Prisma.ProjectMetricCreateNestedManyWithoutProjectInput
@@ -754,6 +835,9 @@ export type ProjectUncheckedCreateWithoutTagsInput = {
   repoUrl?: string | null
   featured?: boolean
   order?: number
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  isCurrent?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   metrics?: Prisma.ProjectMetricUncheckedCreateNestedManyWithoutProjectInput
@@ -796,6 +880,9 @@ export type ProjectScalarWhereInput = {
   repoUrl?: Prisma.StringNullableFilter<"Project"> | string | null
   featured?: Prisma.BoolFilter<"Project"> | boolean
   order?: Prisma.IntFilter<"Project"> | number
+  startDate?: Prisma.DateTimeNullableFilter<"Project"> | Date | string | null
+  endDate?: Prisma.DateTimeNullableFilter<"Project"> | Date | string | null
+  isCurrent?: Prisma.BoolFilter<"Project"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Project"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Project"> | Date | string
 }
@@ -813,6 +900,9 @@ export type ProjectUpdateWithoutTagsInput = {
   repoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   order?: Prisma.IntFieldUpdateOperationsInput | number
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isCurrent?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   metrics?: Prisma.ProjectMetricUpdateManyWithoutProjectNestedInput
@@ -831,6 +921,9 @@ export type ProjectUncheckedUpdateWithoutTagsInput = {
   repoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   order?: Prisma.IntFieldUpdateOperationsInput | number
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isCurrent?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   metrics?: Prisma.ProjectMetricUncheckedUpdateManyWithoutProjectNestedInput
@@ -849,6 +942,9 @@ export type ProjectUncheckedUpdateManyWithoutTagsInput = {
   repoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   order?: Prisma.IntFieldUpdateOperationsInput | number
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isCurrent?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -906,6 +1002,9 @@ export type ProjectSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   repoUrl?: boolean
   featured?: boolean
   order?: boolean
+  startDate?: boolean
+  endDate?: boolean
+  isCurrent?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   tags?: boolean | Prisma.Project$tagsArgs<ExtArgs>
@@ -926,6 +1025,9 @@ export type ProjectSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   repoUrl?: boolean
   featured?: boolean
   order?: boolean
+  startDate?: boolean
+  endDate?: boolean
+  isCurrent?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["project"]>
@@ -943,6 +1045,9 @@ export type ProjectSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   repoUrl?: boolean
   featured?: boolean
   order?: boolean
+  startDate?: boolean
+  endDate?: boolean
+  isCurrent?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["project"]>
@@ -960,11 +1065,14 @@ export type ProjectSelectScalar = {
   repoUrl?: boolean
   featured?: boolean
   order?: boolean
+  startDate?: boolean
+  endDate?: boolean
+  isCurrent?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ProjectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "slug" | "summary" | "description" | "status" | "thumbnail" | "images" | "demoUrl" | "repoUrl" | "featured" | "order" | "createdAt" | "updatedAt", ExtArgs["result"]["project"]>
+export type ProjectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "slug" | "summary" | "description" | "status" | "thumbnail" | "images" | "demoUrl" | "repoUrl" | "featured" | "order" | "startDate" | "endDate" | "isCurrent" | "createdAt" | "updatedAt", ExtArgs["result"]["project"]>
 export type ProjectInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tags?: boolean | Prisma.Project$tagsArgs<ExtArgs>
   metrics?: boolean | Prisma.Project$metricsArgs<ExtArgs>
@@ -992,6 +1100,9 @@ export type $ProjectPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     repoUrl: string | null
     featured: boolean
     order: number
+    startDate: Date | null
+    endDate: Date | null
+    isCurrent: boolean
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["project"]>
@@ -1431,6 +1542,9 @@ export interface ProjectFieldRefs {
   readonly repoUrl: Prisma.FieldRef<"Project", 'String'>
   readonly featured: Prisma.FieldRef<"Project", 'Boolean'>
   readonly order: Prisma.FieldRef<"Project", 'Int'>
+  readonly startDate: Prisma.FieldRef<"Project", 'DateTime'>
+  readonly endDate: Prisma.FieldRef<"Project", 'DateTime'>
+  readonly isCurrent: Prisma.FieldRef<"Project", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"Project", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Project", 'DateTime'>
 }

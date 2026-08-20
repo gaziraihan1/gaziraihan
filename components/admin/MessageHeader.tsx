@@ -40,7 +40,7 @@ export function MessagesHeader({
   };
   
   const handleRefresh = () => {
-    router.refresh(); // ✅ Force fresh data from server
+    router.refresh();
   };
   
   return (

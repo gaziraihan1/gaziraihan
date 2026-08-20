@@ -54,47 +54,56 @@ export function BlogPagination({ pagination, currentParams }: BlogPaginationProp
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
-      className="mt-12 flex items-center justify-center gap-2"
+      className="mt-12 flex flex-col items-center gap-4"
     >
-      <Button
-        variant="outline"
-        size="icon"
-        disabled={!pagination.hasPrevPage}
-        onClick={() => router.push(createPageURL(pagination.currentPage - 1))}
-        className="disabled:opacity-50"
-      >
-        <ChevronLeft className="w-4 h-4" />
-      </Button>
+      <p className="text-xs text-gray-500">
+        Page {pagination.currentPage} of {pagination.totalPages}
+      </p>
+      <div className="flex items-center gap-2">
+        <Button
+          variant="outline"
+          size="icon"
+          disabled={!pagination.hasPrevPage}
+          onClick={() => router.push(createPageURL(pagination.currentPage - 1))}
+          className="disabled:opacity-50"
+          aria-label="Previous page"
+        >
+          <ChevronLeft className="w-4 h-4" />
+        </Button>
 
-      <div className="flex items-center gap-1">
-        {getPageNumbers().map((page, index) =>
-          page === '...' ? (
-            <span key={index} className="px-3 text-gray-500">
-              ...
-            </span>
-          ) : (
-            <Button
-              key={index}
-              variant={pagination.currentPage === page ? 'default' : 'outline'}
-              size="sm"
-              onClick={() => router.push(createPageURL(page as number))}
-              className="w-10 h-10 p-0"
-            >
-              {page}
-            </Button>
-          )
-        )}
+        <div className="flex items-center gap-1">
+          {getPageNumbers().map((page, index) =>
+            page === '...' ? (
+              <span key={index} className="px-3 text-gray-500">
+                ...
+              </span>
+            ) : (
+              <Button
+                key={index}
+                variant={pagination.currentPage === page ? 'default' : 'outline'}
+                size="sm"
+                onClick={() => router.push(createPageURL(page as number))}
+                className="w-10 h-10 p-0"
+                aria-label={`Go to page ${page}`}
+                aria-current={pagination.currentPage === page ? 'page' : undefined}
+              >
+                {page}
+              </Button>
+            )
+          )}
+        </div>
+
+        <Button
+          variant="outline"
+          size="icon"
+          disabled={!pagination.hasNextPage}
+          onClick={() => router.push(createPageURL(pagination.currentPage + 1))}
+          className="disabled:opacity-50"
+          aria-label="Next page"
+        >
+          <ChevronRight className="w-4 h-4" />
+        </Button>
       </div>
-
-      <Button
-        variant="outline"
-        size="icon"
-        disabled={!pagination.hasNextPage}
-        onClick={() => router.push(createPageURL(pagination.currentPage + 1))}
-        className="disabled:opacity-50"
-      >
-        <ChevronRight className="w-4 h-4" />
-      </Button>
     </motion.div>
   );
 }

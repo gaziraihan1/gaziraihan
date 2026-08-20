@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { Star, GitFork, Code, ExternalLink, RefreshCw } from 'lucide-react';
 import { BentoCard } from '@/components/animations/BentoCard';
 import { Skeleton } from '@/components/ui/skeleton';
+import { CardSectionHeader } from '@/components/features/home/CardSectionHeader';
 import Link from 'next/link';
 import { FaGithub } from 'react-icons/fa';
 
@@ -22,9 +23,8 @@ export interface GitHubStats {
 }
 
 interface GitHubStatsCardProps {
-  initialStats?: GitHubStats | null; 
+  initialStats?: GitHubStats | null;
 }
-
 
 const FALLBACK_STATS: GitHubStats = {
   followers: 0,
@@ -34,7 +34,6 @@ const FALLBACK_STATS: GitHubStats = {
 };
 
 const USERNAME = process.env.NEXT_PUBLIC_GITHUB_USERNAME ?? 'gaziraihan1';
-
 
 function formatNumber(num: number | undefined | null): string {
   const safeNum = Number(num);
@@ -71,7 +70,6 @@ function StatRow({ icon, label, value, title, delay }: StatRowProps) {
   );
 }
 
-
 export function GitHubStatsCard({ initialStats }: GitHubStatsCardProps) {
   const [stats, setStats] = useState<GitHubStats | null>(initialStats ?? null);
   const [loading, setLoading] = useState(!initialStats);
@@ -95,7 +93,6 @@ export function GitHubStatsCard({ initialStats }: GitHubStatsCardProps) {
 
       const data: GitHubStats = await res.json();
       setStats(data);
-
     } catch (err) {
       if (err instanceof Error) {
         if (err.name === 'AbortError') {
@@ -119,26 +116,26 @@ export function GitHubStatsCard({ initialStats }: GitHubStatsCardProps) {
 
   return (
     <div className="md:col-span-1 md:row-span-1">
-      <BentoCard gradientColor="indigo" className="h-full">
+      <BentoCard accent="orange" className="h-full">
         <div className="flex flex-col h-full">
-
-          <div className="flex items-center justify-between mb-6">
-            <div className="flex items-center gap-2">
-              <FaGithub className="w-5 h-5 text-indigo-400" />
-              <h3 className="text-lg font-semibold text-white">GitHub</h3>
-            </div>
-            {error && (
-              <button
-                onClick={fetchStats}
-                disabled={loading}
-                aria-label="Retry loading GitHub stats"
-                className="text-xs text-indigo-400 hover:text-indigo-300 transition-colors flex items-center gap-1 disabled:opacity-50"
-              >
-                <RefreshCw className={`w-3 h-3 ${loading ? 'animate-spin' : ''}`} />
-                Retry
-              </button>
-            )}
-          </div>
+          <CardSectionHeader
+            icon={<FaGithub className="w-4 h-4" />}
+            title="GitHub"
+            accent="orange"
+            right={
+              error ? (
+                <button
+                  onClick={fetchStats}
+                  disabled={loading}
+                  aria-label="Retry loading GitHub stats"
+                  className="text-xs text-amber-300/90 hover:text-amber-200 transition-colors flex items-center gap-1 disabled:opacity-50"
+                >
+                  <RefreshCw className={`w-3 h-3 ${loading ? 'animate-spin' : ''}`} />
+                  Retry
+                </button>
+              ) : undefined
+            }
+          />
 
           {loading && (
             <div className="flex-1 space-y-4">
@@ -203,14 +200,14 @@ export function GitHubStatsCard({ initialStats }: GitHubStatsCardProps) {
                         href={repo.url || '#'}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="block text-xs text-gray-400 hover:text-indigo-400 transition-colors truncate"
+                        className="block text-xs text-gray-400 hover:text-amber-300 transition-colors truncate"
                         title={repo.description ?? repo.name}
                       >
                         <span className="font-medium text-white">{repo.name}</span>
                         {repo.language && (
                           <span className="text-gray-500"> · {repo.language}</span>
                         )}
-                        <span className="text-indigo-400"> ★ {formatNumber(repo.stars)}</span>
+                        <span className="text-amber-400"> ★ {formatNumber(repo.stars)}</span>
                       </Link>
                     ))}
                   </div>
@@ -224,13 +221,12 @@ export function GitHubStatsCard({ initialStats }: GitHubStatsCardProps) {
               href={`https://github.com/${USERNAME}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-xs text-indigo-400 hover:text-indigo-300 transition-colors flex items-center gap-1 group"
+              className="text-xs font-medium text-amber-300/90 hover:text-amber-200 transition-colors flex items-center gap-1 group"
             >
               View Profile
               <ExternalLink className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
             </Link>
           </div>
-
         </div>
       </BentoCard>
     </div>

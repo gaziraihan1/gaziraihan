@@ -12,7 +12,7 @@ import { BlogSkeleton } from '@/components/features/blog/BlogSkeleton';
 
 export const metadata: Metadata = {
   title: 'Blog',
-  description: 'Technical articles, tutorials, and insights on web development, UI/UX design, and Web Development.',
+  description: 'Technical articles and notes on web development, React, Next.js, and UI design.',
   openGraph: {
     title: `Blog | ${siteConfig.name}`,
     description: 'Technical articles and insights on web development.',
@@ -28,18 +28,16 @@ export const metadata: Metadata = {
     images: [siteConfig.ogImage],
   },
 };
-export const revalidate = 3600; // 1 hour
+export const revalidate = 3600;
 
 
 const FILTER_CACHE_KEY = 'blog:filters';
-const FILTER_CACHE_TTL = 24 * 60 * 60 * 1000; // 24 hours
+const FILTER_CACHE_TTL = 24 * 60 * 60 * 1000;
 
 async function getFilterOptions() {
   return cachedQuery(
     FILTER_CACHE_KEY,
     async () => {
-      console.log('🔍 Fetching filter options from database...');
-      
       const tags = await prisma.tag.findMany({
         select: { 
           id: true, 
@@ -56,7 +54,7 @@ async function getFilterOptions() {
   );
 }
 
-const BLOG_CACHE_TTL = 60 * 60 * 1000; // 1 hour
+const BLOG_CACHE_TTL = 60 * 60 * 1000;
 
 async function getBlogPosts({
   page = 1,
@@ -69,14 +67,11 @@ async function getBlogPosts({
   search?: string;
   tag?: string;
 }) {
-  const queryStart = Date.now()
   const cacheKey = `blog:posts:page=${page}:limit=${limit}:search=${search || ''}:tag=${tag || ''}`;
   
   return cachedQuery(
     cacheKey,
     async () => {
-      console.log(`🔍 Fetching blog posts from database (page ${page})...`);
-      
       const skip = (page - 1) * limit;
 
       const where: any = {
@@ -123,10 +118,6 @@ async function getBlogPosts({
         prisma.blogPost.count({ where }),
       ]);
 
-      console.log(`✅ Fetched ${posts.length} posts, total: ${totalCount}`);
-      const queryEnd = Date.now();
-      console.log(`Database query took ${queryEnd - queryStart}ms`)
-
       return {
         posts,
         pagination: {
@@ -153,8 +144,6 @@ interface BlogPageProps {
 export default async function BlogPage({ searchParams }: BlogPageProps) {
   const params = await searchParams;
   const page = parseInt(params.page || '1');
-  
-  console.log(`🚀 Rendering blog page (page ${page}, search: ${params.search}, tag: ${params.tag})`);
 
   const [filterOptions, { posts, pagination }] = await Promise.all([
     getFilterOptions(),
@@ -164,7 +153,6 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
       tag: params.tag,
     }),
   ]);
-
 
   return (
     <div className="container mx-auto px-4 py-20">
@@ -195,34 +183,6 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
           </>
         )}
       </Suspense>
-
-      <NewsletterSignup />
-    </div>
-  );
-}
-
-function NewsletterSignup() {
-  return (
-    <div className="mt-20 bg-linear-to-br from-indigo-500/10 via-purple-500/10 to-cyan-500/10 border border-white/10 rounded-3xl p-8 md:p-12 text-center">
-      <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">
-        Subscribe to My Newsletter
-      </h2>
-      <p className="text-gray-400 mb-6 max-w-xl mx-auto">
-        Get notified when I publish new articles. No spam, unsubscribe anytime.
-      </p>
-      <form className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
-        <input
-          type="email"
-          placeholder="your@email.com"
-          className="flex-1 px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-        />
-        <button
-          type="submit"
-          className="px-6 py-3 bg-indigo-600 text-white rounded-lg font-medium hover:bg-indigo-700 transition-colors"
-        >
-          Subscribe
-        </button>
-      </form>
     </div>
   );
 }

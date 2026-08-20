@@ -102,7 +102,7 @@ export function MessagesTable({ messages, pagination, currentParams }: MessagesT
       year: 'numeric',
       hour: '2-digit',
       minute: '2-digit',
-      timeZone: 'UTC', // ✅ Force UTC to match server
+      timeZone: 'UTC',
     });
   };
 

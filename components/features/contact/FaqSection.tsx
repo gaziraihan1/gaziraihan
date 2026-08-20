@@ -6,24 +6,24 @@ import { ChevronDown } from 'lucide-react';
 
 const faqs = [
   {
-    question: 'What is your typical response time?',
-    answer: 'I aim to respond to all inquiries within 24-48 hours. For urgent matters, please mention "URGENT" in your subject line.',
+    question: 'How quickly do you reply?',
+    answer: 'Usually within 24-48 hours. If something is urgent, put "URGENT" in the subject line and I\'ll bump it to the top.',
   },
   {
-    question: 'Are you available for freelance projects?',
-    answer: 'Yes! I take on select freelance projects that align with my expertise. Please provide details about your project timeline and budget.',
+    question: 'Do you take on freelance projects?',
+    answer: 'Yes, when the project fits what I do well. Tell me what you\'re building and roughly when you need it, and I\'ll tell you honestly whether I can help.',
   },
   {
     question: 'Do you work remotely?',
-    answer: 'Absolutely. I\'m set up for fully remote work and have experience collaborating with teams across different time zones.',
+    answer: 'Yes. I\'ve worked with people across different time zones and I\'m used to async communication — clear notes, short meetings, and solid documentation.',
   },
   {
-    question: 'What is your rate?',
-    answer: 'Rates vary based on project scope, complexity, and timeline. Please share your project details, and I\'ll provide a customized quote.',
+    question: 'What does a project usually cost?',
+    answer: 'It depends on scope and timeline, so I don\'t have a flat rate. Share a few details about what you need and I\'ll give you a real estimate.',
   },
   {
-    question: 'Can you work with my existing team?',
-    answer: 'Yes, I have extensive experience integrating with existing teams, codebases, and workflows. I can work as a contractor or full-time employee.',
+    question: 'Can you jump into an existing codebase?',
+    answer: 'That\'s actually my favorite kind of work. I\'m comfortable picking up existing code, getting up to speed quickly, and fitting in with your team\'s process.',
   },
 ];
 

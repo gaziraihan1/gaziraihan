@@ -39,7 +39,6 @@ export function AdminSidebar() {
     const checkDesktop = () => {
       const desktop = window.innerWidth >= 768;
       setIsDesktop(desktop);
-      // ✅ Close mobile menu in the same handler — no cascading effect
       if (desktop) setIsMobileOpen(false);
     };
 

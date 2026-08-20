@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { FileText } from 'lucide-react';
 import { BentoCard } from '@/components/animations/BentoCard';
 import { Badge } from '@/components/ui/badge';
+import { CardSectionHeader } from '@/components/features/home/CardSectionHeader';
 import Link from 'next/link';
 
 interface BlogPreviewCardProps {
@@ -29,19 +30,14 @@ export function BlogPreviewCard({ posts }: BlogPreviewCardProps) {
 
   return (
     <div className="md:col-span-1 md:row-span-1">
-      <BentoCard gradientColor="purple" className="h-full">
+      <BentoCard accent="teal" className="h-full">
         <div className="flex flex-col h-full">
-          <div className="flex items-center justify-between mb-4">
-            <div className="flex items-center gap-2">
-              <FileText className="w-5 h-5 text-purple-400" />
-              <h3 className="text-lg font-semibold text-white">Latest Posts</h3>
-            </div>
-            <Link href="/blog">
-              <span className="text-xs text-indigo-400 hover:text-indigo-300 transition-colors">
-                View All →
-              </span>
-            </Link>
-          </div>
+          <CardSectionHeader
+            icon={<FileText className="w-4 h-4" />}
+            title="Latest Posts"
+            accent="teal"
+            action={{ label: 'View All', href: '/blog' }}
+          />
 
           <div className="flex-1 space-y-4 overflow-y-auto">
             {posts.length === 0 ? (
@@ -56,7 +52,7 @@ export function BlogPreviewCard({ posts }: BlogPreviewCardProps) {
                   className="group"
                 >
                   <Link href={`/blog/${post.slug}`}>
-                    <h4 className="text-sm font-medium text-white group-hover:text-indigo-400 transition-colors mb-1 line-clamp-2">
+                    <h4 className="text-sm font-medium text-white group-hover:text-amber-300 transition-colors mb-1 line-clamp-2">
                       {post.title}
                     </h4>
                     <div className="flex items-center gap-2 mb-2">

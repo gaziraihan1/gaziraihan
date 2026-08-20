@@ -1,8 +1,8 @@
 "use server";
 
 import { prisma } from "@/lib/prisma";
-import { revalidatePath } from "next/cache"; // ✅ Added revalidateTag
-import { z, ZodError } from "zod"; // ✅ Added ZodError for better error handling
+import { revalidatePath } from "next/cache";
+import { z, ZodError } from "zod";
 import { cache } from "@/lib/cache";
 import { auth } from "@/lib/auth";
 
@@ -42,11 +42,9 @@ export async function invalidateHomeCache() {
   cache.delete("home:blog");
   revalidatePath("/");
   revalidatePath("/blog");
-  console.log("✅ Home blog cache invalidated");
 }
 
 export async function invalidateBlogPostCache(postSlug?: string) {
-  console.log(`🔄 Invalidating cache for blog post: ${postSlug || "all"}`);
 
   if (postSlug) {
     cache.delete(`blog:post:${postSlug}`);
@@ -63,7 +61,6 @@ export async function invalidateBlogPostCache(postSlug?: string) {
     revalidatePath(`/blog/${postSlug}`);
   }
 
-  console.log(`✅ Blog cache invalidated`);
 }
 
 function formatZodError(error: ZodError): string {
@@ -79,16 +76,14 @@ export async function createBlogPost(rawData: CreateBlogPostInput) {
   const session = await auth();
 
   if (!session || session.user?.role !== "ADMIN") {
-    console.warn("⚠️ Unauthorized blog post creation attempt");
-    return { success: false, error: "Unauthorized" }; // ✅ Consistent: return, don't throw
+    console.warn("Unauthorized blog post creation attempt");
+    return { success: false, error: "Unauthorized" };
   }
 
   const startTime = Date.now();
-  console.log("📝 Creating blog post...");
 
   try {
     const data = blogPostSchema.parse(rawData);
-    console.log("✅ Input validated");
 
     const post = await prisma.blogPost.create({
       data: {
@@ -108,8 +103,6 @@ export async function createBlogPost(rawData: CreateBlogPostInput) {
       },
     });
 
-    const createTime = Date.now() - startTime;
-    console.log(`✅ Blog post created in ${createTime}ms: ${post.slug}`);
 
     await invalidateBlogPostCache(post.slug);
     await invalidateHomeCache();
@@ -117,7 +110,7 @@ export async function createBlogPost(rawData: CreateBlogPostInput) {
     return { success: true, post };
   } catch (error) {
     const errorTime = Date.now() - startTime;
-    console.error(`❌ Error creating blog post after ${errorTime}ms:`, error);
+    console.error(` Error creating blog post after ${errorTime}ms:`, error);
 
     if (error instanceof ZodError) {
       return { success: false, error: formatZodError(error) };
@@ -131,22 +124,19 @@ export async function updateBlogPost(id: string, rawData: CreateBlogPostInput) {
   const session = await auth();
 
   if (!session || session.user?.role !== "ADMIN") {
-    console.warn("⚠️ Unauthorized blog post update attempt");
+    console.warn("Unauthorized blog post update attempt");
     return { success: false, error: "Unauthorized" };
   }
 
   const startTime = Date.now();
-  console.log(`✏️ Updating blog post ${id}...`);
 
   try {
     const data = blogPostSchema.parse(rawData);
-    console.log("✅ Input validated");
 
     const currentPost = await prisma.blogPost.findUnique({
       where: { id },
       select: { slug: true },
     });
-    console.log("✅ Current post fetched");
 
     const post = await prisma.blogPost.update({
       where: { id },
@@ -164,8 +154,6 @@ export async function updateBlogPost(id: string, rawData: CreateBlogPostInput) {
       },
     });
 
-    const updateTime = Date.now() - startTime;
-    console.log(`✅ Blog post updated in ${updateTime}ms: ${post.slug}`);
 
     await invalidateBlogPostCache(currentPost?.slug);
     await invalidateBlogPostCache(post.slug);
@@ -175,7 +163,7 @@ export async function updateBlogPost(id: string, rawData: CreateBlogPostInput) {
   } catch (error) {
     const errorTime = Date.now() - startTime;
     console.error(
-      `❌ Error updating blog post ${id} after ${errorTime}ms:`,
+      `Error updating blog post ${id} after ${errorTime}ms:`,
       error,
     );
 
@@ -191,12 +179,11 @@ export async function deleteBlogPost(id: string) {
   const session = await auth();
 
   if (!session || session.user?.role !== "ADMIN") {
-    console.warn("⚠️ Unauthorized blog post deletion attempt");
+    console.warn("Unauthorized blog post deletion attempt");
     return { success: false, error: "Unauthorized" };
   }
 
   const startTime = Date.now();
-  console.log(`🗑️ Deleting blog post ${id}...`);
 
   try {
     const post = await prisma.blogPost.findUnique({
@@ -205,7 +192,7 @@ export async function deleteBlogPost(id: string) {
     });
 
     if (!post) {
-      console.warn(`⚠️ Blog post ${id} not found for deletion`);
+      console.warn(`Blog post ${id} not found for deletion`);
       return { success: false, error: "Post not found" };
     }
 
@@ -213,8 +200,6 @@ export async function deleteBlogPost(id: string) {
       where: { id },
     });
 
-    const deleteTime = Date.now() - startTime;
-    console.log(`✅ Blog post deleted in ${deleteTime}ms: ${post.slug}`);
 
     await invalidateBlogPostCache(post.slug);
     await invalidateHomeCache();
@@ -223,7 +208,7 @@ export async function deleteBlogPost(id: string) {
   } catch (error) {
     const errorTime = Date.now() - startTime;
     console.error(
-      `❌ Error deleting blog post ${id} after ${errorTime}ms:`,
+      `Error deleting blog post ${id} after ${errorTime}ms:`,
       error,
     );
     return { success: false, error: "Failed to delete blog post" };
@@ -234,26 +219,24 @@ export async function toggleBlogPostPublish(id: string) {
   const session = await auth();
 
   if (!session || session.user?.role !== "ADMIN") {
-    console.warn("⚠️ Unauthorized publish toggle attempt");
+    console.warn("Unauthorized publish toggle attempt");
     return { success: false, error: "Unauthorized" };
   }
 
   const startTime = Date.now();
-  console.log(`🔄 Toggling publish status for post ${id}...`);
 
   try {
     const post = await prisma.blogPost.findUnique({
       where: { id },
-      select: { published: true, slug: true }, // ✅ Added slug
+      select: { published: true, slug: true },
     });
 
     if (!post) {
-      console.warn(`⚠️ Blog post ${id} not found for toggle`);
+      console.warn(`Blog post ${id} not found for toggle`);
       return { success: false, error: "Post not found" };
     }
 
     const newPublished = !post.published;
-    console.log(`📊 Publish change: ${post.published} → ${newPublished}`);
 
     await prisma.blogPost.update({
       where: { id },
@@ -263,8 +246,6 @@ export async function toggleBlogPostPublish(id: string) {
       },
     });
 
-    const toggleTime = Date.now() - startTime;
-    console.log(`✅ Publish status toggled in ${toggleTime}ms: ${post.slug}`);
 
     await invalidateBlogPostCache(post.slug);
     await invalidateHomeCache();
@@ -273,7 +254,7 @@ export async function toggleBlogPostPublish(id: string) {
   } catch (error) {
     const errorTime = Date.now() - startTime;
     console.error(
-      `❌ Error toggling publish status for ${id} after ${errorTime}ms:`,
+      `Error toggling publish status for ${id} after ${errorTime}ms:`,
       error,
     );
     return { success: false, error: "Failed to toggle publish status" };
@@ -285,11 +266,10 @@ export async function manualInvalidateBlogCache(
   postSlug?: string,
 ) {
   if (secret !== process.env.REVALIDATE_SECRET) {
-    console.warn("⚠️ Invalid secret for manual cache invalidation");
+    console.warn("Invalid secret for manual cache invalidation");
     return { success: false, error: "Unauthorized" };
   }
 
-  console.log("🔄 Manual blog cache invalidation triggered");
   await invalidateBlogPostCache(postSlug);
 
   return { success: true };

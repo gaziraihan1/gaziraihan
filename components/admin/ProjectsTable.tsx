@@ -126,7 +126,7 @@ export function ProjectsTable({ projects }: { projects: Project[] }) {
                           alt={project.title}
                           fill
                           className="object-cover"
-                          fetchPriority='high'
+                          fetchpriority='high'
                           loading='lazy'
                         />
                       </div>

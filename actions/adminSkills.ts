@@ -19,7 +19,6 @@ type SkillData = z.infer<typeof skillSchema>;
 export async function invalidateHomeCache() {
   cache.delete("home:skills");
   revalidatePath("/");
-  console.log("✅ Home skills cache invalidated");
 }
 
 export async function createSkill(rawData: SkillData) {
@@ -33,7 +32,6 @@ export async function createSkill(rawData: SkillData) {
   try {
     const skill = await prisma.skill.create({
       data: {
-        // ✅ CORRECT: Added "data:" key
         name: data.name,
         category: data.category,
         proficiency: data.proficiency,
@@ -65,7 +63,6 @@ export async function updateSkill(id: string, rawData: SkillData) {
     const skill = await prisma.skill.update({
       where: { id },
       data: {
-        // ✅ CORRECT: Added "data:" key
         name: data.name,
         category: data.category,
         proficiency: data.proficiency,

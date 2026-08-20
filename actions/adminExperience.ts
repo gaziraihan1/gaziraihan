@@ -36,7 +36,7 @@ export type CreateExperienceInput = {
   company: string;
   role: string;
   location: string | null;
-  startDate: string; // ✅ String in YYYY-MM-DD format (client sends this)
+  startDate: string;
   endDate: string | null;
   isCurrent: boolean;
   description: string | null;
@@ -48,7 +48,6 @@ export type CreateExperienceInput = {
 export async function invalidateHomeCache() {
   cache.delete("home:experience");
   revalidatePath("/");
-  console.log("✅ Home experience cache invalidated");
 }
 
 export async function createExperience(rawData: CreateExperienceInput) {

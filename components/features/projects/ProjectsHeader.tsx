@@ -24,9 +24,8 @@ export function ProjectsHeader({ totalProjects }: ProjectsHeaderProps) {
       </div>
 
       <p className="text-gray-400 text-lg max-w-2xl mb-6">
-        Explore my portfolio of web applications, UI/UX designs, and full-stack
-        projects built with modern technologies. Each project includes detailed
-        case studies with challenges, solutions, and outcomes.
+        A selection of things I&apos;ve built — client work, side projects, and
+        experiments. Each one taught me something worth keeping.
       </p>
 
       <div className="flex items-center gap-4 text-sm text-gray-500">

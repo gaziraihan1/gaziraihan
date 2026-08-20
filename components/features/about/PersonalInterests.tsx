@@ -4,12 +4,12 @@ import { motion } from 'framer-motion';
 import { Heart, Gamepad2, BookOpen, Camera, Music, Plane } from 'lucide-react';
 
 const interests = [
-  { icon: <Gamepad2 />, title: 'Gaming', description: 'Love exploring open-world games and game design' },
-  { icon: <BookOpen />, title: 'Reading', description: 'Tech books, sci-fi novels, and design theory' },
-  { icon: <Camera />, title: 'Photography', description: 'Street photography and landscape shots' },
-  { icon: <Music />, title: 'Music', description: 'Playing guitar and producing electronic music' },
-  { icon: <Plane />, title: 'Travel', description: 'Exploring new cultures and cuisines' },
-  { icon: <Heart />, title: 'Open Source', description: 'Contributing to community projects' },
+  { icon: <Gamepad2 />, title: 'Gaming', description: 'Open-world games, especially ones with a good story' },
+  { icon: <BookOpen />, title: 'Reading', description: 'Tech books and the occasional sci-fi novel' },
+  { icon: <Camera />, title: 'Photography', description: 'Street and landscape shots, mostly on my phone' },
+  { icon: <Music />, title: 'Music', description: 'Mostly listening these days, a bit of guitar' },
+  { icon: <Plane />, title: 'Travel', description: 'New places and new food' },
+  { icon: <Heart />, title: 'Open Source', description: 'Learning by contributing to projects I use' },
 ];
 
 export function PersonalInterests() {

@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
 import { siteConfig } from '@/config/site';
 import { prisma } from '@/lib/prisma';
-import { cachedQuery } from '@/lib/cache'; // ✅ Import cache utilities
+import { cachedQuery } from '@/lib/cache';
 import { Button } from '@/components/ui/button';
 import { TableOfContents } from '@/components/features/blog/TableOfContents';
 import { BlogPost } from '@/components/features/blog/BlogPost';
@@ -65,24 +65,20 @@ export async function generateMetadata({ params }: BlogPageProps): Promise<Metad
   };
 }
 export async function generateStaticParams() {
-  console.log('🔧 Generating static params for blog posts...');
-  
   try {
     const posts = await prisma.blogPost.findMany({
       where: { published: true },
       select: { slug: true },
       orderBy: { publishedAt: 'desc' },
-      take: 50, // Limit to most recent 50 posts for build time
+      take: 50,
     });
 
-    console.log(`✅ Pre-rendering ${posts.length} blog posts`);
-    
     return posts.map((post) => ({
       slug: post.slug,
     }));
   } catch (error) {
-    console.error('❌ Error generating static params:', error);
-    return []; // Fallback: dynamic rendering
+    console.error('Error generating static params:', error);
+    return [];
   }
 }
 
@@ -94,9 +90,6 @@ async function getPostData(slug: string) {
   return cachedQuery(
     getBlogPostCacheKey(slug),
     async () => {
-      console.log(`🔍 Fetching blog post "${slug}" from database...`);
-      const fetchStart = Date.now();
-      
       const post = await prisma.blogPost.findUnique({
         where: { slug, published: true },
         select: {
@@ -104,7 +97,7 @@ async function getPostData(slug: string) {
           title: true,
           slug: true,
           excerpt: true,
-          content: true, // ✅ Full content needed for detail view
+          content: true,
           thumbnail: true,
           publishedAt: true,
           updatedAt: true,
@@ -119,7 +112,6 @@ async function getPostData(slug: string) {
       });
 
       if (!post) {
-        console.log(`⚠️ Post not found: ${slug}`);
         return null;
       }
 
@@ -150,18 +142,15 @@ async function getPostData(slug: string) {
         where: { id: post.id },
          data:{ views: { increment: 1 } },
       }).catch((err) => {
-        console.error(`⚠️ Failed to increment view count for ${slug}:`, err);
+        console.error('Failed to increment view count:', err);
       });
 
       let relatedPosts: any[] = [];
       try {
         relatedPosts = await relatedPostsPromise;
       } catch (error) {
-        console.error(`⚠️ Failed to fetch related posts for ${slug}:`, error);
+        console.error('Failed to fetch related posts:', error);
       }
-
-      const fetchTime = Date.now() - fetchStart;
-      console.log(`✅ Fetched post "${slug}" in ${fetchTime}ms`);
 
       return { post, relatedPosts };
     },
@@ -202,13 +191,10 @@ function generateSchema(post: any) {
 
 export default async function BlogPostPage({ params }: BlogPageProps) {
   const { slug } = await params;
-  
-  console.log(`🎨 Rendering blog post: ${slug}`);
 
   const data = await getPostData(slug);
 
   if (!data || !data.post) {
-    console.log(`❌ Post not found: ${slug}`);
     notFound();
   }
 

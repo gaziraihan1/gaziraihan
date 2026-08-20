@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { useForm, Controller, SubmitHandler } from 'react-hook-form';  // ✅ Import SubmitHandler
+import { useForm, Controller, SubmitHandler } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { Eye, EyeOff, Save } from 'lucide-react';
@@ -23,7 +23,7 @@ export interface BlogPost {
   excerpt: string;
   content: string;
   thumbnail?: string | null;
-  published: boolean;  // ✅ Required boolean
+  published: boolean;
   publishedAt?: Date | null;
   views: number;
   tags: Array<{ id: string; name: string; slug: string; color?: string }>;

@@ -10,7 +10,6 @@ export default async function AdminLayout({
 }) {
   const session = await auth();
 
-  // ✅ Check both session and role
   if (!session || session.user?.role !== 'ADMIN') {
     redirect('/admin/login');
   }

@@ -1,6 +1,10 @@
 import { Suspense } from "react";
 import { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import { BentoCard } from "@/components/animations/BentoCard";
+import { Button } from "@/components/ui/button";
 import { prisma } from "@/lib/prisma";
 import { cachedQuery } from "@/lib/cache";
 import { cache } from "@/lib/cache";
@@ -150,7 +154,7 @@ async function getGitHubStats(): Promise<GitHubStats> {
 
     return (await res.json()) as GitHubStats;
   } catch (error) {
-    console.error("❌ Failed to fetch GitHub stats for home page:", error);
+    console.error("Failed to fetch GitHub stats for home page:", error);
     return FALLBACK_GITHUB_STATS;
   }
 }
@@ -180,7 +184,7 @@ export default async function HomePage() {
 
   return (
     <div className="container mx-auto px-4 md:px-8 xl:px-4 py-20">
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6 auto-rows-[minmax(180px,auto)]">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 auto-rows-[minmax(190px,auto)]">
 
         <HeroCard />
 
@@ -207,6 +211,33 @@ export default async function HomePage() {
         <Suspense fallback={<BentoGridSkeleton className="md:col-span-1 md:row-span-1" />}>
           <ContactCard />
         </Suspense>
+
+        <section className="md:col-span-2 lg:col-span-3">
+          <BentoCard accent="amber" className="h-full">
+            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+              <div>
+                <h2 className="text-2xl md:text-3xl font-bold text-white mb-2 tracking-tight">
+                  Let&apos;s build something together.
+                </h2>
+                <p className="text-gray-400 max-w-xl">
+                  I&apos;m currently open to freelance work and new opportunities.
+                  Tell me about your idea — I usually reply within a day or two.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-4 shrink-0">
+                <Button size="lg" asChild>
+                  <Link href="/contact">
+                    Start a conversation
+                    <ArrowRight className="ml-2 h-4 w-4" />
+                  </Link>
+                </Button>
+                <Button size="lg" variant="outline" asChild>
+                  <Link href="/about">Learn more</Link>
+                </Button>
+              </div>
+            </div>
+          </BentoCard>
+        </section>
 
       </div>
     </div>

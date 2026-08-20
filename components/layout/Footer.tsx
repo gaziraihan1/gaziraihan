@@ -78,7 +78,7 @@ export function Footer() {
             © {currentYear} {siteConfig.name}. All rights reserved.
           </p>
           <p className="text-sm text-gray-500">
-            Built with Next.js, TypeScript, Tailwind CSS & Prisma
+            Made in Dhaka, with a lot of chai.
           </p>
         </div>
       </div>

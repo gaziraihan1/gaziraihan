@@ -1,10 +1,13 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { MapPin, Mail, Calendar } from 'lucide-react';
+import { MapPin, Mail, Calendar, Globe } from 'lucide-react';
 import Image from 'next/image';
+import { siteConfig } from '@/config/site';
 
 export function AboutHero() {
+  const email = siteConfig.links.email.replace('mailto:', '');
+
   return (
     <section className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
       <motion.div
@@ -14,31 +17,24 @@ export function AboutHero() {
         className="relative order-2 md:order-1"
       >
         <div className="relative aspect-square max-w-md mx-auto">
-          <div className="absolute inset-0 bg-linear-to-br from-indigo-500/20 to-cyan-500/20 rounded-3xl blur-2xl" />
-          
           <div className="relative aspect-square rounded-3xl overflow-hidden border border-white/10 bg-white/5">
             <Image
-              src="/portfolio-image-for-gaziraihan.png" // Replace with your photo
-              alt="Your Name"
+              src="/portfolio-image-for-gaziraihan.png"
+              alt="Mohammad Raihan Gazi"
               fill
               className="object-cover"
-              fetchPriority='high'
-              loading='eager'
+              fetchpriority="high"
+              loading="eager"
               sizes="(max-width: 768px) 100vw, 50vw"
             />
-            
-            <div className="absolute inset-0 bg-linear-to-t from-black/40 to-transparent" />
-          </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3 }}
-            className="absolute -bottom-4 -right-4 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4"
-          >
-            <p className="text-3xl font-bold text-white">1+</p>
-            <p className="text-sm text-gray-400">Years Experience</p>
-          </motion.div>
+            <div className="absolute inset-0 bg-linear-to-t from-black/40 to-transparent" />
+
+            <div className="absolute bottom-4 left-4 right-4">
+              <p className="text-sm font-medium text-white">Mohammad Raihan Gazi</p>
+              <p className="text-xs text-gray-300">Dhaka, Bangladesh</p>
+            </div>
+          </div>
         </div>
       </motion.div>
 
@@ -51,17 +47,16 @@ export function AboutHero() {
         <div>
           <p className="text-indigo-400 font-medium mb-2">About Me</p>
           <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
-            Hi, I&apos;m <span className="text-transparent bg-clip-text bg-linear-to-r from-indigo-400 to-cyan-400">Mohammad Raihan Gazi</span>
+            Hi, I&apos;m Mohammad Raihan Gazi
           </h1>
-          <p className="text-xl text-gray-400">
-            Junior Full-Stack Developer
-          </p>
+          <p className="text-xl text-indigo-400">Junior Full-Stack Developer</p>
         </div>
 
         <p className="text-gray-300 leading-relaxed">
-          I specialize in building scalable web applications with modern technologies. 
-          With a passion for both backend architecture and frontend design, I bridge 
-          the gap between complex systems and intuitive user experiences.
+          I&apos;m a full-stack developer from Dhaka, Bangladesh. I enjoy the whole
+          journey of building software — designing the interface, writing the
+          backend, and making sure the two work together smoothly. Most of my work
+          is in React, Next.js, and TypeScript.
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
@@ -81,7 +76,7 @@ export function AboutHero() {
             </div>
             <div>
               <p className="text-xs text-gray-500">Email</p>
-              <p className="text-sm text-white">gaziraihan505@gmail.com</p>
+              <p className="text-sm text-white">{email}</p>
             </div>
           </div>
 
@@ -90,14 +85,14 @@ export function AboutHero() {
               <Calendar className="w-5 h-5 text-indigo-400" />
             </div>
             <div>
-              <p className="text-xs text-gray-500">Available</p>
+              <p className="text-xs text-gray-500">Availability</p>
               <p className="text-sm text-white">For new opportunities</p>
             </div>
           </div>
 
           <div className="flex items-center gap-3 text-gray-400">
             <div className="p-2 rounded-lg bg-white/5 border border-white/10">
-              <span className="w-5 h-5 flex items-center justify-center text-indigo-400 font-bold">🌐</span>
+              <Globe className="w-5 h-5 text-indigo-400" />
             </div>
             <div>
               <p className="text-xs text-gray-500">Work Type</p>

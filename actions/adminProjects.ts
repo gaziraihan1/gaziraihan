@@ -19,6 +19,9 @@ export type CreateProjectInput = {
   status: "LIVE" | "ARCHIVED" | "IN_PROGRESS";
   tags: string[];
   metrics?: Array<{ label: string; value: string }>;
+  startDate?: string | null;
+  endDate?: string | null;
+  isCurrent?: boolean;
 };
 
 const projectSchema = z.object({
@@ -64,10 +67,26 @@ const projectSchema = z.object({
       }),
     )
     .optional(),
+  startDate: z
+    .string()
+    .optional()
+    .nullable()
+    .refine((val) => !val || !isNaN(new Date(val).getTime()), {
+      message: "Invalid start date format",
+    })
+    .transform((val) => (val ? new Date(val) : null)),
+  endDate: z
+    .string()
+    .optional()
+    .nullable()
+    .refine((val) => !val || !isNaN(new Date(val).getTime()), {
+      message: "Invalid end date format",
+    })
+    .transform((val) => (val ? new Date(val) : null)),
+  isCurrent: z.boolean().optional().default(false),
 });
 
 export async function invalidateHomeCache() {
-  console.log("🔄 Invalidating home page cache...");
 
   cache.delete("home:skills");
   cache.delete("home:projects");
@@ -78,7 +97,6 @@ export async function invalidateHomeCache() {
   revalidatePath("/projects");
   revalidatePath("/blog");
 
-  console.log("✅ Home page cache invalidated");
 }
 
 const CACHE_KEYS = {
@@ -88,7 +106,6 @@ const CACHE_KEYS = {
 } as const;
 
 async function invalidateProjectsCache(projectSlug?: string) {
-  console.log("🔄 Invalidating projects cache...");
 
   cache.delete(CACHE_KEYS.FILTERS);
 
@@ -100,7 +117,6 @@ async function invalidateProjectsCache(projectSlug?: string) {
     revalidatePath(`/projects/${projectSlug}`);
   }
 
-  console.log("✅ Projects cache invalidated");
 }
 
 function formatZodError(error: ZodError): string {
@@ -116,16 +132,14 @@ export async function createProject(rawData: CreateProjectInput) {
   const session = await auth();
 
   if (!session || session.user?.role !== "ADMIN") {
-    console.warn("⚠️ Unauthorized project creation attempt");
+    console.warn("Unauthorized project creation attempt");
     return { success: false, error: "Unauthorized" };
   }
 
   const startTime = Date.now();
-  console.log("📝 Creating project...");
 
   try {
     const data = projectSchema.parse(rawData);
-    console.log("✅ Input validated");
 
     const project = await prisma.project.create({
       data: {
@@ -139,6 +153,9 @@ export async function createProject(rawData: CreateProjectInput) {
         repoUrl: data.repoUrl || null,
         featured: data.featured,
         status: data.status,
+        startDate: data.startDate,
+        endDate: data.isCurrent ? null : data.endDate,
+        isCurrent: data.isCurrent ?? false,
         tags: {
           connect: data.tags.map((slug) => ({ slug })),
         },
@@ -152,8 +169,6 @@ export async function createProject(rawData: CreateProjectInput) {
       },
     });
 
-    const createTime = Date.now() - startTime;
-    console.log(`✅ Project created in ${createTime}ms: ${project.slug}`);
 
     await invalidateProjectsCache(project.slug);
     await invalidateHomeCache();
@@ -161,7 +176,7 @@ export async function createProject(rawData: CreateProjectInput) {
     return { success: true, project };
   } catch (error) {
     const errorTime = Date.now() - startTime;
-    console.error(`❌ Error creating project after ${errorTime}ms:`, error);
+    console.error(`Error creating project after ${errorTime}ms:`, error);
 
     if (error instanceof ZodError) {
       return { success: false, error: formatZodError(error) };
@@ -175,22 +190,19 @@ export async function updateProject(id: string, rawData: CreateProjectInput) {
   const session = await auth();
 
   if (!session || session.user?.role !== "ADMIN") {
-    console.warn("⚠️ Unauthorized project update attempt");
+    console.warn("Unauthorized project update attempt");
     return { success: false, error: "Unauthorized" };
   }
 
   const startTime = Date.now();
-  console.log(`✏️ Updating project ${id}...`);
 
   try {
     const data = projectSchema.parse(rawData);
-    console.log("✅ Input validated");
 
     const currentProject = await prisma.project.findUnique({
       where: { id },
       select: { slug: true },
     });
-    console.log("✅ Current project fetched");
 
     const project = await prisma.project.update({
       where: { id },
@@ -205,6 +217,9 @@ export async function updateProject(id: string, rawData: CreateProjectInput) {
         repoUrl: data.repoUrl || null,
         featured: data.featured,
         status: data.status,
+        startDate: data.startDate,
+        endDate: data.isCurrent ? null : data.endDate,
+        isCurrent: data.isCurrent ?? false,
         tags: {
           set: data.tags.map((slug) => ({ slug })),
         },
@@ -219,8 +234,6 @@ export async function updateProject(id: string, rawData: CreateProjectInput) {
       },
     });
 
-    const updateTime = Date.now() - startTime;
-    console.log(`✅ Project updated in ${updateTime}ms: ${project.slug}`);
 
     await invalidateProjectsCache(currentProject?.slug);
     await invalidateProjectsCache(project.slug);
@@ -230,7 +243,7 @@ export async function updateProject(id: string, rawData: CreateProjectInput) {
   } catch (error) {
     const errorTime = Date.now() - startTime;
     console.error(
-      `❌ Error updating project ${id} after ${errorTime}ms:`,
+      `Error updating project ${id} after ${errorTime}ms:`,
       error,
     );
 
@@ -246,12 +259,11 @@ export async function deleteProject(id: string) {
   const session = await auth();
 
   if (!session || session.user?.role !== "ADMIN") {
-    console.warn("⚠️ Unauthorized project deletion attempt");
+    console.warn("Unauthorized project deletion attempt");
     return { success: false, error: "Unauthorized" };
   }
 
   const startTime = Date.now();
-  console.log(`🗑️ Deleting project ${id}...`);
 
   try {
     const project = await prisma.project.findUnique({
@@ -260,7 +272,7 @@ export async function deleteProject(id: string) {
     });
 
     if (!project) {
-      console.warn(`⚠️ Project ${id} not found for deletion`);
+      console.warn(`Project ${id} not found for deletion`);
       return { success: false, error: "Project not found" };
     }
 
@@ -268,8 +280,6 @@ export async function deleteProject(id: string) {
       where: { id },
     });
 
-    const deleteTime = Date.now() - startTime;
-    console.log(`✅ Project deleted in ${deleteTime}ms: ${project.slug}`);
 
     await invalidateProjectsCache(project.slug);
     await invalidateHomeCache();
@@ -278,7 +288,7 @@ export async function deleteProject(id: string) {
   } catch (error) {
     const errorTime = Date.now() - startTime;
     console.error(
-      `❌ Error deleting project ${id} after ${errorTime}ms:`,
+      `Error deleting project ${id} after ${errorTime}ms:`,
       error,
     );
     return { success: false, error: "Failed to delete project" };
@@ -289,12 +299,11 @@ export async function toggleProjectStatus(id: string) {
   const session = await auth();
 
   if (!session || session.user?.role !== "ADMIN") {
-    console.warn("⚠️ Unauthorized status toggle attempt");
+    console.warn("Unauthorized status toggle attempt");
     return { success: false, error: "Unauthorized" };
   }
 
   const startTime = Date.now();
-  console.log(`🔄 Toggling status for project ${id}...`);
 
   try {
     const project = await prisma.project.findUnique({
@@ -303,20 +312,17 @@ export async function toggleProjectStatus(id: string) {
     });
 
     if (!project) {
-      console.warn(`⚠️ Project ${id} not found for status toggle`);
+      console.warn(`Project ${id} not found for status toggle`);
       return { success: false, error: "Project not found" };
     }
 
     const newStatus = project.status === "LIVE" ? "ARCHIVED" : "LIVE";
-    console.log(`📊 Status change: ${project.status} → ${newStatus}`);
 
     await prisma.project.update({
       where: { id },
       data: { status: newStatus },
     });
 
-    const toggleTime = Date.now() - startTime;
-    console.log(`✅ Status toggled in ${toggleTime}ms: ${project.slug}`);
 
     await invalidateProjectsCache(project.slug);
     await invalidateHomeCache();
@@ -325,7 +331,7 @@ export async function toggleProjectStatus(id: string) {
   } catch (error) {
     const errorTime = Date.now() - startTime;
     console.error(
-      `❌ Error toggling status for ${id} after ${errorTime}ms:`,
+      `Error toggling status for ${id} after ${errorTime}ms:`,
       error,
     );
     return { success: false, error: "Failed to toggle status" };
@@ -339,25 +345,22 @@ export async function bulkUpdateProjectsStatus(
   const session = await auth();
 
   if (!session || session.user?.role !== "ADMIN") {
-    console.warn("⚠️ Unauthorized bulk update attempt");
+    console.warn("Unauthorized bulk update attempt");
     return { success: false, error: "Unauthorized" };
   }
 
   const startTime = Date.now();
-  console.log(`📦 Bulk updating ${ids.length} projects to ${status}...`);
 
   try {
     const projects = await prisma.project.findMany({
       where: { id: { in: ids } },
       select: { slug: true },
     });
-    console.log(`✅ Fetched ${projects.length} projects for invalidation`);
 
     const result = await prisma.project.updateMany({
       where: { id: { in: ids } },
       data: { status },
     });
-    console.log(`✅ Updated ${result.count} projects`);
 
     for (const project of projects) {
       if (project.slug) {
@@ -366,13 +369,11 @@ export async function bulkUpdateProjectsStatus(
     }
     await invalidateHomeCache();
 
-    const bulkTime = Date.now() - startTime;
-    console.log(`✅ Bulk update completed in ${bulkTime}ms`);
 
     return { success: true, updatedCount: result.count };
   } catch (error) {
     const errorTime = Date.now() - startTime;
-    console.error(`❌ Error in bulk update after ${errorTime}ms:`, error);
+    console.error(`Error in bulk update after ${errorTime}ms:`, error);
     return { success: false, error: "Failed to bulk update projects" };
   }
 }
@@ -382,11 +383,10 @@ export async function manualInvalidateProjectsCache(
   projectSlug?: string,
 ) {
   if (secret !== process.env.REVALIDATE_SECRET) {
-    console.warn("⚠️ Invalid secret for manual cache invalidation");
+    console.warn("Invalid secret for manual cache invalidation");
     return { success: false, error: "Unauthorized" };
   }
 
-  console.log("🔄 Manual cache invalidation triggered");
   await invalidateProjectsCache(projectSlug);
 
   return { success: true };

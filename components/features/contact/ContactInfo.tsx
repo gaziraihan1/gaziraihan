@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Mail, MapPin, Clock, Calendar } from 'lucide-react';
+import { Mail, MapPin, Clock } from 'lucide-react';
 import { FaGithub, FaLinkedin, FaTwitter } from 'react-icons/fa';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -9,19 +9,21 @@ import { siteConfig } from '@/config/site';
 import Link from 'next/link';
 
 export function ContactInfo() {
+  const email = siteConfig.links.email.replace('mailto:', '');
+
   const contactMethods = [
     {
       icon: <Mail className="w-5 h-5" />,
       title: 'Email',
-      value: 'hello@yourportfolio.com',
-      href: 'mailto:hello@yourportfolio.com',
+      value: email,
+      href: siteConfig.links.email,
       color: 'text-indigo-400',
       bg: 'bg-indigo-500/10',
     },
     {
       icon: <MapPin className="w-5 h-5" />,
       title: 'Location',
-      value: 'San Francisco, CA',
+      value: 'Dhaka, Bangladesh',
       href: '#',
       color: 'text-cyan-400',
       bg: 'bg-cyan-500/10',
@@ -29,7 +31,7 @@ export function ContactInfo() {
     {
       icon: <Clock className="w-5 h-5" />,
       title: 'Response Time',
-      value: '24-48 Hours',
+      value: 'Usually within 24-48 hours',
       href: '#',
       color: 'text-green-400',
       bg: 'bg-green-500/10',
@@ -52,11 +54,6 @@ export function ContactInfo() {
       href: siteConfig.links.twitter,
       label: 'Twitter',
     },
-    {
-      icon: <Calendar className="w-5 h-5" />,
-      href: '/contact',
-      label: 'Schedule Call',
-    },
   ];
 
   return (
@@ -73,11 +70,11 @@ export function ContactInfo() {
               <div className={`p-3 rounded-lg ${method.bg}`}>
                 <span className={method.color}>{method.icon}</span>
               </div>
-              <div>
+              <div className="min-w-0">
                 <p className="text-xs text-gray-500">{method.title}</p>
                 <Link
                   href={method.href}
-                  className="text-sm text-white hover:text-indigo-400 transition-colors"
+                  className="text-sm text-white hover:text-indigo-400 transition-colors break-all"
                 >
                   {method.value}
                 </Link>
@@ -97,7 +94,7 @@ export function ContactInfo() {
             <h3 className="text-sm font-semibold text-white mb-4">
               Connect With Me
             </h3>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3">
               {socialLinks.map((social) => (
                 <Button
                   key={social.label}
@@ -108,6 +105,8 @@ export function ContactInfo() {
                 >
                   <Link
                     href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="text-gray-400 hover:text-white transition-colors"
                   >
                     {social.icon}
@@ -118,28 +117,6 @@ export function ContactInfo() {
             </div>
           </CardContent>
         </Card>
-      </motion.div>
-
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.5 }}
-        className="p-4 rounded-xl bg-green-500/10 border border-green-500/20"
-      >
-        <div className="flex items-center gap-3">
-          <span className="relative flex h-3 w-3">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
-          </span>
-          <div>
-            <p className="text-sm font-semibold text-green-400">
-              Available for Work
-            </p>
-            <p className="text-xs text-gray-500">
-              Open to freelance & full-time
-            </p>
-          </div>
-        </div>
       </motion.div>
     </div>
   );

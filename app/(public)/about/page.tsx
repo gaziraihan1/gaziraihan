@@ -3,15 +3,14 @@ import { Suspense } from 'react';
 import { Metadata } from 'next';
 import { siteConfig } from '@/config/site';
 import { prisma } from '@/lib/prisma';
-import { cachedQuery } from '@/lib/cache'; // ✅ Import cache utilities
+import { cachedQuery } from '@/lib/cache';
 import { AboutHero } from '@/components/features/about/AboutHero';
 import { AboutBio } from '@/components/features/about/AboutBio';
 import { ExperienceTimeline } from '@/components/features/about/ExperienceTimeline';
 import { SkillsVisualization } from '@/components/features/about/SkillsVisualization';
-import { EducationSection } from '@/components/features/about/EducationSection';
 import { PersonalInterests } from '@/components/features/about/PersonalInterests';
 import { ResumeDownload } from '@/components/features/about/ResumeDownload';
-import { AboutSkeleton } from '@/components/features/about/AboutSkeleton'; // ✅ Create this skeleton
+import { AboutSkeleton } from '@/components/features/about/AboutSkeleton';
 
 export const metadata: Metadata = {
   title: 'About',
@@ -47,8 +46,6 @@ async function getSkills() {
   return cachedQuery(
     ABOUT_CACHE_KEYS.SKILLS,
     async () => {
-      console.log('🔍 Fetching skills from database...');
-      
       const skills = await prisma.skill.findMany({
         select: {
           id: true,
@@ -69,8 +66,6 @@ async function getSkills() {
         return acc;
       }, {} as Record<string, typeof skills>);
 
-      console.log(`✅ Fetched ${skills.length} skills in ${skillsByCategory ? Object.keys(skillsByCategory).length : 0} categories`);
-      
       return { skills, skillsByCategory };
     },
     SKILLS_CACHE_TTL
@@ -81,8 +76,6 @@ async function getExperience() {
   return cachedQuery(
     ABOUT_CACHE_KEYS.EXPERIENCE,
     async () => {
-      console.log('🔍 Fetching experience from database...');
-      
       const experience = await prisma.experience.findMany({
         select: {
           id: true,
@@ -100,7 +93,6 @@ async function getExperience() {
         orderBy: [{ order: 'asc' }],
       });
 
-      console.log(`✅ Fetched ${experience.length} experience entries`);
       return experience;
     },
     EXPERIENCE_CACHE_TTL
@@ -111,8 +103,6 @@ async function getSiteConfig() {
   return cachedQuery(
     ABOUT_CACHE_KEYS.SITE_CONFIG,
     async () => {
-      console.log('🔍 Fetching site config from database...');
-      
       const config = await prisma.siteConfig.findMany({
         select: {
           key: true,
@@ -124,7 +114,6 @@ async function getSiteConfig() {
         config.map((c) => [c.key, c.value])
       );
 
-      console.log(`✅ Fetched ${Object.keys(configMap).length} config entries`);
       return configMap;
     },
     CONFIG_CACHE_TTL
@@ -132,9 +121,6 @@ async function getSiteConfig() {
 }
 
 async function getAboutData() {
-  const startTime = Date.now();
-  console.log('🚀 Fetching about page data...');
-
   try {
     const [skillsData, experience, siteConfig] = await Promise.all([
       getSkills(),
@@ -142,16 +128,13 @@ async function getAboutData() {
       getSiteConfig(),
     ]);
 
-    const fetchTime = Date.now() - startTime;
-    console.log(`✅ About data fetched in ${fetchTime}ms`);
-
     return {
       ...skillsData,
       experience,
       siteConfig,
     };
   } catch (error) {
-    console.error('❌ Error fetching about ', error);
+    console.error('Error fetching about page data:', error);
     return { 
       skills: [], 
       skillsByCategory: {}, 
@@ -163,8 +146,6 @@ async function getAboutData() {
 
 
 export default async function AboutPage() {
-  console.log('🎨 Rendering about page...');
-
   const data = await getAboutData();
 
 
@@ -182,8 +163,6 @@ export default async function AboutPage() {
         <Suspense fallback={<AboutSkeleton section="skills" />}>
           <SkillsVisualization skillsByCategory={data.skillsByCategory} />
         </Suspense>
-
-        <EducationSection />
 
         <PersonalInterests />
 

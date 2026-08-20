@@ -1,26 +1,55 @@
 @import "tailwindcss";
 
+@theme {
+  /* Warm, human palette — remaps the old indigo/cyan/purple AI template colors
+     to a warm orange / amber / rose accent family. Change these and the whole
+     site re-themes. */
+  --color-indigo-300: #fdba74;  /* orange-300 */
+  --color-indigo-400: #fb923c;  /* orange-400 */
+  --color-indigo-500: #f97316;  /* orange-500 */
+  --color-indigo-600: #ea580c;  /* orange-600 */
+  --color-indigo-700: #c2410c;  /* orange-700 */
+
+  --color-cyan-300: #fcd34d;    /* amber-300 */
+  --color-cyan-400: #fbbf24;    /* amber-400 */
+  --color-cyan-500: #f59e0b;    /* amber-500 */
+  --color-cyan-600: #d97706;    /* amber-600 */
+
+  --color-purple-400: #fb7185;  /* rose-400 */
+  --color-purple-500: #f43f5e;  /* rose-500 */
+
+  --color-pink-400: #fb7185;    /* rose-400 */
+  --color-pink-500: #f43f5e;    /* rose-500 */
+
+  --color-violet-500: #f43f5e;  /* rose-500 */
+
+  --font-display: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+}
+
 @layer base {
   :root {
-    --background: 0 0% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 0 0% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 0 0% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 0 0% 9%;
-    --secondary: 0 0% 14.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 14.9%;
-    --muted-foreground: 0 0% 63.9%;
-    --accent: 0 0% 14.9%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
+    /* Warm, human dark palette — pairs with the #100e0b "Dew" aura base.
+       Everything below leans warm (tan / amber / orange) so the cool
+       teal aura reads as depth, not as the page color. */
+    --background: 36 20% 5%;
+    --foreground: 36 30% 94%;
+    --card: 36 15% 8%;
+    --card-foreground: 36 30% 94%;
+    --popover: 36 15% 8%;
+    --popover-foreground: 36 30% 94%;
+    --primary: 25 95% 53%;
+    --primary-foreground: 36 20% 98%;
+    --secondary: 36 12% 12%;
+    --secondary-foreground: 36 30% 94%;
+    --muted: 36 12% 12%;
+    --muted-foreground: 36 10% 60%;
+    --accent: 36 12% 12%;
+    --accent-foreground: 36 30% 94%;
+    --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 14.9%;
-    --input: 0 0% 14.9%;
-    --ring: 0 0% 83.1%;
+    --border: 36 12% 15%;
+    --input: 36 12% 15%;
+    --ring: 25 95% 53%;
     --radius: 0.5rem;
   }
 
@@ -28,9 +57,20 @@
     border-color: hsl(var(--border));
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
-    background-color: hsl(var(--background));
+    /* "Dew" aura base color — MUST live on the body so the screen blend
+       layers composite against it (not against the gradient container). */
+    background-color: #100e0b;
     color: hsl(var(--foreground));
+  }
+
+  /* Display font for headings only */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
   }
 
   /* Custom Scrollbar */
@@ -51,7 +91,7 @@
 
   /* Selection */
   ::selection {
-    background: rgba(99, 102, 241, 0.3);
+    background: rgba(249, 115, 22, 0.35);
     color: white;
   }
 }
@@ -68,6 +108,78 @@
   @keyframes float {
     0%, 100% { transform: translateY(0px); }
     50% { transform: translateY(-20px); }
+  }
+}
+
+/* ── "Dew" Aura background ────────────────────────────────
+   Base color (#100e0b) lives on <body>. The container below
+   must stay transparent so the screen blend layers composite
+   against the page background. */
+.aura-bg {
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  /* NO background-color here — blend modes composite against body */
+}
+
+.aura-layer-1 {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 28% 32% at 32% 34%, rgba(36,125,119,0.30) 0%, rgba(22,66,64,0.13) 45%, transparent 78%);
+  mix-blend-mode: screen;
+  filter: blur(100px);
+  transform: translateZ(0);
+  will-change: transform;
+  pointer-events: none;
+}
+
+.aura-layer-2 {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 16% 18% at 32% 34%, rgba(82,169,160,0.14) 0%, transparent 70%);
+  mix-blend-mode: screen;
+  filter: blur(55px);
+  opacity: 0.8;
+  transform: translateZ(0);
+  will-change: transform;
+  pointer-events: none;
+}
+
+.aura-layer-3 {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 24% 28% at 78% 72%, rgba(25,91,89,0.16) 0%, transparent 78%);
+  mix-blend-mode: screen;
+  filter: blur(100px);
+  opacity: 0.7;
+  transform: translateZ(0);
+  will-change: transform;
+  pointer-events: none;
+}
+
+.aura-grain {
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: overlay;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .aura-layer-1 { filter: blur(144px); }
+  .aura-layer-2 { filter: blur(79px); }
+  .aura-layer-3 { filter: blur(144px); }
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 

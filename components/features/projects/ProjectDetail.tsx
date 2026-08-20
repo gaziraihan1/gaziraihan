@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { ArrowLeft, ExternalLink, Calendar, Clock, GitGraph } from 'lucide-react';
+import { ArrowLeft, ExternalLink, Calendar, Clock, GitGraph, Star } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
@@ -14,10 +14,24 @@ import { ProjectNavigation } from './ProjectNavigation';
 
 import type { ProjectDetailProps, ProjectTag } from '@/types/project';
 
+const statusStyles: Record<string, { label: string; dot: string }> = {
+  LIVE: { label: 'Live', dot: 'bg-emerald-500' },
+  IN_PROGRESS: { label: 'In Progress', dot: 'bg-amber-400' },
+  ARCHIVED: { label: 'Archived', dot: 'bg-gray-500' },
+};
+
+function formatDate(date: Date) {
+  return new Intl.DateTimeFormat('en-US', {
+    month: 'short',
+    year: 'numeric',
+  }).format(new Date(date));
+}
 
 export function ProjectDetail({ project, previousProject, nextProject }: ProjectDetailProps) {
+  const status = statusStyles[project.status] ?? { label: project.status, dot: 'bg-gray-500' };
+
   return (
-    <article className="min-h-screen bg-[#0a0a0a]">
+    <article className="min-h-screen">
       {/* Back Button */}
       <div className="container mx-auto px-4 py-16">
         <Button variant="ghost" size="sm" asChild className="gap-2">
@@ -28,6 +42,7 @@ export function ProjectDetail({ project, previousProject, nextProject }: Project
         </Button>
       </div>
 
+      {/* Hero */}
       <section className="container mx-auto px-4 mb-16">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -41,39 +56,39 @@ export function ProjectDetail({ project, previousProject, nextProject }: Project
                 <Badge
                   key={tag.id}
                   variant="outline"
-                  style={{ borderColor: tag.color + '40', color: tag.color! }}
+                  style={{ borderColor: (tag.color || '#ffffff') + '40', color: tag.color || '#ffffff' }}
                 >
                   {tag.name}
                 </Badge>
               ))}
             </div>
-            
-            <h1 className="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight">
+
+            <h1 className="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight tracking-tight">
               {project.title}
             </h1>
-            
+
             <p className="text-xl text-gray-400 max-w-3xl leading-relaxed">
               {project.summary}
             </p>
           </div>
 
           {/* Meta Info */}
-          <div className="flex flex-wrap gap-6 text-sm text-gray-500 mb-8 pb-8 border-b border-white/10">
+          <div className="flex flex-wrap gap-x-6 gap-y-3 text-sm text-gray-500 mb-8 pb-8 border-b border-white/10">
             <div className="flex items-center gap-2">
-              <Calendar className="w-4 h-4" />
-              <span>{new Date(project.createdAt).toLocaleDateString()}</span>
+              <Calendar className="w-4 h-4 text-amber-400/70" />
+              <span>Published {formatDate(project.createdAt)}</span>
             </div>
             <div className="flex items-center gap-2">
-              <Clock className="w-4 h-4" />
+              <Clock className="w-4 h-4 text-amber-400/70" />
               <span>Case Study</span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-green-500" />
-              <span>{project.status}</span>
+              <span className={`w-2 h-2 rounded-full ${status.dot}`} />
+              <span>{status.label}</span>
             </div>
           </div>
 
-          <div className="relative aspect-video rounded-2xl overflow-hidden border border-white/10 mb-8">
+          <div className="relative aspect-video rounded-2xl overflow-hidden border border-white/10 mb-8 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
             <Image
               src={project.thumbnail}
               alt={project.title}
@@ -81,8 +96,6 @@ export function ProjectDetail({ project, previousProject, nextProject }: Project
               className="object-cover"
               priority
               sizes="100vw"
-              loading='lazy'
-              fetchPriority='high'
             />
           </div>
 
@@ -119,32 +132,55 @@ export function ProjectDetail({ project, previousProject, nextProject }: Project
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
           <aside className="lg:col-span-4 lg:order-2">
             <div className="sticky top-24 space-y-8">
-              <Card className="bg-white/5 border-white/10">
+              <Card className="rounded-2xl border-white/10 bg-white/[0.04]">
                 <CardContent className="p-6 space-y-4">
                   <h3 className="text-lg font-semibold text-white">Project Overview</h3>
                   <div className="space-y-3 text-sm">
-                    <div>
-                      <p className="text-gray-500">Role</p>
-                      <p className="text-white">Full Stack Developer</p>
+                    <div className="flex items-center justify-between">
+                      <p className="text-gray-500">Status</p>
+                      <p className="flex items-center gap-2 text-white">
+                        <span className={`w-2 h-2 rounded-full ${status.dot}`} />
+                        {status.label}
+                      </p>
                     </div>
-                    <div>
+                    <div className="flex items-center justify-between">
                       <p className="text-gray-500">Timeline</p>
-                      <p className="text-white">3 Months</p>
+                      <p className="text-white text-right">
+                        {project.startDate ? formatDate(project.startDate) : formatDate(project.createdAt)}
+                        {' — '}
+                        {project.isCurrent
+                          ? 'Present'
+                          : project.endDate
+                            ? formatDate(project.endDate)
+                            : '—'}
+                      </p>
                     </div>
-                    <div>
-                      <p className="text-gray-500">Client</p>
-                      <p className="text-white">Confidential / Open Source</p>
+                    <div className="flex items-center justify-between">
+                      <p className="text-gray-500">Published</p>
+                      <p className="text-white">{formatDate(project.createdAt)}</p>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <p className="text-gray-500">Featured</p>
+                      <p className="flex items-center gap-1.5 text-white">
+                        <Star className={`w-3.5 h-3.5 ${project.featured ? 'text-amber-400' : 'text-gray-600'}`} />
+                        {project.featured ? 'Yes' : 'No'}
+                      </p>
                     </div>
                   </div>
                 </CardContent>
               </Card>
 
-              <Card className="bg-white/5 border-white/10">
+              <Card className="rounded-2xl border-white/10 bg-white/[0.04]">
                 <CardContent className="p-6 space-y-4">
                   <h3 className="text-lg font-semibold text-white">Technologies</h3>
                   <div className="flex flex-wrap gap-2">
-                    {project.tags.map((tag) => (
-                      <Badge key={tag.id} variant="secondary" className="text-xs">
+                    {project.tags.map((tag: ProjectTag) => (
+                      <Badge
+                        key={tag.id}
+                        variant="outline"
+                        className="text-xs"
+                        style={{ borderColor: (tag.color || '#ffffff') + '40', color: tag.color || '#ffffff' }}
+                      >
                         {tag.name}
                       </Badge>
                     ))}
@@ -168,10 +204,7 @@ export function ProjectDetail({ project, previousProject, nextProject }: Project
       )}
 
       <section className="container mx-auto px-4 mb-20">
-        <ProjectNavigation 
-          previous={previousProject} 
-          next={nextProject} 
-        />
+        <ProjectNavigation previous={previousProject} next={nextProject} />
       </section>
     </article>
   );

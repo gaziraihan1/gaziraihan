@@ -39,7 +39,6 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
             src={project.thumbnail}
             alt={project.title}
             fill
-            fetchPriority='high'
             loading='lazy'
             className="object-cover transition-transform duration-500 group-hover:scale-110"
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
@@ -48,17 +47,17 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
           
           {project.featured && (
             <div className="absolute top-3 right-3">
-              <Badge className="bg-indigo-500 text-white border-none">
+              <Badge className="bg-amber-500 text-white border-none">
                 Featured
               </Badge>
             </div>
           )}
 
-          <div className="absolute inset-0 bg-indigo-500/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4">
+          <div className="absolute inset-0 bg-amber-500/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4">
             {project.demoUrl && (
               <Link
                 href={project.demoUrl}
-                className="p-3 rounded-full bg-white text-indigo-600 hover:scale-110 transition-transform"
+                className="p-3 rounded-full bg-white text-amber-600 hover:scale-110 transition-transform"
               >
                 <ExternalLink className="w-5 h-5" />
               </Link>
@@ -66,7 +65,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
             {project.repoUrl && (
               <Link
                 href={project.repoUrl}
-                className="p-3 rounded-full bg-white text-indigo-600 hover:scale-110 transition-transform"
+                className="p-3 rounded-full bg-white text-amber-600 hover:scale-110 transition-transform"
               >
                 <GitBranch className="w-5 h-5" />
               </Link>
@@ -75,7 +74,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
         </div>
 
         <CardHeader className="pb-2">
-          <h3 className="text-lg font-semibold text-white group-hover:text-indigo-400 transition-colors">
+          <h3 className="text-lg font-semibold text-white group-hover:text-amber-300 transition-colors">
             {project.title}
           </h3>
           <p className="text-sm text-gray-400 line-clamp-2">{project.summary}</p>
@@ -102,7 +101,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
                   key={metric.id}
                   className="text-xs bg-white/5 rounded-lg p-2 text-center"
                 >
-                  <p className="text-indigo-400 font-semibold">{metric.value}</p>
+                  <p className="text-amber-400 font-semibold">{metric.value}</p>
                   <p className="text-gray-500">{metric.label}</p>
                 </div>
               ))}

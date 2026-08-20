@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import { Briefcase } from 'lucide-react';
 import { BentoCard } from '@/components/animations/BentoCard';
 import { Badge } from '@/components/ui/badge';
-import Link from 'next/link';
+import { CardSectionHeader } from '@/components/features/home/CardSectionHeader';
 import { ExperienceItem } from '@/types/experience';
 
 interface ExperienceCardProps {
@@ -22,12 +22,14 @@ export function ExperienceCard({ experience }: ExperienceCardProps) {
 
   return (
     <div className="md:col-span-1 md:row-span-2">
-      <BentoCard gradientColor="indigo" className="h-full">
+      <BentoCard accent="amber" className="h-full">
         <div className="flex flex-col h-full">
-          <div className="flex items-center gap-2 mb-6">
-            <Briefcase className="w-5 h-5 text-green-400" />
-            <h3 className="text-lg font-semibold text-white">Experience</h3>
-          </div>
+          <CardSectionHeader
+            icon={<Briefcase className="w-4 h-4" />}
+            title="Experience"
+            accent="amber"
+            action={{ label: 'Full timeline', href: '/about' }}
+          />
 
           <div className="flex-1 overflow-y-auto space-y-6">
             {experience.map((job, index) => (
@@ -36,9 +38,9 @@ export function ExperienceCard({ experience }: ExperienceCardProps) {
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: index * 0.1 }}
-                className="relative pl-6 border-l-2 border-white/10"
+                className="relative pl-6 border-l-2 border-amber-400/20"
               >
-                <div className="absolute -left-1.25 top-0 w-2.5 h-2.5 rounded-full bg-green-500" />
+                <div className="absolute -left-1.25 top-0 w-2.5 h-2.5 rounded-full bg-amber-400" />
 
                 <div className="space-y-2">
                   <div>
@@ -51,7 +53,7 @@ export function ExperienceCard({ experience }: ExperienceCardProps) {
                       {formatDate(job.startDate)} - {formatDate(job.endDate)}
                     </Badge>
                     {job.isCurrent && (
-                      <Badge className="text-[10px] px-1.5 py-0.5 bg-green-500/20 text-green-400 border-green-500/30">
+                      <Badge className="text-[10px] px-1.5 py-0.5 bg-emerald-500/20 text-emerald-400 border-emerald-500/30">
                         Current
                       </Badge>
                     )}
@@ -61,7 +63,7 @@ export function ExperienceCard({ experience }: ExperienceCardProps) {
                     <ul className="text-xs text-gray-500 space-y-1">
                       {job.highlights.slice(0, 2).map((highlight, i) => (
                         <li key={i} className="flex items-start gap-1.5">
-                          <span className="text-green-400 mt-1">•</span>
+                          <span className="text-amber-400 mt-1">•</span>
                           <span>{highlight}</span>
                         </li>
                       ))}
@@ -70,15 +72,6 @@ export function ExperienceCard({ experience }: ExperienceCardProps) {
                 </div>
               </motion.div>
             ))}
-          </div>
-
-          <div className="mt-4 pt-4 border-t border-white/10">
-            <Link
-              href="/about"
-              className="text-xs text-indigo-400 hover:text-indigo-300 transition-colors flex items-center gap-1"
-            >
-              View full timeline →
-            </Link>
           </div>
         </div>
       </BentoCard>

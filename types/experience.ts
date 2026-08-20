@@ -10,5 +10,5 @@ export type ExperienceItem = {
   highlights: string[];
   technologies: string[];
   order: number;
-  // ✅ Note: createdAt/updatedAt excluded because we don't select them
+  //  Note: createdAt/updatedAt excluded because we don't select them
 };

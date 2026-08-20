@@ -7,12 +7,12 @@ async function verifyAdmin() {
   });
 
   if (admin) {
-    console.log('✅ Admin user found:');
+    console.log(' Admin user found:');
     console.log(`   Email: ${admin.email}`);
     console.log(`   Name: ${admin.name}`);
     console.log(`   Role: ${admin.role}`);
   } else {
-    console.log('❌ No admin user found. Run seed script first.');
+    console.log(' No admin user found. Run seed script first.');
   }
 }
 

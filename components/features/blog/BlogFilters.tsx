@@ -33,17 +33,15 @@ export function BlogFilters({ tags, currentTag, currentSearch }: BlogFiltersProp
   const [searchValue, setSearchValue] = useState(currentSearch || '');
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   
-  // ✅ FIX 1: Hydration-safe state for client-only checks
   const [hasMounted, setHasMounted] = useState(false);
   const [isDesktop, setIsDesktop] = useState(true); // Default to true for SSR
 
-  // ✅ FIX 2: Defer window checks to useEffect (client-only)
   useEffect(() => {
     setHasMounted(true);
     setIsDesktop(window.innerWidth >= 768);
     
     const handleResize = () => setIsDesktop(window.innerWidth >= 768);
-    window.addEventListener('resize', handleResize, { passive: true }); // ✅ passive: true improves scroll performance
+    window.addEventListener('resize', handleResize, { passive: true });
     
     return () => {
       window.removeEventListener('resize', handleResize);
@@ -166,12 +164,10 @@ export function BlogFilters({ tags, currentTag, currentSearch }: BlogFiltersProp
 
   const hasActiveFilters = currentTag || currentSearch;
 
-  // ✅ FIX 3: Hydration-safe conditional rendering
   // Server & initial client render: show filters (isDesktop = true by default)
   // After mount: use actual viewport width
   const shouldShowFilters = hasMounted ? (isFilterOpen || isDesktop) : true;
 
-  // ✅ PERF 1: Simplify animations on mobile for better Lighthouse scores
   const motionProps = isDesktop
     ? {
         initial: { opacity: 0, y: 20 },
@@ -179,35 +175,33 @@ export function BlogFilters({ tags, currentTag, currentSearch }: BlogFiltersProp
         transition: { duration: 0.5, delay: 0.2, type: 'spring' as const, stiffness: 100, damping: 12 },
       }
     : {
-        // ✅ Mobile: simpler, faster animation
         initial: { opacity: 0 },
         animate: { opacity: 1 },
         transition: { duration: 0.2 },
       };
 
   return (
-    // ✅ PERF 2: Use CSS transitions for main wrapper (cheaper than Framer Motion)
     <div
       className="mb-8 space-y-4 transition-opacity duration-500"
       role="search"
       aria-label="Blog filters"
-      // ✅ PERF 3: GPU acceleration hint for animations
       style={{ willChange: 'opacity, transform' }}
     >
-      {/* Search Bar */}
-      <form onSubmit={handleSearch} className="relative" role="search">
-        <Search 
-          className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500 pointer-events-none" 
-          aria-hidden="true"
-        />
-        <Input
-          type="search"
-          placeholder="Search articles by title, content, or technology..."
-          value={searchValue}
-          onChange={handleSearchChange}
-          className="pl-10 pr-10 h-12 bg-white/5 border-white/10 text-white placeholder:text-gray-500 focus:border-indigo-500"
-          aria-label="Search blog posts"
-        />
+      <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 md:p-5 space-y-4">
+        {/* Search Bar */}
+        <form onSubmit={handleSearch} className="relative" role="search">
+          <Search
+            className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500 pointer-events-none"
+            aria-hidden="true"
+          />
+          <Input
+            type="search"
+            placeholder="Search articles by title, content, or technology..."
+            value={searchValue}
+            onChange={handleSearchChange}
+            className="pl-10 pr-10 h-12 bg-white/5 border-white/10 text-white placeholder:text-gray-500 focus:border-amber-400/50"
+            aria-label="Search blog posts"
+          />
         {searchValue && (
           <button
             type="button"
@@ -261,12 +255,9 @@ export function BlogFilters({ tags, currentTag, currentSearch }: BlogFiltersProp
         {shouldShowFilters && (
           <motion.div
             id="tag-filters"
-            // ✅ FIX 4: Prevent hydration warning for style mismatches
             suppressHydrationWarning
-            // ✅ PERF 4: Use simplified motion props based on viewport
             {...motionProps}
             className="overflow-hidden"
-            // ✅ PERF 5: GPU acceleration for smooth animations
             style={{ willChange: 'opacity, height' }}
           >
             {/* Desktop layout - always rendered for SSR, hidden on mobile via CSS */}
@@ -457,6 +448,7 @@ export function BlogFilters({ tags, currentTag, currentSearch }: BlogFiltersProp
           </motion.div>
         )}
       </AnimatePresence>
+      </div>
     </div>
   );
 }

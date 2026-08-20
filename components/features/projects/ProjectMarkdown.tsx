@@ -41,7 +41,7 @@ export function ProjectMarkdown({ content }: ProjectMarkdownProps) {
           ul: (props) => <ul className="list-disc list-inside text-gray-300 mb-4 space-y-2" {...props} />,
           ol: (props) => <ol className="list-decimal list-inside text-gray-300 mb-4 space-y-2" {...props} />,
           blockquote: (props) => (
-            <blockquote className="border-l-4 border-indigo-500 pl-4 italic text-gray-400 my-6" {...props} />
+            <blockquote className="border-l-4 border-amber-400 pl-4 italic text-gray-400 my-6" {...props} />
           ),
           img: (props) => (
             < Image
@@ -49,7 +49,6 @@ export function ProjectMarkdown({ content }: ProjectMarkdownProps) {
               alt={props.alt || 'Project image'}
               className="w-full h-64 md:h-96 my-8 rounded-lg object-cover border border-white/10"
               loading="lazy"
-              fetchPriority='high'
             />
           ),
         }}

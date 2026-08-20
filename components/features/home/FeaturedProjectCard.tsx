@@ -2,10 +2,11 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { ExternalLink, GitBranch } from 'lucide-react';
+import { ExternalLink, GitBranch, Code2 } from 'lucide-react';
 import { BentoCard } from '@/components/animations/BentoCard';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import { CardSectionHeader } from '@/components/features/home/CardSectionHeader';
 import Link from 'next/link';
 import Image from 'next/image';
 
@@ -26,7 +27,7 @@ export function FeaturedProjectsCard({ projects }: FeaturedProjectsCardProps) {
   if (projects.length === 0) {
     return (
       <div className="md:col-span-2 md:row-span-1">
-        <BentoCard gradientColor="purple" className="h-full">
+        <BentoCard accent="rose" className="h-full">
           <div className="flex flex-col justify-center items-center h-full p-6 text-center">
             <p className="text-gray-400 mb-4">Projects coming soon...</p>
             <Link href="/contact">
@@ -40,17 +41,14 @@ export function FeaturedProjectsCard({ projects }: FeaturedProjectsCardProps) {
 
   return (
     <div className="md:col-span-2 md:row-span-1">
-      <BentoCard gradientColor="purple" className="h-full">
+      <BentoCard accent="rose" className="h-full">
         <div className="flex flex-col h-full">
-          <div className="flex items-center justify-between mb-6">
-            <div className="flex items-center gap-2">
-              <Code2 className="w-5 h-5 text-purple-400" />
-              <h3 className="text-lg font-semibold text-white">Featured Projects</h3>
-            </div>
-            <Link href="/projects">
-              <Button variant="ghost" size="sm">View All →</Button>
-            </Link>
-          </div>
+          <CardSectionHeader
+            icon={<Code2 className="w-4 h-4" />}
+            title="Selected Work"
+            accent="rose"
+            action={{ label: 'View All', href: '/projects' }}
+          />
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 flex-1">
             {projects.map((project, index) => (
@@ -99,7 +97,8 @@ export function FeaturedProjectsCard({ projects }: FeaturedProjectsCardProps) {
                         href={project.demoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-gray-400 hover:text-white transition-colors"
+                        className="text-gray-400 hover:text-amber-300 transition-colors"
+                        aria-label={`${project.title} live demo`}
                       >
                         <ExternalLink className="w-4 h-4" />
                       </Link>
@@ -109,7 +108,8 @@ export function FeaturedProjectsCard({ projects }: FeaturedProjectsCardProps) {
                         href={project.repoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-gray-400 hover:text-white transition-colors"
+                        className="text-gray-400 hover:text-amber-300 transition-colors"
+                        aria-label={`${project.title} source code`}
                       >
                         <GitBranch className="w-4 h-4" />
                       </Link>
@@ -124,5 +124,3 @@ export function FeaturedProjectsCard({ projects }: FeaturedProjectsCardProps) {
     </div>
   );
 }
-
-import { Code2 } from 'lucide-react';

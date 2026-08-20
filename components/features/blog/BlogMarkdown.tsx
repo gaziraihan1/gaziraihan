@@ -65,7 +65,7 @@ export function BlogMarkdown({ content }: BlogMarkdownProps) {
         link.removeEventListener('click', handleAnchorClick);
       });
     };
-  }, [htmlContent, handleAnchorClick]); // ✅ Include dependencies
+  }, [htmlContent, handleAnchorClick]);
 
   return (
     <div 

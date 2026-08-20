@@ -46,7 +46,6 @@ export async function getAdminMessages({
   return cachedQuery(
     `${MESSAGES_CACHE_KEY}:page=${page}:limit=${limit}:search=${search || ""}:status=${status || "all"}`,
     async () => {
-      console.log(`🔍 Fetching admin messages (page ${page})...`);
       const fetchStart = Date.now();
       
       const skip = (page - 1) * limit;
@@ -87,7 +86,6 @@ export async function getAdminMessages({
       ]);
       
       const fetchTime = Date.now() - fetchStart;
-      console.log(`✅ Fetched ${messages.length} messages in ${fetchTime}ms`);
       
       return {
         messages: messages as AdminMessage[],

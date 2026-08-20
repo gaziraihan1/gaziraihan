@@ -14,10 +14,15 @@ interface BlogGridProps {
 }
 
 export function BlogGrid({ posts }: BlogGridProps) {
+  if (posts.length === 0) return null;
+
+  const [featured, ...rest] = posts;
+
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      {posts.map((post, index) => (
-        <BlogCard key={post.id} post={post} index={index} />
+      <BlogCard post={featured} index={0} featured />
+      {rest.map((post, index) => (
+        <BlogCard key={post.id} post={post} index={index + 1} />
       ))}
     </div>
   );

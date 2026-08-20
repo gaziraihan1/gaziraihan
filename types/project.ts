@@ -1,5 +1,5 @@
 // types/project.ts
-import type { Project, Tag, ProjectMetric } from '@prisma/client';
+import type { Project, Tag, ProjectMetric } from '@/generated/prisma/client';
 
 
 export interface ProjectFilterState {
@@ -18,23 +18,20 @@ export interface ProjectPagination {
 }
 // types/project.ts
 
-// ✅ Full project type with all relations
+//  Full project type with all relations
 export type ProjectWithRelations = Project & {
   tags: Tag[];
   metrics: ProjectMetric[];
-  images: string[];
-  demoUrl: string | null;
-  repoUrl: string | null;
 };
 
-// ✅ Simplified type for navigation (prev/next)
+//  Simplified type for navigation (prev/next)
 export interface NavigationProject {
   slug: string;
   title: string;
   thumbnail: string;
 }
 
-// ✅ Props for ProjectDetail component
+//  Props for ProjectDetail component
 export interface ProjectDetailProps {
   project: ProjectWithRelations;
   previousProject: NavigationProject | null;

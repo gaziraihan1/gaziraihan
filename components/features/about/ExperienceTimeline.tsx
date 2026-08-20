@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { ExperienceItem } from "@/types/experience";
 
 interface ExperienceTimelineProps {
-  experience: ExperienceItem[]; // ✅ Use custom type instead of Prisma type
+  experience: ExperienceItem[];
 }
 
 export function ExperienceTimeline({ experience }: ExperienceTimelineProps) {

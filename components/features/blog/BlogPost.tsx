@@ -79,11 +79,9 @@ export function BlogPost({ post }: BlogPostProps) {
           <Image
             src={post.thumbnail}
             alt={post.title}
-            width={200}
-            height={200}
-            className="w-full h-full object-cover"
-            fetchPriority='high'
-            loading='lazy'
+            fill
+            className="object-cover"
+            sizes="(max-width: 1024px) 100vw, 66vw"
           />
         </div>
       )}

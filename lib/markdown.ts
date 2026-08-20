@@ -2,21 +2,21 @@
 import { marked } from 'marked';
 import DOMPurify from 'isomorphic-dompurify';
 
-// ✅ Configure marked with v9+ compatible options
+//  Configure marked with v9+ compatible options
 marked.setOptions({
   breaks: true,
   gfm: true,
 });
 
-// ✅ Parse markdown to safe HTML
+//  Parse markdown to safe HTML
 export function parseMarkdownToHtml(markdown: string): string {
   const rawHtml = marked.parse(markdown) as string;
   
-  // ✅ Sanitize with DOMPurify (works in both server and client)
+  //  Sanitize with DOMPurify (works in both server and client)
   const cleanHtml = DOMPurify.sanitize(rawHtml, {
     ADD_ATTR: ['target'],
     FORCE_BODY: true,
-    // ✅ Optional: Add more security for serverless
+    //  Optional: Add more security for serverless
     ALLOWED_TAGS: [
       'h1', 'h2', 'h3', 'h4', 'h5', 'h6',
       'p', 'br', 'strong', 'em', 'u', 'del', 's', 'strike',
@@ -29,7 +29,7 @@ export function parseMarkdownToHtml(markdown: string): string {
   return cleanHtml;
 }
 
-// ✅ Extract headings for Table of Contents
+//  Extract headings for Table of Contents
 export function extractHeadings(markdown: string): Array<{ level: number; text: string; id: string }> {
   const headings: Array<{ level: number; text: string; id: string }> = [];
   const headingRegex = /^(#{1,6})\s+(.+)$/gm;

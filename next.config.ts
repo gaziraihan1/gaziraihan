@@ -1,6 +1,10 @@
 /** @type {import('next').NextConfig} */
+const path = require('path');
 const nextConfig = {
-  allowedDevOrigins: ["192.168.1.104"],
+  turbopack : {
+    root: path.resolve(__dirname),
+  },
+  allowedDevOrigins: ["192.168.1.104", "192.168.1.102"],
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "images.unsplash.com" },
@@ -19,10 +23,6 @@ const nextConfig = {
   typescript: {
     ignoreBuildErrors: false,
   },
-  experimental: {
-    optimizeCss: true,
-  },
-  // ✅ Remove empty turbopack — causes warnings in Next.js 16
 };
 
 module.exports = nextConfig;

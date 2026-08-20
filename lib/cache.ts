@@ -45,7 +45,7 @@ export async function cachedQuery<T>(
 ): Promise<T> {
   const cached = cache.get<T>(key);
   if (cached) {
-    console.log(`✅ Cache hit for: ${key}`);
+    console.log(` Cache hit for: ${key}`);
     return cached;
   }
   

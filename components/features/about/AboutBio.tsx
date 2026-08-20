@@ -15,11 +15,11 @@ export function AboutBio() {
         <div className="bg-white/5 border border-white/10 rounded-2xl p-8 md:p-12">
           <Quote className="w-8 h-8 text-indigo-400 mb-4" />
           <blockquote className="text-xl md:text-2xl text-gray-300 leading-relaxed italic">
-            &quot;I believe great software is built at the intersection of technical excellence 
-            and thoughtful design. Every line of code should serve a purpose, and every 
-            pixel should enhance the user experience.&quot;
+            &quot;My rule is simple: if it&apos;s slow or confusing, it&apos;s not
+            done yet. I&apos;d rather ship something small and solid than something
+            big and fragile.&quot;
           </blockquote>
-          <p className="mt-6 text-gray-500">— My Development Philosophy</p>
+          <p className="mt-6 text-gray-500">— How I work</p>
         </div>
       </motion.div>
 
@@ -34,10 +34,10 @@ export function AboutBio() {
           <div className="p-3 rounded-xl bg-indigo-500/10 w-fit mb-4">
             <Code2 className="w-6 h-6 text-indigo-400" />
           </div>
-          <h2 className="text-lg font-semibold text-white mb-2">The Engineer</h2>
+          <h2 className="text-lg font-semibold text-white mb-2">Code I'm proud of</h2>
           <p className="text-gray-400 text-sm leading-relaxed">
-            I write clean, maintainable code with a focus on performance and scalability. 
-            My backend expertise ensures robust systems that can handle growth.
+            I write code that&apos;s easy to read and easy to change. When something
+            breaks, I fix the cause, not the symptom.
           </p>
         </motion.div>
 
@@ -51,10 +51,10 @@ export function AboutBio() {
           <div className="p-3 rounded-xl bg-cyan-500/10 w-fit mb-4">
             <Palette className="w-6 h-6 text-cyan-400" />
           </div>
-          <h2 className="text-lg font-semibold text-white mb-2">The Designer</h2>
+          <h2 className="text-lg font-semibold text-white mb-2">Details I notice</h2>
           <p className="text-gray-400 text-sm leading-relaxed">
-            I care deeply about UX. Every interface I build is intuitive, accessible, 
-            and delightful to use. Design is not an afterthought—it&apos;s foundational.
+            I spend time on the small stuff — spacing, loading states, focus states.
+            They&apos;re the details people feel even when they don&apos;t see them.
           </p>
         </motion.div>
 
@@ -68,10 +68,10 @@ export function AboutBio() {
           <div className="p-3 rounded-xl bg-purple-500/10 w-fit mb-4">
             <Lightbulb className="w-6 h-6 text-purple-400" />
           </div>
-          <h2 className="text-lg font-semibold text-white mb-2">The Problem Solver</h2>
+          <h2 className="text-lg font-semibold text-white mb-2">Problems I dig into</h2>
           <p className="text-gray-400 text-sm leading-relaxed">
-            I thrive on complex challenges. Whether it&apos;s optimizing database queries 
-            or crafting smooth animations, I find elegant solutions to hard problems.
+            Give me a messy problem and I&apos;ll keep pulling at it until it makes
+            sense. I like untangling old code as much as building something new.
           </p>
         </motion.div>
       </div>

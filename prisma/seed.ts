@@ -191,12 +191,12 @@ async function main() {
   });
 
 
-  console.log("✅ Seeding completed!");
+  console.log(" Seeding completed!");
 }
 
 main()
   .catch((e) => {
-    console.error("❌ Seed error:", e);
+    console.error(" Seed error:", e);
     process.exit(1);
   })
   .finally(async () => {

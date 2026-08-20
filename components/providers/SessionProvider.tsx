@@ -3,7 +3,6 @@
 import { Session } from 'next-auth';
 import { SessionProvider } from 'next-auth/react';
 import PrivateLayoutWrapper from './PrivateLayoutWrapper';
-import ClientOnlyProviders from './ClientOnlyProviders';
 
 export default function AuthProvider({
   children,
@@ -14,7 +13,6 @@ export default function AuthProvider({
 }) {
   return (
     <SessionProvider session={session}>
-      <ClientOnlyProviders />
       <PrivateLayoutWrapper>
         {children}
       </PrivateLayoutWrapper>

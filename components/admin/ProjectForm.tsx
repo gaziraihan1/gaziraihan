@@ -12,6 +12,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Switch } from '@/components/ui/switch';
+import { Checkbox } from '@/components/ui/checkbox';
 import {
   Select,
   SelectContent,
@@ -37,9 +38,15 @@ export interface Project {
   status: 'LIVE' | 'ARCHIVED' | 'IN_PROGRESS';
   tags: Array<{ id: string; name: string; slug: string }>;
   metrics: Array<{ id: string; label: string; value: string }>;
+  startDate?: Date | null;
+  endDate?: Date | null;
+  isCurrent?: boolean;
   createdAt: Date;
   updatedAt: Date;
 }
+
+const toDateInput = (date?: Date | null) =>
+  date ? new Date(date).toISOString().split('T')[0] : '';
 
 const projectSchema = z.object({
   title: z.string().min(3, 'Title must be at least 3 characters').max(200, 'Title must be less than 200 characters'),
@@ -48,7 +55,6 @@ const projectSchema = z.object({
   description: z.string().min(100, 'Description must be at least 100 characters'),
   thumbnail: z.string().url('Thumbnail must be a valid URL'),
   images: z.array(z.string().url('Each image must be a valid URL')).optional(),
-  // ✅ FIXED: Use .nullable() to allow null values
   demoUrl: z.string().url('Demo URL must be a valid URL').nullable().optional().or(z.literal('')),
   repoUrl: z.string().url('Repo URL must be a valid URL').nullable().optional().or(z.literal('')),
   featured: z.boolean(),
@@ -58,6 +64,9 @@ const projectSchema = z.object({
     label: z.string().min(1, 'Metric label cannot be empty'),
     value: z.string().min(1, 'Metric value cannot be empty'),
   })).optional(),
+  startDate: z.string().optional().or(z.literal('')),
+  endDate: z.string().optional().or(z.literal('')),
+  isCurrent: z.boolean().optional(),
 });
 
 type FormData = z.infer<typeof projectSchema>;
@@ -84,6 +93,7 @@ export function ProjectForm({ project, availableTags }: ProjectFormProps) {
     handleSubmit,
     watch,
     control,
+    setValue,
     formState: { errors },
     reset,
   } = useForm<FormData>({
@@ -99,6 +109,9 @@ export function ProjectForm({ project, availableTags }: ProjectFormProps) {
       repoUrl: project?.repoUrl ?? '',
       featured: project?.featured ?? false,
       status: project?.status || 'LIVE',
+      startDate: toDateInput(project?.startDate),
+      endDate: toDateInput(project?.endDate),
+      isCurrent: project?.isCurrent ?? false,
       tags: [],
       metrics: [],
     },
@@ -116,6 +129,9 @@ export function ProjectForm({ project, availableTags }: ProjectFormProps) {
         ...data,
         demoUrl: data.demoUrl === '' ? null : data.demoUrl,
         repoUrl: data.repoUrl === '' ? null : data.repoUrl,
+        startDate: data.startDate || null,
+        endDate: data.isCurrent ? null : (data.endDate || null),
+        isCurrent: data.isCurrent ?? false,
         tags: selectedTags,
         metrics: metrics.filter((m) => m.label.trim() && m.value.trim()),
       };
@@ -301,6 +317,50 @@ export function ProjectForm({ project, availableTags }: ProjectFormProps) {
               )}
             />
             {errors.status && <p className="text-sm text-red-400 mt-1">{errors.status.message}</p>}
+          </div>
+
+          <div className="space-y-3">
+            <Label className="text-gray-300">Timeline</Label>
+            <div className="grid grid-cols-2 gap-4">
+              <div className="space-y-2">
+                <Label className="text-xs text-gray-400">Start Date</Label>
+                <Input
+                  type="date"
+                  {...register('startDate')}
+                  className="bg-white/5 border-white/10 text-white"
+                />
+              </div>
+              <div className="space-y-2">
+                <Label className="text-xs text-gray-400">End Date</Label>
+                <Input
+                  type="date"
+                  {...register('endDate')}
+                  className="bg-white/5 border-white/10 text-white"
+                  disabled={watch('isCurrent')}
+                />
+              </div>
+            </div>
+            <Controller
+              name="isCurrent"
+              control={control}
+              render={({ field }) => (
+                <div className="flex items-center gap-2">
+                  <Checkbox
+                    id="isCurrent"
+                    checked={field.value}
+                    onCheckedChange={(checked) => {
+                      field.onChange(checked);
+                      if (checked) {
+                        setValue('endDate', '');
+                      }
+                    }}
+                  />
+                  <Label htmlFor="isCurrent" className="text-gray-300 cursor-pointer">
+                    I&apos;m still working on this project
+                  </Label>
+                </div>
+              )}
+            />
           </div>
 
           <div className="space-y-2">

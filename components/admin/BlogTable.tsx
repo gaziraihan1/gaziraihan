@@ -30,7 +30,7 @@ import {
 import Image from 'next/image';
 import Link from 'next/link';
 import { toast } from 'sonner';
-import { deleteBlogPost, toggleBlogPostPublish } from '@/actions/adminBlog'; // ✅ Fixed: kebab-case
+import { deleteBlogPost, toggleBlogPostPublish } from '@/actions/adminBlog';
 
 interface BlogPost {
   id: string;
@@ -153,7 +153,7 @@ export function BlogTable({ posts }: { posts: BlogPost[] }) {
                             alt={post.title}
                             fill
                             className="object-cover"
-                            fetchPriority='high'
+                            fetchpriority='high'
                             loading='lazy'
                           />
                         </div>

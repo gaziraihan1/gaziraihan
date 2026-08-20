@@ -31,7 +31,7 @@ export function ProjectMetrics({ metrics }: { metrics: Metric[] }) {
             viewport={{ once: true }}
             className="text-center"
           >
-            <div className="inline-flex items-center justify-center p-3 rounded-full bg-indigo-500/10 text-indigo-400 mb-4">
+            <div className="inline-flex items-center justify-center p-3 rounded-full bg-amber-400/10 text-amber-400 mb-4">
               <Icon className="w-6 h-6" />
             </div>
             <div className="text-3xl md:text-4xl font-bold text-white mb-2">{metric.value}</div>

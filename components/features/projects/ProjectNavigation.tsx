@@ -36,7 +36,6 @@ export function ProjectNavigation({
                 fill
                 className="object-cover"
                 loading='lazy'
-                fetchPriority='high'
               />
             </div>
             <div>
@@ -44,7 +43,7 @@ export function ProjectNavigation({
                 <ArrowLeft className="w-4 h-4" />
                 Previous Project
               </div>
-              <h3 className="text-lg font-semibold text-white group-hover:text-indigo-400 transition-colors">
+              <h3 className="text-lg font-semibold text-white group-hover:text-amber-300 transition-colors">
                 {previous.title}
               </h3>
             </div>
@@ -63,7 +62,7 @@ export function ProjectNavigation({
                 Next Project
                 <ArrowRight className="w-4 h-4" />
               </div>
-              <h3 className="text-lg font-semibold text-white group-hover:text-indigo-400 transition-colors">
+              <h3 className="text-lg font-semibold text-white group-hover:text-amber-300 transition-colors">
                 {next.title}
               </h3>
             </div>
@@ -73,7 +72,6 @@ export function ProjectNavigation({
                 alt={next.title}
                 fill
                 className="object-cover"
-                fetchPriority='high'
                 loading='lazy'
               />
             </div>
