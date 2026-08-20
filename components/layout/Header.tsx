@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -34,9 +35,19 @@ export function Header() {
         )}
       >
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">
-          <Link href="/" className="text-xl font-bold tracking-tight">
-            <span className="text-white">Raihan </span>
-            <span className="text-indigo-400">Gazi</span>
+          <Link href="/" className="flex items-center gap-2">
+            <Image
+              src="/raihan-logo.png"
+              alt="Raihan Gazi logo"
+              width={32}
+              height={32}
+              className="h-8 w-8 rounded-lg object-cover"
+              priority
+            />
+            <span className="text-xl font-bold tracking-tight">
+              <span className="text-white">Raihan </span>
+              <span className="text-indigo-400">Gazi</span>
+            </span>
           </Link>
 
           <nav className="hidden md:flex items-center gap-8">

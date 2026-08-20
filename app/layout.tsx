@@ -3,6 +3,7 @@ import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import AuthProvider from "@/components/providers/SessionProvider";
 import { AuraBackground } from "@/components/layout/AuraBackground";
+import { PageTransitionLoader } from "@/components/layout/PageTransitionLoader";
 import { auth } from "@/lib/auth";
 import { siteConfig } from "@/config/site";
 
@@ -67,6 +68,7 @@ export default async function RootLayout({
       <body className={`${inter.variable} ${jetbrainsMono.variable} ${spaceGrotesk.variable} font-sans antialiased bg-background text-white`}>
         <AuthProvider session={session}>
           <AuraBackground>{children}</AuraBackground>
+          <PageTransitionLoader />
         </AuthProvider>
       </body>
     </html>

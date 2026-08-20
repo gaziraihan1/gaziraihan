@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
+import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   LayoutDashboard,
@@ -87,9 +88,13 @@ export function AdminSidebar() {
         )}
       >
         <Link href="/admin" className="flex items-center gap-3 mb-8">
-          <div className="p-2 rounded-lg bg-indigo-500/20">
-            <Code2 className="w-6 h-6 text-indigo-400" />
-          </div>
+          <Image
+            src="/raihan-logo.png"
+            alt="Raihan Gazi logo"
+            width={40}
+            height={40}
+            className="h-10 w-10 rounded-xl object-cover"
+          />
           <span className="text-lg font-bold text-white">Admin Panel</span>
         </Link>
 
