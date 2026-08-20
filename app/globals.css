@@ -216,6 +216,32 @@
   pointer-events: none;
 }
 
+/* Mobile performance optimizations */
+@media (max-width: 767px) {
+  .aura-grain {
+    display: none; /* Disable expensive grain effect on mobile */
+  }
+  
+  .aura-layer-1 {
+    filter: blur(60px); /* Reduce blur on mobile */
+  }
+  
+  .aura-layer-2 {
+    filter: blur(35px); /* Reduce blur on mobile */
+  }
+  
+  .aura-layer-3 {
+    filter: blur(60px); /* Reduce blur on mobile */
+  }
+  
+  /* Disable will-change on mobile to reduce GPU memory */
+  .aura-layer-1,
+  .aura-layer-2,
+  .aura-layer-3 {
+    will-change: auto;
+  }
+}
+
 @media (min-width: 768px) {
   .aura-layer-1 { filter: blur(144px); }
   .aura-layer-2 { filter: blur(79px); }

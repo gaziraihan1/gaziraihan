@@ -2,6 +2,7 @@
 
 import { ReactNode } from 'react';
 import { cn } from '@/lib/utils';
+import { useMobile } from '@/hooks/useMobile';
 
 type Accent = 'orange' | 'amber' | 'rose' | 'teal' | 'none';
 
@@ -35,7 +36,25 @@ const accentStyles: Record<Accent, { glow: string; hover: string }> = {
 };
 
 export function BentoCard({ children, className, accent = 'none' }: BentoCardProps) {
+  const isMobile = useMobile();
   const styles = accentStyles[accent];
+
+  // On mobile, disable expensive hover effects and transitions
+  if (isMobile) {
+    return (
+      <div
+        className={cn(
+          'group relative overflow-hidden rounded-2xl border border-white/10',
+          'bg-white/[0.04]',
+          'shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]',
+          className
+        )}
+      >
+        <div aria-hidden="true" className={cn('pointer-events-none absolute inset-0', styles.glow)} />
+        <div className="relative z-10 h-full p-6">{children}</div>
+      </div>
+    );
+  }
 
   return (
     <div

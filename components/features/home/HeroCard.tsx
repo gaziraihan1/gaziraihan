@@ -6,6 +6,7 @@ import { BentoCard } from '@/components/animations/BentoCard';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import Link from 'next/link';
+import { useMobile } from '@/hooks/useMobile';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -34,16 +35,30 @@ const itemVariants = {
 const focusAreas = ['React', 'Next.js', 'TypeScript'];
 
 export function HeroCard() {
+  const isMobile = useMobile();
+
+  // On mobile, use simple fade instead of complex spring animations
+  const mobileVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: { duration: 0.3 }
+    }
+  };
+
+  const currentVariants = isMobile ? mobileVariants : containerVariants;
+  const currentItemVariants = isMobile ? mobileVariants : itemVariants;
+
   return (
     <div className="md:col-span-2 md:row-span-2">
       <BentoCard accent="orange" className="h-full">
         <motion.div
           className="flex flex-col justify-center h-full"
-          variants={containerVariants}
+          variants={currentVariants}
           initial="hidden"
           animate="visible"
         >
-          <motion.div variants={itemVariants} className="mb-6">
+          <motion.div variants={currentItemVariants} className="mb-6">
             <Badge variant="secondary" className="gap-2 px-3 py-1">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
@@ -54,7 +69,7 @@ export function HeroCard() {
           </motion.div>
 
           <motion.h1
-            variants={itemVariants}
+            variants={currentItemVariants}
             className="text-3xl md:text-5xl lg:text-6xl font-bold text-white mb-6 tracking-tight leading-tight"
           >
             I build web apps that{' '}
@@ -65,7 +80,7 @@ export function HeroCard() {
           </motion.h1>
 
           <motion.p
-            variants={itemVariants}
+            variants={currentItemVariants}
             className="text-gray-400 text-lg md:text-xl mb-8 max-w-xl leading-relaxed"
           >
             I&apos;m Raihan, a full-stack developer in Dhaka, Bangladesh. I take
@@ -73,7 +88,7 @@ export function HeroCard() {
             and I care about the details in between.
           </motion.p>
 
-          <motion.div variants={itemVariants} className="flex flex-wrap gap-4">
+          <motion.div variants={currentItemVariants} className="flex flex-wrap gap-4">
             <Button size="lg" asChild className="group">
               <Link href="/projects">
                 View My Work
@@ -90,7 +105,7 @@ export function HeroCard() {
           </motion.div>
 
           <motion.div
-            variants={itemVariants}
+            variants={currentItemVariants}
             className="mt-10 pt-6 border-t border-white/10 flex flex-wrap items-center gap-2"
           >
             <span className="text-xs text-gray-500 mr-1">Focused on</span>
