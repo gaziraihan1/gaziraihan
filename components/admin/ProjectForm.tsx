@@ -23,6 +23,7 @@ import {
 import { toast } from 'sonner';
 import { createProject, updateProject } from '@/actions/adminProjects';
 import { useRouter } from 'next/navigation';
+import Image from 'next/image';
 
 export interface Project {
   id: string;
@@ -74,9 +75,10 @@ type FormData = z.infer<typeof projectSchema>;
 interface ProjectFormProps {
   project?: Project | null;
   availableTags: Array<{ id: string; name: string; slug: string; color?: string }>;
+  mode?: 'edit' | 'create';
 }
 
-export function ProjectForm({ project, availableTags }: ProjectFormProps) {
+export function ProjectForm({ project, availableTags, mode }: ProjectFormProps) {
   const router = useRouter();
   const [isPreview, setIsPreview] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
