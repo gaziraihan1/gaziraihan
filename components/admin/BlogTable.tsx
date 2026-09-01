@@ -27,6 +27,13 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 import Image from 'next/image';
 import Link from 'next/link';
 import { toast } from 'sonner';
@@ -93,15 +100,16 @@ export function BlogTable({ posts }: { posts: BlogPost[] }) {
             className="pl-10 bg-white/5 border-white/10 text-white"
           />
         </div>
-        <select
-          value={statusFilter}
-          onChange={(e) => setStatusFilter(e.target.value)}
-          className="px-4 py-2 rounded-lg bg-white/5 border border-white/10 text-white text-sm"
-        >
-          <option value="all">All Status</option>
-          <option value="published">Published</option>
-          <option value="draft">Draft</option>
-        </select>
+        <Select value={statusFilter} onValueChange={(value) => setStatusFilter(value)}>
+          <SelectTrigger className="w-[160px] bg-white/5 border-white/10 text-white">
+            <SelectValue placeholder="All Status" />
+          </SelectTrigger>
+          <SelectContent className="bg-[#1a1a1a] border-white/10">
+            <SelectItem value="all">All Status</SelectItem>
+            <SelectItem value="published">Published</SelectItem>
+            <SelectItem value="draft">Draft</SelectItem>
+          </SelectContent>
+        </Select>
       </div>
 
       <div className="rounded-lg border border-white/10 overflow-visible">
@@ -196,7 +204,7 @@ export function BlogTable({ posts }: { posts: BlogPost[] }) {
                         </DropdownMenuTrigger>
                         <DropdownMenuContent 
                           align="end" 
-                          className="z-100 bg-[#0a0a0a] border-white/10"
+                          className="z-50 bg-[#0a0a0a] border-white/10"
                           sideOffset={4}
                         >
                           <DropdownMenuItem asChild>

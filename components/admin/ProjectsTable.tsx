@@ -104,7 +104,7 @@ export function ProjectsTable({ projects }: { projects: Project[] }) {
           <SelectTrigger className="w-[140px] bg-white/5 border-white/10 text-white">
             <SelectValue placeholder="All Status" />
           </SelectTrigger>
-          <SelectContent className="z-50 bg-[#1a1a1a] border-white/10">
+          <SelectContent className="bg-[#1a1a1a] border-white/10">
             <SelectItem value="all">All Status</SelectItem>
             <SelectItem value="LIVE">Live</SelectItem>
             <SelectItem value="ARCHIVED">Archived</SelectItem>

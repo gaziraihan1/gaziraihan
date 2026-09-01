@@ -27,6 +27,13 @@ import {
   DropdownMenuTrigger,
   DropdownMenuSeparator,
 } from '@/components/ui/dropdown-menu';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 import { toast } from 'sonner';
 import { AdminMessage } from '@/actions/adminMessage';
 import { updateMessageStatus, deleteMessage } from '@/actions/adminMessage';
@@ -119,17 +126,17 @@ export function MessagesTable({ messages, pagination, currentParams }: MessagesT
             aria-label="Search messages"
           />
         </div>
-        <select
-          value={statusFilter}
-          onChange={(e) => setStatusFilter(e.target.value)}
-          className="w-full sm:w-auto px-4 py-2 rounded-lg bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
-          aria-label="Filter by status"
-        >
-          <option value="all">All Status</option>
-          <option value="UNREAD">Unread</option>
-          <option value="READ">Read</option>
-          <option value="ARCHIVED">Archived</option>
-        </select>
+        <Select value={statusFilter} onValueChange={(value) => setStatusFilter(value)}>
+          <SelectTrigger className="w-full sm:w-[160px] bg-white/5 border-white/10 text-white">
+            <SelectValue placeholder="All Status" />
+          </SelectTrigger>
+          <SelectContent className="bg-[#1a1a1a] border-white/10">
+            <SelectItem value="all">All Status</SelectItem>
+            <SelectItem value="UNREAD">Unread</SelectItem>
+            <SelectItem value="READ">Read</SelectItem>
+            <SelectItem value="ARCHIVED">Archived</SelectItem>
+          </SelectContent>
+        </Select>
       </div>
 
       <div className="rounded-lg border border-white/10 overflow-x-auto overflow-y-visible">
@@ -209,7 +216,7 @@ export function MessagesTable({ messages, pagination, currentParams }: MessagesT
                         </DropdownMenuTrigger>
                         <DropdownMenuContent 
                           align="end" 
-                          className="z-100 bg-[#0a0a0a] border-white/10"
+                          className="z-50 bg-[#0a0a0a] border-white/10"
                           sideOffset={4}
                           suppressHydrationWarning
                         >

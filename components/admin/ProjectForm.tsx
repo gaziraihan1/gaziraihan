@@ -434,7 +434,7 @@ export function ProjectForm({ project, availableTags, mode }: ProjectFormProps) 
                   <SelectTrigger className="bg-white/5 border-white/10 text-white mt-2">
                     <SelectValue placeholder="Select status" />
                   </SelectTrigger>
-                  <SelectContent>
+                  <SelectContent className="z-50 bg-[#1a1a1a] border-white/10">
                     <SelectItem value="LIVE">Live</SelectItem>
                     <SelectItem value="ARCHIVED">Archived</SelectItem>
                     <SelectItem value="IN_PROGRESS">In Progress</SelectItem>
