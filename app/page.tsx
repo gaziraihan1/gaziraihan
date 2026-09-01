@@ -1,28 +1,20 @@
 import { Suspense } from "react";
 import { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { BentoCard } from "@/components/animations/BentoCard";
-import { Button } from "@/components/ui/button";
 import { prisma } from "@/lib/prisma";
 import { cachedQuery } from "@/lib/cache";
 import { cache } from "@/lib/cache";
-import { BentoGridSkeleton } from "@/components/features/home/BentoGridSkeleton";
-import { HeroCard } from "@/components/features/home/HeroCard";
-import { TechStackCard } from "@/components/features/home/TechStatCard";
-import {
-  GitHubStatsCard,
-  type GitHubStats,
-} from "@/components/features/home/GithubStatsCard";
-import { FeaturedProjectsCard } from "@/components/features/home/FeaturedProjectCard";
-import { ExperienceCard } from "@/components/features/home/ExperienedCard";
-import { BlogPreviewCard } from "@/components/features/home/BlogPreviewCard";
-import { ContactCard } from "@/components/features/home/ContactCard";
+import { HeroSection } from "@/components/features/home/HeroSection";
+import { SkillsMarquee } from "@/components/features/home/SkillsMarquee";
+import { FeaturedWork } from "@/components/features/home/FeaturedWork";
+import { ExperienceSection } from "@/components/features/home/ExperienceSection";
+import { BlogSection } from "@/components/features/home/BlogSection";
+import { CtaSection } from "@/components/features/home/CtaSection";
+import { HomeSkeleton } from "@/components/features/home/HomeSkeleton";
 import { TechSkill } from "@/types/skills";
+import { GitHubStats } from "@/components/features/home/GithubStatsCard";
 
-export const revalidate = 3600; // 1 hour ISR
-
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "Home",
@@ -43,21 +35,20 @@ export const metadata: Metadata = {
   },
 };
 
-
 const HOME_CACHE_KEYS = {
-  SKILLS:     "home:skills",
-  PROJECTS:   "home:projects",
+  SKILLS: "home:skills",
+  PROJECTS: "home:projects",
   EXPERIENCE: "home:experience",
-  BLOG:       "home:blog",
-  GITHUB:     "home:github",
+  BLOG: "home:blog",
+  GITHUB: "home:github",
 } as const;
 
 const TTL = {
-  SKILLS:     24 * 60 * 60 * 1000,      // 24 hours
-  PROJECTS:   60 * 60 * 1000,           // 1 hour
-  EXPERIENCE: 7 * 24 * 60 * 60 * 1000, // 7 days
-  BLOG:       60 * 60 * 1000,           // 1 hour
-  GITHUB:     30 * 60 * 1000,           // 30 minutes
+  SKILLS: 24 * 60 * 60 * 1000,
+  PROJECTS: 60 * 60 * 1000,
+  EXPERIENCE: 7 * 24 * 60 * 60 * 1000,
+  BLOG: 60 * 60 * 1000,
+  GITHUB: 30 * 60 * 1000,
 } as const;
 
 const FALLBACK_GITHUB_STATS: GitHubStats = {
@@ -66,7 +57,6 @@ const FALLBACK_GITHUB_STATS: GitHubStats = {
   totalStars: 0,
   topRepos: [],
 };
-
 
 async function getHomeSkills() {
   return cachedQuery(
@@ -92,7 +82,7 @@ async function getHomeProjects() {
         select: {
           id: true, title: true, slug: true, summary: true,
           thumbnail: true, featured: true, status: true, order: true,
-          tags:    { select: { id: true, name: true, slug: true, color: true } },
+          tags: { select: { id: true, name: true, slug: true, color: true } },
           metrics: { select: { id: true, label: true, value: true } },
         },
         where: { featured: true, status: "LIVE" },
@@ -133,7 +123,7 @@ async function getHomeBlogPosts() {
         },
         where: { published: true },
         orderBy: { publishedAt: "desc" },
-        take: 2,
+        take: 3,
       }),
     TTL.BLOG,
   );
@@ -145,13 +135,10 @@ async function getGitHubStats(): Promise<GitHubStats> {
 
   try {
     const baseUrl = process.env.NEXT_PUBLIC_APP_URL ?? process.env.NEXTAUTH_URL ?? 'http://localhost:3000';
-
     const res = await fetch(`${baseUrl}/api/github-stats`, {
       next: { revalidate: TTL.GITHUB / 1000 },
     });
-
     if (!res.ok) throw new Error(`GitHub stats API returned ${res.status}`);
-
     return (await res.json()) as GitHubStats;
   } catch (error) {
     console.error("Failed to fetch GitHub stats for home page:", error);
@@ -170,76 +157,47 @@ async function getHomeData() {
     ]);
 
   return {
-    skills:      skills.status      === "fulfilled" ? skills.value      : [],
-    projects:    projects.status    === "fulfilled" ? projects.value    : [],
-    experience:  experience.status  === "fulfilled" ? experience.value  : [],
-    blogPosts:   blogPosts.status   === "fulfilled" ? blogPosts.value   : [],
+    skills: skills.status === "fulfilled" ? skills.value : [],
+    projects: projects.status === "fulfilled" ? projects.value : [],
+    experience: experience.status === "fulfilled" ? experience.value : [],
+    blogPosts: blogPosts.status === "fulfilled" ? blogPosts.value : [],
     githubStats: githubStats.status === "fulfilled" ? githubStats.value : FALLBACK_GITHUB_STATS,
   };
 }
-
 
 export default async function HomePage() {
   const data = await getHomeData();
 
   return (
-    <div className="container mx-auto px-4 md:px-8 xl:px-4 py-20">
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 auto-rows-[minmax(190px,auto)]">
+    <div className="min-h-screen m">
+      {/* Hero - full viewport height, bold statement */}
+      <HeroSection />
 
-        <HeroCard />
+      {/* Skills - infinite horizontal scroll marquee */}
+      <Suspense fallback={<HomeSkeleton variant="marquee" />}>
+        <SkillsMarquee skills={data.skills} />
+      </Suspense>
 
-        <Suspense fallback={<BentoGridSkeleton className="md:col-span-1 md:row-span-1" />}>
-          <TechStackCard skills={data.skills} />
-        </Suspense>
+      {/* Featured Work - asymmetric project grid */}
+      <Suspense fallback={<HomeSkeleton variant="projects" />}>
+        <FeaturedWork projects={data.projects} />
+      </Suspense>
 
-        <Suspense fallback={<BentoGridSkeleton className="md:col-span-1 md:row-span-1" />}>
-          <GitHubStatsCard initialStats={data.githubStats} />
-        </Suspense>
+      {/* Experience + GitHub - side by side */}
+      <Suspense fallback={<HomeSkeleton variant="experience" />}>
+        <ExperienceSection
+          experience={data.experience}
+          githubStats={data.githubStats}
+        />
+      </Suspense>
 
-        <Suspense fallback={<BentoGridSkeleton className="md:col-span-2 md:row-span-1" />}>
-          <FeaturedProjectsCard projects={data.projects} />
-        </Suspense>
+      {/* Blog Posts */}
+      <Suspense fallback={<HomeSkeleton variant="blog" />}>
+        <BlogSection posts={data.blogPosts} />
+      </Suspense>
 
-        <Suspense fallback={<BentoGridSkeleton className="md:col-span-1 md:row-span-2" />}>
-          <ExperienceCard experience={data.experience} />
-        </Suspense>
-
-        <Suspense fallback={<BentoGridSkeleton className="md:col-span-1 md:row-span-1" />}>
-          <BlogPreviewCard posts={data.blogPosts} />
-        </Suspense>
-
-        <Suspense fallback={<BentoGridSkeleton className="md:col-span-1 md:row-span-1" />}>
-          <ContactCard />
-        </Suspense>
-
-        <section className="md:col-span-2 lg:col-span-3">
-          <BentoCard accent="amber" className="h-full">
-            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-              <div>
-                <h2 className="text-2xl md:text-3xl font-bold text-white mb-2 tracking-tight">
-                  Let&apos;s build something together.
-                </h2>
-                <p className="text-gray-400 max-w-xl">
-                  I&apos;m currently open to freelance work and new opportunities.
-                  Tell me about your idea — I usually reply within a day or two.
-                </p>
-              </div>
-              <div className="flex flex-wrap gap-4 shrink-0">
-                <Button size="lg" asChild>
-                  <Link href="/contact">
-                    Start a conversation
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </Link>
-                </Button>
-                <Button size="lg" variant="outline" asChild>
-                  <Link href="/about">Learn more</Link>
-                </Button>
-              </div>
-            </div>
-          </BentoCard>
-        </section>
-
-      </div>
+      {/* CTA */}
+      <CtaSection />
     </div>
   );
 }
