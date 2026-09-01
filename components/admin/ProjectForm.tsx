@@ -450,19 +450,39 @@ export function ProjectForm({ project, availableTags, mode }: ProjectFormProps) 
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label className="text-xs text-gray-400">Start Date</Label>
-                <Input
-                  type="date"
-                  {...register('startDate')}
-                  className="bg-white/5 border-white/10 text-white"
+                <Controller
+                  name="startDate"
+                  control={control}
+                  render={({ field }) => (
+                    <Input
+                      type="date"
+                      value={field.value || ''}
+                      onChange={field.onChange}
+                      onBlur={field.onBlur}
+                      name={field.name}
+                      ref={field.ref}
+                      className="bg-white/5 border-white/10 text-white"
+                    />
+                  )}
                 />
               </div>
               <div className="space-y-2">
                 <Label className="text-xs text-gray-400">End Date</Label>
-                <Input
-                  type="date"
-                  {...register('endDate')}
-                  className="bg-white/5 border-white/10 text-white"
-                  disabled={watch('isCurrent')}
+                <Controller
+                  name="endDate"
+                  control={control}
+                  render={({ field }) => (
+                    <Input
+                      type="date"
+                      value={field.value || ''}
+                      onChange={field.onChange}
+                      onBlur={field.onBlur}
+                      name={field.name}
+                      ref={field.ref}
+                      className="bg-white/5 border-white/10 text-white"
+                      disabled={watch('isCurrent')}
+                    />
+                  )}
                 />
               </div>
             </div>
@@ -504,7 +524,7 @@ export function ProjectForm({ project, availableTags, mode }: ProjectFormProps) 
                   <Switch
                     checked={field.value}
                     onCheckedChange={field.onChange}
-                    className="data-[state=checked]:bg-amber-500"
+                    className="data-[state=checked]:bg-amber-500 data-[state=unchecked]:bg-white/20"
                   />
                 )}
               />
