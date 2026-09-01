@@ -489,18 +489,26 @@ export function ProjectForm({ project, availableTags, mode }: ProjectFormProps) 
             />
           </div>
 
-          <div className="space-y-2">
-            <Controller
-              name="featured"
-              control={control}
-              render={({ field }) => (
-                <Switch
-                  checked={field.value}
-                  onCheckedChange={field.onChange}
-                />
-              )}
-            />
-            <Label className="text-gray-300 cursor-pointer">Featured on homepage</Label>
+          <div className="rounded-lg border border-white/10 bg-white/[0.03] p-4">
+            <div className="flex items-center justify-between">
+              <div className="space-y-1">
+                <Label className="text-gray-200 font-medium">Featured on Homepage</Label>
+                <p className="text-xs text-gray-500">
+                  Show this project in the &quot;Selected Work&quot; section on the homepage
+                </p>
+              </div>
+              <Controller
+                name="featured"
+                control={control}
+                render={({ field }) => (
+                  <Switch
+                    checked={field.value}
+                    onCheckedChange={field.onChange}
+                    className="data-[state=checked]:bg-amber-500"
+                  />
+                )}
+              />
+            </div>
           </div>
 
           <div>

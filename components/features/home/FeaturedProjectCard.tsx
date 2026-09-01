@@ -83,7 +83,7 @@ export function FeaturedProjectsCard({ projects }: FeaturedProjectsCardProps) {
                         key={tag.name}
                         variant="secondary"
                         className="text-[10px] px-1.5 py-0.5"
-                        style={{ borderColor: tag.color + '40', color: tag.color }}
+                        style={{ borderColor: (tag.color || '#ffffff') + '40', color: tag.color || '#ffffff' }}
                       >
                         {tag.name}
                       </Badge>

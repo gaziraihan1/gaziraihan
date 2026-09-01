@@ -2,7 +2,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Edit, Trash2, ExternalLink, Eye, EyeOff, Search } from 'lucide-react';
+import { Edit, Trash2, ExternalLink, Eye, EyeOff, Search, MoreHorizontal } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -26,8 +26,16 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 import Image from 'next/image';
 import Link from 'next/link';
 import { deleteProject, toggleProjectStatus } from '@/actions/adminProjects';
@@ -89,16 +97,20 @@ export function ProjectsTable({ projects }: { projects: Project[] }) {
             aria-label="Search projects"
           />
         </div>
-        <select
+        <Select
           value={statusFilter}
-          onChange={(e) => setStatusFilter(e.target.value)}
-          className="px-4 py-2 rounded-lg bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
-          aria-label="Filter by status"
+          onValueChange={(value) => setStatusFilter(value)}
         >
-          <option value="all">All Status</option>
-          <option value="LIVE">Live</option>
-          <option value="ARCHIVED">Archived</option>
-        </select>
+          <SelectTrigger className="w-[140px] bg-white/5 border-white/10 text-white">
+            <SelectValue placeholder="All Status" />
+          </SelectTrigger>
+          <SelectContent className="z-50 bg-[#1a1a1a] border-white/10">
+            <SelectItem value="all">All Status</SelectItem>
+            <SelectItem value="LIVE">Live</SelectItem>
+            <SelectItem value="ARCHIVED">Archived</SelectItem>
+            <SelectItem value="IN_PROGRESS">In Progress</SelectItem>
+          </SelectContent>
+        </Select>
       </div>
 
       {/* ✅ FIXED: Table container with overflow-y-visible for dropdowns */}
@@ -110,8 +122,8 @@ export function ProjectsTable({ projects }: { projects: Project[] }) {
               <TableHead className="text-gray-400 whitespace-nowrap">Status</TableHead>
               <TableHead className="text-gray-400 whitespace-nowrap hidden md:table-cell">Tags</TableHead>
               <TableHead className="text-gray-400 whitespace-nowrap hidden lg:table-cell">Created</TableHead>
-              {/* ✅ FIXED: Actions column with proper z-index context */}
-              <TableHead className="text-gray-400 text-right whitespace-nowrap relative z-0">Actions</TableHead>
+              {/* Actions column */}
+              <TableHead className="text-gray-400 text-right whitespace-nowrap">Actions</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -201,20 +213,27 @@ export function ProjectsTable({ projects }: { projects: Project[] }) {
 
 <TableCell className="text-right">
   <div className="flex items-center justify-end gap-2">
+    <Button
+      variant="outline"
+      size="sm"
+      asChild
+      className="h-8 gap-1.5 border-white/10 bg-white/5 text-white hover:bg-white/10"
+    >
+      <Link href={`/admin/projects/${project.id}`}>
+        <Edit className="w-3.5 h-3.5" />
+        <span className="hidden sm:inline">Edit</span>
+      </Link>
+    </Button>
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon">
-          <Edit className="w-4 h-4" />
+        <Button variant="ghost" size="icon" className="h-8 w-8 text-gray-400 hover:text-white hover:bg-white/10">
+          <MoreHorizontal className="w-4 h-4" />
         </Button>
       </DropdownMenuTrigger>
-      {/* ✅ ONLY CHANGE THIS - Add z-index and background */}
       <DropdownMenuContent 
         align="end" 
-        className="z-9999 bg-[#0a0a0a] border-white/10"
+        className="z-50 bg-[#1a1a1a] border-white/10"
       >
-        <DropdownMenuItem asChild>
-          <Link href={`/admin/projects/${project.id}`}>Edit</Link>
-        </DropdownMenuItem>
         <DropdownMenuItem asChild>
           <Link href={`/projects/${project.slug}`} target="_blank">
             <ExternalLink className="w-4 h-4 mr-2" />
@@ -229,6 +248,7 @@ export function ProjectsTable({ projects }: { projects: Project[] }) {
           )}
           {project.status === 'LIVE' ? 'Archive' : 'Publish'}
         </DropdownMenuItem>
+        <DropdownMenuSeparator />
         <DropdownMenuItem
           onClick={() => setDeleteDialog(project.id)}
           className="text-red-400"

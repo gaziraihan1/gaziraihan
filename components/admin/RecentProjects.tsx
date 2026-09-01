@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { FolderOpen, Eye, EyeOff, Trash2, ExternalLink } from 'lucide-react';
+import { FolderOpen, Eye, EyeOff, Trash2, ExternalLink, Edit, MoreHorizontal } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -102,7 +102,7 @@ export function RecentProjects({ projects }: { projects: Project[] }) {
                   <TableHead className="text-gray-400 whitespace-nowrap hidden sm:table-cell">Tags</TableHead>
                   <TableHead className="text-gray-400 whitespace-nowrap">Status</TableHead>
                   <TableHead className="text-gray-400 whitespace-nowrap hidden md:table-cell">Created</TableHead>
-                  <TableHead className="text-gray-400 text-right whitespace-nowrap relative z-0">Actions</TableHead>
+                  <TableHead className="text-gray-400 text-right whitespace-nowrap">Actions</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -185,22 +185,33 @@ export function RecentProjects({ projects }: { projects: Project[] }) {
                       {formatDate(project.createdAt)}
                     </TableCell>
 
-                    <TableCell className="text-right align-middle relative">
-                      <div className="flex items-center justify-end gap-1 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
+                    <TableCell className="text-right align-middle">
+                      <div className="flex items-center justify-end gap-1.5">
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          asChild
+                          className="h-7 gap-1 border-white/10 bg-white/5 text-white hover:bg-white/10"
+                        >
+                          <Link href={`/admin/projects/${project.id}`}>
+                            <Edit className="w-3 h-3" />
+                            <span className="hidden sm:inline">Edit</span>
+                          </Link>
+                        </Button>
                         <DropdownMenu>
                           <DropdownMenuTrigger asChild>
                             <Button 
                               variant="ghost" 
                               size="icon" 
-                              className="h-8 w-8 relative z-10 hover:bg-white/10"
+                              className="h-7 w-7 text-gray-400 hover:text-white hover:bg-white/10"
                               aria-label={`Actions for ${project.title}`}
                             >
-                              <ExternalLink className="w-4 h-4" />
+                              <MoreHorizontal className="w-3.5 h-3.5" />
                             </Button>
                           </DropdownMenuTrigger>
                           <DropdownMenuContent 
                             align="end" 
-                            className="z-100 bg-[#0a0a0a] border-white/10"
+                            className="z-50 bg-[#1a1a1a] border-white/10"
                             sideOffset={4}
                           >
                             <DropdownMenuItem asChild>

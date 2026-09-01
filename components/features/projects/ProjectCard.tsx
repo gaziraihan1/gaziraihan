@@ -87,7 +87,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
                 key={tag.id}
                 variant="outline"
                 className="text-[10px] px-2 py-0.5"
-                style={{ borderColor: tag.color + '40', color: tag.color }}
+                style={{ borderColor: (tag.color || '#ffffff') + '40', color: tag.color || '#ffffff' }}
               >
                 {tag.name}
               </Badge>
