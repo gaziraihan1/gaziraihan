@@ -88,7 +88,7 @@ export function HeroSection() {
               </div>
 
               <p className="text-gray-400 text-lg md:text-xl max-w-xl leading-relaxed mb-12">
-                {siteConfig.name.split(' ')[0]}, a developer in{' '}
+                {siteConfig.name.split(' ')[1]}, a developer in{' '}
                 <span className="inline-flex items-center gap-1.5">
                   <MapPin className="w-4 h-4 text-amber-400/70" />
                   Dhaka
@@ -148,7 +148,7 @@ export function HeroSection() {
                     <div className="pl-5"><span className="text-blue-300">location</span><span className="text-gray-500">:</span> <span className="text-emerald-400">&quot;Dhaka, BD&quot;</span><span className="text-gray-500">,</span></div>
                     <div className="pl-5"><span className="text-blue-300">stack</span><span className="text-gray-500">:</span> <span className="text-gray-500">[</span></div>
                     <div className="pl-10"><span className="text-emerald-400">&quot;React&quot;</span><span className="text-gray-500">,</span> <span className="text-emerald-400">&quot;Next.js&quot;</span><span className="text-gray-500">,</span></div>
-                    <div className="pl-10"><span className="text-emerald-400">&quot;TypeScript&quot;</span><span className="text-gray-500">,</span> <span className="text-emerald-400">&quot;Prisma&quot;</span></div>
+                    <div className="pl-10"><span className="text-emerald-400">&quot;TypeScript&quot;</span><span className="text-gray-500">,</span> <span className="text-emerald-400">&quot;PostgreSQL&quot;</span></div>
                     <div className="pl-5"><span className="text-gray-500">]</span><span className="text-gray-500">,</span></div>
                     <div className="pl-5"><span className="text-blue-300">passion</span><span className="text-gray-500">:</span> <span className="text-amber-400">∞</span></div>
                     <div><span className="text-gray-500">{'}'}</span><span className="text-gray-500">;</span></div>
