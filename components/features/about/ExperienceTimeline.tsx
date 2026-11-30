@@ -1,132 +1,66 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { Briefcase, Building2 } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
-import { ExperienceItem } from "@/types/experience";
+import { ExperienceItem } from '@/types/experience';
 
 interface ExperienceTimelineProps {
   experience: ExperienceItem[];
 }
 
-export function ExperienceTimeline({ experience }: ExperienceTimelineProps) {
-  const formatDate = (date: Date | null) => {
-    if (!date) return "Present";
-    return new Date(date).toLocaleDateString("en-US", {
-      month: "short",
-      year: "numeric",
-    });
-  };
+function formatDate(date: Date | null) {
+  if (!date) return 'Present';
+  return new Date(date).toLocaleDateString('en-US', {
+    month: 'short',
+    year: 'numeric',
+  });
+}
 
+export function ExperienceTimeline({ experience }: ExperienceTimelineProps) {
   return (
     <section>
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        className="mb-12"
-      >
-        <div className="flex items-center gap-3 mb-2">
-          <Briefcase size={24} className="w-6 h-6 text-indigo-400" />
-          <h2 className="text-3xl font-bold text-white">Work Experience</h2>
-        </div>
-        <p className="text-gray-400">
-          My professional journey and career milestones
-        </p>
-      </motion.div>
+      <div className="mb-4 flex items-baseline gap-4">
+        <span className="font-mono text-sm text-lime">02</span>
+        <h2 className="text-3xl font-bold tracking-tight text-paper">Experience</h2>
+      </div>
 
-      <div className="relative">
-        <div className="absolute left-0 md:left-1/2 top-0 bottom-0 w-px bg-linear-to-b from-indigo-500 via-purple-500 to-cyan-500" />
+      <div className="border-b border-line">
+        {experience.map((job) => (
+          <article
+            key={job.id}
+            className="grid gap-4 border-t border-line py-10 md:grid-cols-[11rem_1fr] md:gap-10"
+          >
+            <p className="font-mono text-sm text-fog">
+              {formatDate(job.startDate)} — {job.isCurrent ? 'Present' : formatDate(job.endDate)}
+            </p>
 
-        <div className="space-y-12">
-          {experience.map((job, index) => (
-            <motion.div
-              key={job.id}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
-              className={`relative flex flex-col md:flex-row gap-8 ${
-                index % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"
-              }`}
-            >
-              <div className="absolute -left-1.25 md:left-1/2 md:-translate-x-1/2 top-0 w-3 h-3 rounded-full bg-indigo-500 border-4 border-[#0a0a0a]" />
+            <div>
+              <h3 className="text-xl font-bold text-paper">
+                {job.role}
+                {job.isCurrent && <span className="text-lime"> — current</span>}
+              </h3>
+              <p className="mt-1 text-fog">
+                {job.company}
+                {job.location && <span> · {job.location}</span>}
+              </p>
 
-              <div
-                className={`flex-1 ${index % 2 === 0 ? "md:text-right" : "md:text-left"} pl-8 md:pl-0`}
-              >
-                <motion.div
-                  whileHover={{ scale: 1.02 }}
-                  className="bg-white/5 border border-white/10 rounded-2xl p-6 hover:border-indigo-500/30 transition-colors"
-                >
-                  <div
-                    className={`flex items-center gap-3 mb-4 ${index % 2 === 0 ? "md:flex-row-reverse" : ""}`}
-                  >
-                    <div className="p-2 rounded-lg bg-indigo-500/10">
-                      <Building2 className="w-5 h-5 text-indigo-400" />
-                    </div>
-                    <div className={index % 2 === 0 ? "md:text-right" : ""}>
-                      <h3 className="text-xl font-bold text-white">
-                        {job.role}
-                      </h3>
-                      <p className="text-indigo-400">{job.company}</p>
-                    </div>
-                  </div>
+              {job.description && (
+                <p className="mt-4 max-w-[65ch] leading-relaxed text-fog">{job.description}</p>
+              )}
 
-                  <div
-                    className={`flex flex-wrap gap-3 mb-4 text-sm ${index % 2 === 0 ? "md:flex-row-reverse" : ""}`}
-                  >
-                    <Badge variant="secondary" className="text-xs">
-                      {formatDate(job.startDate)} - {formatDate(job.endDate)}
-                    </Badge>
-                    {job.isCurrent && (
-                      <Badge className="text-xs bg-green-500/20 text-green-400 border-green-500/30">
-                        Current
-                      </Badge>
-                    )}
-                    {job.location && (
-                      <span className="text-gray-500">{job.location}</span>
-                    )}
-                  </div>
+              {job.highlights.length > 0 && (
+                <ul className="mt-4 space-y-2">
+                  {job.highlights.map((highlight, i) => (
+                    <li key={i} className="flex max-w-[65ch] gap-2.5 leading-relaxed text-fog">
+                      <span aria-hidden="true" className="mt-[9px] h-1.5 w-1.5 shrink-0 bg-lime" />
+                      <span>{highlight}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
 
-                  <p className="text-gray-400 text-sm mb-4">
-                    {job.description}
-                  </p>
-
-                  {job.highlights.length > 0 && (
-                    <ul
-                      className={`space-y-2 ${index % 2 === 0 ? "md:text-right" : ""}`}
-                    >
-                      {job.highlights.map((highlight, i) => (
-                        <li
-                          key={i}
-                          className="text-sm text-gray-300 flex items-start gap-2"
-                        >
-                          <span className="text-indigo-400 mt-1">•</span>
-                          <span>{highlight}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-
-                  {job.technologies.length > 0 && (
-                    <div
-                      className={`flex flex-wrap gap-2 mt-4 ${index % 2 === 0 ? "md:flex-row-reverse" : ""}`}
-                    >
-                      {job.technologies.map((tech, i) => (
-                        <Badge key={i} variant="outline" className="text-xs">
-                          {tech}
-                        </Badge>
-                      ))}
-                    </div>
-                  )}
-                </motion.div>
-              </div>
-
-              <div className="flex-1 hidden md:block" />
-            </motion.div>
-          ))}
-        </div>
+              {job.technologies.length > 0 && (
+                <p className="mt-5 text-sm text-fog">{job.technologies.join(' · ')}</p>
+              )}
+            </div>
+          </article>
+        ))}
       </div>
     </section>
   );

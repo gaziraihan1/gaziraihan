@@ -1,45 +1,32 @@
-'use client';
-
-import { motion } from 'framer-motion';
-import { Mail, ArrowRight } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import Link from 'next/link';
+import { ArrowUpRight } from 'lucide-react';
+import { siteConfig } from '@/config/site';
 
 export function ResumeDownload() {
+  const email = siteConfig.links.email.replace('mailto:', '');
+
   return (
-    <section>
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        className="relative overflow-hidden bg-linear-to-br from-indigo-500/10 via-purple-500/10 to-cyan-500/10 border border-white/10 rounded-3xl p-8 md:p-12"
-      >
-        <div className="relative z-10 text-center space-y-6">
-          <h2 className="text-3xl md:text-4xl font-bold text-white">
-            Have a project in mind?
-          </h2>
-          <p className="text-gray-400 max-w-xl mx-auto">
-            I&apos;m open to freelance work and full-time roles. If you think I
-            could help, let&apos;s talk — no pressure, just a conversation.
-          </p>
-
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" asChild className="group">
-              <Link href="/contact">
-                <Mail className="mr-2 h-4 w-4" />
-                Start a conversation
-              </Link>
-            </Button>
-
-            <Button size="lg" variant="outline" asChild>
-              <Link href="/projects">
-                See my work
-                <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-              </Link>
-            </Button>
-          </div>
-        </div>
-      </motion.div>
+    <section className="border-t border-line pt-12">
+      <h2 className="mb-4 text-3xl font-bold tracking-tight text-paper">CV</h2>
+      <p className="max-w-[60ch] leading-relaxed text-fog">
+        I don&apos;t post my CV publicly — write to me and I&apos;ll send it
+        over. The fastest way is email:
+      </p>
+      <p className="mt-5 flex flex-wrap items-center gap-x-8 gap-y-3">
+        <Link
+          href={siteConfig.links.email}
+          className="inline-flex min-h-12 items-center text-lg font-medium break-all text-paper underline decoration-lime decoration-2 underline-offset-8 transition-colors hover:text-lime"
+        >
+          {email}
+        </Link>
+        <Link
+          href="/contact"
+          className="group inline-flex min-h-12 items-center gap-1.5 font-medium text-lime"
+        >
+          Or use the contact page
+          <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+        </Link>
+      </p>
     </section>
   );
 }
