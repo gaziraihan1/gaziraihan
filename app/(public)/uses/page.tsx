@@ -32,10 +32,10 @@ export const revalidate = 3600; // 24 hours
 
 export default async function UsesPage() {
   const data = await getUsesData();
-  
+
   return (
-    <div className="container mx-auto px-4 py-20">
-      <div className="max-w-5xl mx-auto space-y-24">
+    <div className="wrap section-pad">
+      <div className="space-y-24">
         <UsesHero />
         <SkillsSection skillsByCategory={data.skillsByCategory} />
         <HardwareSection hardware={data.hardware} />

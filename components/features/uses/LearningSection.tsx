@@ -1,58 +1,44 @@
-'use client';
-
-import { UsesLearningItem } from '@/types/uses';
-import { motion } from 'framer-motion';
-import { BookOpen, ExternalLink } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
+import type { UsesLearningItem } from '@/types/uses';
 
 interface LearningSectionProps {
   resources: UsesLearningItem[];
 }
 
 export function LearningSection({ resources }: LearningSectionProps) {
-  if (resources.length === 0) return null;
+  if (!resources || resources.length === 0) return null;
 
   return (
-    <motion.section
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5 }}
-      className="space-y-8"
-    >
-      <div className="flex items-center gap-3">
-        <BookOpen className="w-6 h-6 text-indigo-400" />
-        <h2 className="text-2xl font-bold text-white">Learning Resources</h2>
+    <section>
+      <div className="mb-4 flex items-baseline gap-4">
+        <span className="font-mono text-sm text-lime">05</span>
+        <h2 className="text-3xl font-bold tracking-tight text-paper">Learning</h2>
       </div>
-      
-      <div className="grid sm:grid-cols-2 gap-4">
+
+      <ul className="border-b border-line">
         {resources.map((item, index) => (
-          <motion.a
-            key={item.name}
-            href={item.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: index * 0.05 }}
-            className="p-4 rounded-xl bg-white/5 border border-white/10 hover:border-white/20 hover:bg-white/10 transition-all group"
-          >
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <h4 className="font-medium text-white group-hover:text-indigo-400 transition-colors">
+          <li key={`${item.name}-${index}`} className="border-t border-line py-6">
+            <h3 className="text-lg font-semibold text-paper">
+              {item.url ? (
+                <a
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center gap-1.5 transition-colors hover:text-lime"
+                >
                   {item.name}
-                </h4>
-                {item.description && (
-                  <p className="text-sm text-gray-400 mt-1 line-clamp-2">
-                    {item.description}
-                  </p>
-                )}
-              </div>
-              <ExternalLink className="w-4 h-4 text-gray-500 group-hover:text-indigo-400 transition-colors shrink-0" />
-            </div>
-          </motion.a>
+                  <ArrowUpRight className="h-4 w-4 text-fog transition-colors group-hover:text-lime" />
+                </a>
+              ) : (
+                item.name
+              )}
+            </h3>
+            {item.description && (
+              <p className="mt-1 max-w-[65ch] leading-relaxed text-fog">{item.description}</p>
+            )}
+          </li>
         ))}
-      </div>
-    </motion.section>
+      </ul>
+    </section>
   );
 }
