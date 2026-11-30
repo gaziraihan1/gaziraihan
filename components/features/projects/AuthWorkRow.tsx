@@ -16,7 +16,7 @@ export function AuthWorkRow({ index }: AuthWorkRowProps) {
     <article className="grid gap-8 border-t border-line py-10 lg:grid-cols-12 lg:gap-10">
       <div className="lg:col-span-5">
         <p className="mb-4 font-mono text-sm text-lime">{index}</p>
-        <h3 className="mb-3 text-2xl font-bold tracking-tight text-paper md:text-3xl">
+        <h3 className="mb-3 text-2xl font-bold tracking-tight text-paper">
           @gablura/auth
         </h3>
         <p className="mb-5 max-w-[60ch] leading-relaxed text-fog">
@@ -44,23 +44,23 @@ export function AuthWorkRow({ index }: AuthWorkRowProps) {
             <span className="text-lime">$</span> npm install @gablura/auth-core
             @gablura/auth-next
           </p>
-          <ul className="grid gap-x-8 gap-y-3 text-sm text-paper sm:grid-cols-2">
-            <li className="flex gap-2.5">
-              <span aria-hidden="true" className="mt-[7px] h-1.5 w-1.5 shrink-0 bg-lime" />
-              RS256 dual-token JWT
-            </li>
-            <li className="flex gap-2.5">
-              <span aria-hidden="true" className="mt-[7px] h-1.5 w-1.5 shrink-0 bg-lime" />
-              Refresh token rotation
-            </li>
-            <li className="flex gap-2.5">
-              <span aria-hidden="true" className="mt-[7px] h-1.5 w-1.5 shrink-0 bg-lime" />
-              Redis-backed sessions
-            </li>
-            <li className="flex gap-2.5">
-              <span aria-hidden="true" className="mt-[7px] h-1.5 w-1.5 shrink-0 bg-lime" />
-              TOTP two-factor authentication
-            </li>
+          <ul className="grid gap-x-8 text-sm text-paper sm:grid-cols-2">
+            {[
+              'RS256 dual-token JWT',
+              'Refresh token rotation',
+              'Redis-backed sessions',
+              'TOTP two-factor authentication',
+            ].map((feature, i) => (
+              <li
+                key={feature}
+                className="flex items-baseline gap-3 border-b border-line py-3"
+              >
+                <span className="font-mono text-xs text-lime">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                {feature}
+              </li>
+            ))}
           </ul>
         </div>
       </div>

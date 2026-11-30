@@ -9,15 +9,18 @@ export function WorkflowSection({ workflow }: WorkflowSectionProps) {
   if (!workflow || workflow.length === 0) return null;
 
   return (
-    <section>
-      <div className="mb-4 flex items-baseline gap-4">
+    <section className="border-t border-line pt-10">
+      <div className="mb-10 flex items-baseline gap-4">
         <span className="font-mono text-sm text-lime">04</span>
-        <h2 className="text-3xl font-bold tracking-tight text-paper">Workflow</h2>
+        <h2 className="h-section font-display font-bold text-paper">Workflow</h2>
       </div>
 
       <ul className="border-b border-line">
         {workflow.map((item, index) => (
           <li key={`${item.title}-${index}`} className="border-t border-line py-6">
+            <p className="mb-2 font-mono text-xs text-lime">
+              {String(index + 1).padStart(2, '0')}
+            </p>
             <h3 className="text-lg font-semibold text-paper">
               {item.url ? (
                 <a

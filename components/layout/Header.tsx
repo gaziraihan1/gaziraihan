@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { siteConfig } from '@/config/site';
+import { Wordmark } from './Wordmark';
 
 const socials = [
   { label: 'GitHub', href: siteConfig.links.github },
@@ -20,13 +21,11 @@ export function Header() {
         <div className="flex min-h-16 items-center justify-between gap-4 py-2">
           <Link
             href="/"
-            className="flex min-h-11 items-center gap-2.5 text-lg font-bold tracking-tight text-paper"
+            aria-label="Raihan Gazi — home"
+            className="flex min-h-11 items-center"
             onClick={() => setIsMobileMenuOpen(false)}
           >
-            <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 bg-lime" />
-            <span>
-              Raihan <span className="text-lime">Gazi</span>
-            </span>
+            <Wordmark />
           </Link>
 
           <nav aria-label="Primary" className="hidden items-center gap-8 md:flex">

@@ -38,10 +38,11 @@ export function SkillsMarquee({ skills }: SkillsMarqueeProps) {
   }
 
   return (
-    <section className="wrap section-pad">
-      <div className="mb-12 flex items-baseline gap-4">
+    <section className="border-t border-line bg-panel">
+      <div className="wrap section-pad">
+      <div className="mb-10 flex items-baseline gap-4 md:mb-12">
         <span className="font-mono text-sm text-lime">02</span>
-        <h2 className="text-3xl font-bold tracking-tight text-paper md:text-4xl">
+        <h2 className="h-section font-display font-bold text-paper">
           The Stack
         </h2>
       </div>
@@ -49,20 +50,28 @@ export function SkillsMarquee({ skills }: SkillsMarqueeProps) {
       <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-12">
         {groups.map((group) => (
           <div key={group.label}>
-            <h3 className="mb-2 text-base font-semibold text-paper">{group.label}</h3>
-            <ul>
-              {group.skills.map((skill) => (
+            <h3 className="mb-4 font-mono text-xs font-medium tracking-widest text-lime uppercase">
+              {group.label}
+            </h3>
+            <ul className="border-t border-line">
+              {group.skills.map((skill, i) => (
                 <li
                   key={skill.id}
-                  className="border-b border-line py-2.5 text-fog last:border-b-0"
+                  className="group flex items-baseline gap-3 border-b border-line py-3 transition-[padding] duration-200 hover:pl-1.5"
                 >
-                  {skill.name}
+                  <span className="font-mono text-xs text-lime">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <span className="font-display font-medium text-paper transition-colors group-hover:text-lime">
+                    {skill.name}
+                  </span>
                 </li>
               ))}
             </ul>
           </div>
         ))}
       </div>
+    </div>
     </section>
   );
 }

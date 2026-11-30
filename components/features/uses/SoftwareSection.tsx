@@ -9,10 +9,10 @@ export function SoftwareSection({ software }: SoftwareSectionProps) {
   if (software.length === 0) return null;
 
   return (
-    <section>
-      <div className="mb-4 flex items-baseline gap-4">
+    <section className="border-t border-line pt-10">
+      <div className="mb-10 flex items-baseline gap-4">
         <span className="font-mono text-sm text-lime">03</span>
-        <h2 className="text-3xl font-bold tracking-tight text-paper">Software</h2>
+        <h2 className="h-section font-display font-bold text-paper">Software</h2>
       </div>
 
       <ul className="border-b border-line">
@@ -21,7 +21,7 @@ export function SoftwareSection({ software }: SoftwareSectionProps) {
             key={item.id}
             className="grid gap-2 border-t border-line py-6 md:grid-cols-[11rem_1fr] md:gap-10"
           >
-            <p className="font-mono text-sm text-fog">{item.category}</p>
+            <p className="font-mono text-sm text-lime">{item.category}</p>
             <div>
               <h3 className="text-lg font-semibold text-paper">
                 {item.websiteUrl ? (

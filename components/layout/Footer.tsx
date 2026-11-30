@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { siteConfig } from '@/config/site';
+import { Wordmark } from './Wordmark';
 
 const connectLinks = [
   { label: 'GitHub', href: siteConfig.links.github, external: true },
@@ -15,15 +16,13 @@ export function Footer() {
   return (
     <footer className="border-t border-line bg-ink">
       <div className="wrap py-14">
+        <div className="mb-12 border-b border-line pb-10">
+          <Wordmark variant="footer" />
+        </div>
+
         <div className="grid grid-cols-1 gap-10 md:grid-cols-4">
           <div className="md:col-span-2">
-            <Link href="/" className="flex min-h-11 items-center gap-2.5 text-lg font-bold tracking-tight text-paper">
-              <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 bg-lime" />
-              <span>
-                Raihan <span className="text-lime">Gazi</span>
-              </span>
-            </Link>
-            <p className="mt-4 max-w-md leading-relaxed text-fog">{siteConfig.description}</p>
+            <p className="max-w-md leading-relaxed text-fog">{siteConfig.description}</p>
           </div>
 
           <nav aria-label="Footer">

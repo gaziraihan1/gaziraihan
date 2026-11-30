@@ -35,7 +35,7 @@ export default async function UsesPage() {
 
   return (
     <div className="wrap section-pad">
-      <div className="space-y-24">
+      <div className="space-y-20">
         <UsesHero />
         <SkillsSection skillsByCategory={data.skillsByCategory} />
         <HardwareSection hardware={data.hardware} />

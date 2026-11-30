@@ -1,39 +1,32 @@
-'use client';
-
-import { useState } from 'react';
-import Image from 'next/image';
-
+/**
+ * Brand loader — restyled to the charcoal + lime system.
+ * A solid lime "RG" tile (the wordmark mark) inside a lime ring,
+ * the name set in Bricolage, and a solid lime progress bar.
+ * No gradients, no other colors. Show/hide timing lives in
+ * PageTransitionLoader and the .loader-* classes in globals.css,
+ * which are unchanged.
+ */
 export function BrandLoader() {
-  const [imgFailed, setImgFailed] = useState(false);
-
   return (
-    <div className="flex flex-col items-center gap-6">
-      <div className="relative flex items-center justify-center">
+    <div className="flex flex-col items-center gap-7">
+      <div className="relative flex h-20 w-20 items-center justify-center">
         <span className="loader-ring absolute inset-0 rounded-full" aria-hidden="true" />
-        <div className="loader-float relative h-16 w-16 overflow-hidden rounded-2xl bg-white/5 ring-1 ring-white/10">
-          {imgFailed ? (
-            <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-amber-400 to-orange-500 font-display text-3xl font-bold text-[#100e0b]">
-              R
-            </div>
-          ) : (
-            <Image
-              src="/raihan-logo.png"
-              alt="Raihan Gazi logo"
-              width={64}
-              height={64}
-              className="h-full w-full object-cover"
-              priority
-              onError={() => setImgFailed(true)}
-            />
-          )}
+        <div className="loader-float flex h-12 w-12 items-center justify-center bg-lime font-display text-lg font-extrabold tracking-tight text-ink">
+          RG
         </div>
       </div>
+
       <div className="text-center">
-        <p className="font-display text-lg tracking-wide text-white/90">Raihan Gazi</p>
-        <p className="mt-1 text-xs text-white/40">Full-Stack Developer</p>
+        <p className="font-display text-2xl font-bold tracking-tight text-paper">
+          Raihan <span className="text-lime">Gazi</span>
+        </p>
+        <p className="mt-1.5 font-mono text-[11px] tracking-widest text-fog uppercase">
+          Full-Stack Developer
+        </p>
       </div>
+
       <div className="relative h-1 w-44 overflow-hidden rounded-full bg-white/10">
-        <div className="loader-bar-fill absolute inset-y-0 w-2/5 rounded-full bg-gradient-to-r from-amber-400 to-orange-500" />
+        <div className="loader-bar-fill absolute inset-y-0 w-2/5 rounded-full bg-lime" />
       </div>
     </div>
   );

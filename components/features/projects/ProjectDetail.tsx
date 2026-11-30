@@ -27,7 +27,6 @@ function formatDate(date: Date) {
  */
 export function ProjectDetail({ project, previousProject, nextProject }: ProjectDetailProps) {
   const status = statusLabels[project.status] ?? project.status;
-  const stack = project.tags.map((tag: ProjectTag) => tag.name).join(' · ');
 
   return (
     <article className="wrap section-pad">
@@ -40,7 +39,7 @@ export function ProjectDetail({ project, previousProject, nextProject }: Project
       </Link>
 
       <div className="mt-10 max-w-4xl">
-        <h1 className="mb-6 text-4xl font-bold tracking-tight text-balance text-paper md:text-6xl">
+        <h1 className="h-page mb-6 font-display font-bold text-balance text-paper">
           {project.title}
         </h1>
         <p className="max-w-[65ch] text-lg leading-relaxed text-fog md:text-xl">
@@ -123,9 +122,25 @@ export function ProjectDetail({ project, previousProject, nextProject }: Project
 
         <aside className="lg:col-span-4">
           <div className="lg:sticky lg:top-24">
-            <h2 className="mb-3 text-lg font-bold text-paper">Technologies</h2>
-            {stack ? (
-              <p className="border-t border-line pt-4 leading-relaxed text-fog">{stack}</p>
+            <h2 className="mb-4 font-mono text-xs font-medium tracking-widest text-lime uppercase">
+              Technologies
+            </h2>
+            {project.tags.length > 0 ? (
+              <ul className="border-t border-line">
+                {project.tags.map((tag: ProjectTag, i: number) => (
+                  <li
+                    key={tag.id}
+                    className="group flex items-baseline gap-3 border-b border-line py-3 transition-[padding] duration-200 hover:pl-1.5"
+                  >
+                    <span className="font-mono text-xs text-lime">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <span className="font-display font-medium text-paper transition-colors group-hover:text-lime">
+                      {tag.name}
+                    </span>
+                  </li>
+                ))}
+              </ul>
             ) : (
               <p className="border-t border-line pt-4 text-fog">—</p>
             )}
@@ -135,7 +150,7 @@ export function ProjectDetail({ project, previousProject, nextProject }: Project
 
       {project.images && project.images.length > 0 && (
         <section className="mt-20">
-          <h2 className="mb-8 text-2xl font-bold text-paper">Gallery</h2>
+          <h2 className="h-section mb-8 font-display font-bold text-paper">Gallery</h2>
           <ProjectGallery images={project.images} />
         </section>
       )}
