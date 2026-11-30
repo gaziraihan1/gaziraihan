@@ -6,7 +6,7 @@ export const siteConfig = {
   ogImage: "https://gaziraihan.vercel.app/og-image.png",
   links: {
     github: "https://github.com/gaziraihan1",
-    twitter: "https://twitter.com/gazyraihan3",
+    twitter: "https://x.com/gaziraihan001",
     linkedin: "https://linkedin.com/in/mohammad-raihan-gazi",
     email: "mailto:gazyraihan3@gmail.com",
   },
