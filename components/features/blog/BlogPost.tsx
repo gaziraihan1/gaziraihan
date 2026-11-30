@@ -1,92 +1,72 @@
-'use client';
-
-import { motion } from 'framer-motion';
-import { Calendar, Clock, Eye, Tag } from 'lucide-react';
-import { Badge } from '@/components/ui/badge';
-import { BlogMarkdown } from './BlogMarkdown';
 import Image from 'next/image';
+import Link from 'next/link';
+import { ArrowLeft } from 'lucide-react';
+import { BlogMarkdown } from './BlogMarkdown';
 
 interface BlogPostProps {
   post: {
     id: string;
     title: string;
+    slug: string;
     excerpt: string;
     content: string;
-    publishedAt: Date | null;
     thumbnail?: string | null;
-    views: number;
-    tags: Array<{ id: string; name: string; slug: string; color: string }>;
-    author?: { name: string | null } | null;
+    publishedAt?: Date | null;
+    updatedAt?: Date | null;
+    views?: number;
+    tags: Array<{ id: string; name: string; slug: string; color?: string | null }>;
+    author?: { id: string; name: string | null; email: string | null } | null;
   };
 }
 
+function formatDate(date: Date | null | undefined) {
+  if (!date) return '';
+  return new Date(date).toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+  });
+}
+
 export function BlogPost({ post }: BlogPostProps) {
-  const formatDate = (date: Date | null) => {
-    if (!date) return '';
-    return new Date(date).toLocaleDateString('en-US', {
-      month: 'long',
-      day: 'numeric',
-      year: 'numeric',
-    });
-  };
-
-  const readingTime = Math.ceil(post.content.split(' ').length / 200);
-
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
-    >
-      <header className="mb-8">
-        <div className="flex flex-wrap gap-2 mb-6">
-          {post.tags.map((tag) => (
-            <Badge
-              key={tag.id}
-              variant="outline"
-              style={{ borderColor: tag.color + '40', color: tag.color }}
-            >
-              <Tag className="w-3 h-3 mr-1" />
-              {tag.name}
-            </Badge>
-          ))}
-        </div>
+    <div>
+      <Link
+        href="/blog"
+        className="inline-flex min-h-11 items-center gap-2 text-sm text-fog transition-colors hover:text-lime"
+      >
+        <ArrowLeft className="h-4 w-4" />
+        Back to writing
+      </Link>
 
-        <h1 className="text-3xl md:text-5xl font-bold text-white mb-6 leading-tight">
-          {post.title}
-        </h1>
+      <h1 className="mt-8 mb-6 text-4xl font-bold tracking-tight text-balance text-paper md:text-5xl">
+        {post.title}
+      </h1>
 
-        <p className="text-xl text-gray-400 mb-8 leading-relaxed">{post.excerpt}</p>
-
-        <div className="flex flex-wrap items-center gap-6 text-sm text-gray-500 pb-8 border-b border-white/10">
-          <div className="flex items-center gap-2">
-            <Calendar className="w-4 h-4" />
-            <span>{formatDate(post.publishedAt)}</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <Clock className="w-4 h-4" />
-            <span>{readingTime} min read</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <Eye className="w-4 h-4" />
-            <span>{post.views} views</span>
-          </div>
-        </div>
-      </header>
+      <div className="mb-10 flex flex-wrap items-center gap-x-5 gap-y-2 border-y border-line py-4 text-sm text-fog">
+        <time className="font-mono">{formatDate(post.publishedAt)}</time>
+        {post.author?.name && <span>By {post.author.name}</span>}
+        {post.tags.length > 0 && (
+          <span>{post.tags.map((tag) => tag.name).join(' · ')}</span>
+        )}
+      </div>
 
       {post.thumbnail && (
-        <div className="relative aspect-video rounded-2xl overflow-hidden border border-white/10 mb-12">
+        <div className="relative mb-12 aspect-video overflow-hidden border border-line bg-[#0c0d0c]">
           <Image
             src={post.thumbnail}
-            alt={post.title}
+            alt=""
             fill
-            className="object-cover"
-            sizes="(max-width: 1024px) 100vw, 66vw"
+            priority
+            className="object-contain"
+            sizes="100vw"
           />
         </div>
       )}
 
-      <BlogMarkdown content={post.content} />
-    </motion.article>
+      <div className="max-w-[65ch]">
+        <BlogMarkdown content={post.content} />
+      </div>
+    </div>
   );
 }

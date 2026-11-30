@@ -9,15 +9,15 @@ import { BlogPost } from '@/components/features/blog/BlogPost';
 import { ReadingProgress } from '@/components/features/blog/ReadingProgress';
 import { RelatedPosts } from '@/components/features/blog/RelatedPost';
 
-export const revalidate = 3600; // 1 
+export const revalidate = 3600; // 1
+
 interface BlogPageProps {
   params: Promise<{ slug: string }>;
 }
 
-
 export async function generateMetadata({ params }: BlogPageProps): Promise<Metadata> {
   const { slug } = await params;
-  
+
   const post = await cachedQuery(
     `blog:meta:${slug}`,
     async () => {
@@ -36,7 +36,6 @@ export async function generateMetadata({ params }: BlogPageProps): Promise<Metad
     },
     60 * 60 * 1000 // 1 hour cache for metadata
   );
-  
 
   if (!post) {
     return { title: 'Post Not Found' };
@@ -64,6 +63,7 @@ export async function generateMetadata({ params }: BlogPageProps): Promise<Metad
     },
   };
 }
+
 export async function generateStaticParams() {
   try {
     const posts = await prisma.blogPost.findMany({
@@ -81,7 +81,6 @@ export async function generateStaticParams() {
     return [];
   }
 }
-
 
 const getBlogPostCacheKey = (slug: string) => `blog:post:${slug}`;
 const BLOG_POST_CACHE_TTL = 60 * 60 * 1000; // 1 hour
@@ -146,6 +145,7 @@ async function getPostData(slug: string) {
       });
 
       let relatedPosts: any[] = [];
+
       try {
         relatedPosts = await relatedPostsPromise;
       } catch (error) {
@@ -157,7 +157,6 @@ async function getPostData(slug: string) {
     BLOG_POST_CACHE_TTL
   );
 }
-
 
 function generateSchema(post: any) {
   return {
@@ -188,7 +187,6 @@ function generateSchema(post: any) {
   };
 }
 
-
 export default async function BlogPostPage({ params }: BlogPageProps) {
   const { slug } = await params;
 
@@ -209,8 +207,8 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
 
       <ReadingProgress />
 
-      <div className="container mx-auto px-4 py-12 md:py-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+      <div className="wrap section-pad">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           <article className="lg:col-span-8">
             <BlogPost post={post} />
           </article>
@@ -219,33 +217,33 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
             <div className="sticky top-24 space-y-8">
               <TableOfContents content={post.content} />
 
-              <div className="bg-white/5 border border-white/10 rounded-2xl p-6">
-                <h3 className="text-lg font-semibold text-white mb-4">About the Author</h3>
+              <div className="border border-line bg-panel p-6">
+                <h3 className="mb-4 text-lg font-semibold text-paper">About the Author</h3>
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-full bg-indigo-500/20 flex items-center justify-center shrink-0">
-                    <span className="text-lg font-bold text-indigo-400">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-lime/15">
+                    <span className="text-lg font-bold text-lime">
                       {post.author?.name?.[0]?.toUpperCase() || 'A'}
                     </span>
                   </div>
                   <div className="min-w-0">
-                    <p className="text-white font-medium truncate">
+                    <p className="truncate font-medium text-paper">
                       {post.author?.name || siteConfig.name}
                     </p>
-                    <p className="text-sm text-gray-500">Front-end Developer</p>
+                    <p className="text-sm text-fog">Full-Stack Developer</p>
                   </div>
                 </div>
               </div>
 
-              <div className="bg-white/5 border border-white/10 rounded-2xl p-6">
-                <h3 className="text-lg font-semibold text-white mb-4">Share this article</h3>
-                <div className="flex gap-2 flex-wrap">
-                  <Button 
-                    variant="outline" 
-                    size="sm" 
-                    className="flex-1 min-w-0"
+              <div className="border border-line bg-panel p-6">
+                <h3 className="mb-4 text-lg font-semibold text-paper">Share this article</h3>
+                <div className="flex flex-wrap gap-2">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="min-w-0 flex-1"
                     asChild
                   >
-                    <a 
+                    <a
                       href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(post.title)}&url=${encodeURIComponent(`${siteConfig.url}/blog/${post.slug}`)}`}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -253,13 +251,13 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
                       Twitter
                     </a>
                   </Button>
-                  <Button 
-                    variant="outline" 
-                    size="sm" 
-                    className="flex-1 min-w-0"
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="min-w-0 flex-1"
                     asChild
                   >
-                    <a 
+                    <a
                       href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(`${siteConfig.url}/blog/${post.slug}`)}`}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -274,7 +272,7 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
         </div>
 
         {relatedPosts.length > 0 && (
-          <div className="mt-20 pt-12 border-t border-white/10">
+          <div className="mt-20 border-t border-line pt-12">
             <RelatedPosts posts={relatedPosts} />
           </div>
         )}

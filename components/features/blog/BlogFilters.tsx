@@ -1,20 +1,15 @@
-// components/features/blog/BlogFilters.tsx
 'use client';
 
-import { useState, useRef, useCallback, useEffect } from 'react';
-import { useRouter, usePathname, useSearchParams } from 'next/navigation';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Search, Filter, X, Tag as TagIcon } from 'lucide-react';
-import { Input } from '@/components/ui/input';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
+import { useEffect, useState } from 'react';
+import { usePathname, useRouter } from 'next/navigation';
+import { Search } from 'lucide-react';
 
-export type BlogTag = {
+interface BlogTag {
   id: string;
   name: string;
   slug: string;
   color?: string | null;
-};
+}
 
 interface BlogFiltersProps {
   tags: BlogTag[];
@@ -25,430 +20,79 @@ interface BlogFiltersProps {
 export function BlogFilters({ tags, currentTag, currentSearch }: BlogFiltersProps) {
   const router = useRouter();
   const pathname = usePathname();
-  const searchParams = useSearchParams();
-  
-  const debounceTimerRef = useRef<NodeJS.Timeout | null>(null);
-  const isUserInputRef = useRef(false);
-  
-  const [searchValue, setSearchValue] = useState(currentSearch || '');
-  const [isFilterOpen, setIsFilterOpen] = useState(false);
-  
-  const [hasMounted, setHasMounted] = useState(false);
-  const [isDesktop, setIsDesktop] = useState(true); // Default to true for SSR
+  const [search, setSearch] = useState(currentSearch || '');
+
+  const hasActiveFilters = Boolean(currentSearch || currentTag);
+
+  function updateParams(updates: Record<string, string | undefined>) {
+    // Read the live query string in the handler (client-only) instead of
+    // useSearchParams, which would force a Suspense boundary on the page.
+    const params = new URLSearchParams(
+      typeof window !== 'undefined' ? window.location.search : ''
+    );
+    for (const [key, value] of Object.entries(updates)) {
+      if (value) {
+        params.set(key, value);
+      } else {
+        params.delete(key);
+      }
+    }
+    params.delete('page');
+    const query = params.toString();
+    router.push(query ? `${pathname}?${query}` : pathname);
+  }
 
   useEffect(() => {
-    setHasMounted(true);
-    setIsDesktop(window.innerWidth >= 768);
-    
-    const handleResize = () => setIsDesktop(window.innerWidth >= 768);
-    window.addEventListener('resize', handleResize, { passive: true });
-    
-    return () => {
-      window.removeEventListener('resize', handleResize);
-      if (debounceTimerRef.current) {
-        clearTimeout(debounceTimerRef.current);
-      }
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!isUserInputRef.current && currentSearch !== searchValue) {
-      setSearchValue(currentSearch || '');
-    }
-    isUserInputRef.current = false;
-  }, [currentSearch, searchValue]);
-
-  const handleSearchSubmit = useCallback((value: string) => {
-    const params = new URLSearchParams(searchParams.toString());
-    
-    if (value) {
-      params.set('search', value);
-    } else {
-      params.delete('search');
-    }
-    
-    if (currentTag) {
-      params.set('tag', currentTag);
-    }
-    
-    const queryString = params.toString();
-    const newPath = queryString ? `${pathname}?${queryString}` : pathname;
-    
-    router.push(newPath);
-  }, [router, pathname, searchParams, currentTag]);
-
-  const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const newValue = e.target.value;
-    
-    isUserInputRef.current = true;
-    setSearchValue(newValue);
-    
-    if (debounceTimerRef.current) {
-      clearTimeout(debounceTimerRef.current);
-    }
-    
-    debounceTimerRef.current = setTimeout(() => {
-      handleSearchSubmit(newValue);
-    }, 300);
-  };
-
-  const handleSearch = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (debounceTimerRef.current) {
-      clearTimeout(debounceTimerRef.current);
-    }
-    handleSearchSubmit(searchValue);
-  };
-
-  const handleTagClick = (tagSlug: string) => {
-    const params = new URLSearchParams(searchParams.toString());
-    
-    if (tagSlug === currentTag) {
-      params.delete('tag');
-    } else if (tagSlug) {
-      params.set('tag', tagSlug);
-    }
-    
-    if (currentSearch) {
-      params.set('search', currentSearch);
-    }
-    
-    const queryString = params.toString();
-    const newPath = queryString ? `${pathname}?${queryString}` : pathname;
-    
-    router.push(newPath);
-  };
-
-  const clearFilters = () => {
-    isUserInputRef.current = true;
-    setSearchValue('');
-    
-    if (debounceTimerRef.current) {
-      clearTimeout(debounceTimerRef.current);
-    }
-    router.push(pathname);
-  };
-
-  const clearSearchFilter = () => {
-    isUserInputRef.current = true;
-    setSearchValue('');
-    
-    if (debounceTimerRef.current) {
-      clearTimeout(debounceTimerRef.current);
-    }
-    
-    const params = new URLSearchParams(searchParams.toString());
-    params.delete('search');
-    
-    if (currentTag) {
-      params.set('tag', currentTag);
-    }
-    
-    const queryString = params.toString();
-    const newPath = queryString ? `${pathname}?${queryString}` : pathname;
-    router.push(newPath);
-  };
-
-  const clearTagFilter = () => {
-    const params = new URLSearchParams(searchParams.toString());
-    params.delete('tag');
-    
-    if (currentSearch) {
-      params.set('search', currentSearch);
-    }
-    
-    const queryString = params.toString();
-    const newPath = queryString ? `${pathname}?${queryString}` : pathname;
-    router.push(newPath);
-  };
-
-  const hasActiveFilters = currentTag || currentSearch;
-
-  // Server & initial client render: show filters (isDesktop = true by default)
-  // After mount: use actual viewport width
-  const shouldShowFilters = hasMounted ? (isFilterOpen || isDesktop) : true;
-
-  const motionProps = isDesktop
-    ? {
-        initial: { opacity: 0, y: 20 },
-        animate: { opacity: 1, y: 0 },
-        transition: { duration: 0.5, delay: 0.2, type: 'spring' as const, stiffness: 100, damping: 12 },
-      }
-    : {
-        initial: { opacity: 0 },
-        animate: { opacity: 1 },
-        transition: { duration: 0.2 },
-      };
+    if ((currentSearch || '') === search) return;
+    const timer = setTimeout(() => {
+      updateParams({ search: search || undefined });
+    }, 400);
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [search]);
 
   return (
-    <div
-      className="mb-8 space-y-4 transition-opacity duration-500"
-      role="search"
-      aria-label="Blog filters"
-      style={{ willChange: 'opacity, transform' }}
-    >
-      <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 md:p-5 space-y-4">
-        {/* Search Bar */}
-        <form onSubmit={handleSearch} className="relative" role="search">
-          <Search
-            className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500 pointer-events-none"
-            aria-hidden="true"
-          />
-          <Input
-            type="search"
-            placeholder="Search articles by title, content, or technology..."
-            value={searchValue}
-            onChange={handleSearchChange}
-            className="pl-10 pr-10 h-12 bg-white/5 border-white/10 text-white placeholder:text-gray-500 focus:border-amber-400/50"
-            aria-label="Search blog posts"
-          />
-        {searchValue && (
-          <button
-            type="button"
-            onClick={() => {
-              isUserInputRef.current = true;
-              setSearchValue('');
-              clearSearchFilter();
-            }}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-white transition-colors p-1 rounded"
-            aria-label="Clear search"
-          >
-            <X className="w-4 h-4" />
-          </button>
-        )}
-      </form>
+    <div className="mb-12 flex flex-col gap-3 border-y border-line py-5 sm:flex-row sm:flex-wrap sm:items-center">
+      <label className="relative block w-full sm:w-72">
+        <span className="sr-only">Search posts</span>
+        <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-fog" />
+        <input
+          type="search"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          placeholder="Search posts…"
+          className="min-h-11 w-full border border-line bg-ink pr-3 pl-10 text-sm text-paper placeholder:text-fog focus:outline-none focus:ring-2 focus:ring-lime"
+        />
+      </label>
 
-      {/* Filter Toggle (Mobile) - Only render on client after mount */}
-      {hasMounted && !isDesktop && (
-        <div className="flex items-center justify-between md:hidden">
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => setIsFilterOpen(!isFilterOpen)}
-            className="gap-2"
-            aria-expanded={isFilterOpen}
-            aria-controls="tag-filters"
-          >
-            <Filter className="w-4 h-4" />
-            Filters
-            {hasActiveFilters && (
-              <Badge variant="secondary" className="ml-1 h-5 w-5 p-0 text-xs flex items-center justify-center" aria-label="Filters active">
-                •
-              </Badge>
-            )}
-          </Button>
-          {hasActiveFilters && (
-            <Button 
-              variant="ghost" 
-              size="sm" 
-              onClick={clearFilters}
-              aria-label="Clear all filters"
-            >
-              Clear All
-            </Button>
-          )}
-        </div>
+      <label className="block">
+        <span className="sr-only">Filter by topic</span>
+        <select
+          value={currentTag || ''}
+          onChange={(e) => updateParams({ tag: e.target.value || undefined })}
+          className="min-h-11 w-full border border-line bg-ink px-3 text-sm text-paper focus:outline-none focus:ring-2 focus:ring-lime sm:w-auto"
+        >
+          <option value="">All topics</option>
+          {tags.map((tag) => (
+            <option key={tag.id} value={tag.slug}>
+              {tag.name}
+            </option>
+          ))}
+        </select>
+      </label>
+
+      {hasActiveFilters && (
+        <button
+          type="button"
+          onClick={() => {
+            setSearch('');
+            router.push(pathname);
+          }}
+          className="min-h-11 text-left text-sm font-medium text-lime underline underline-offset-8 sm:text-center"
+        >
+          Clear filters
+        </button>
       )}
-
-      {/* Filters Content - Hydration-safe with AnimatePresence */}
-      <AnimatePresence>
-        {shouldShowFilters && (
-          <motion.div
-            id="tag-filters"
-            suppressHydrationWarning
-            {...motionProps}
-            className="overflow-hidden"
-            style={{ willChange: 'opacity, height' }}
-          >
-            {/* Desktop layout - always rendered for SSR, hidden on mobile via CSS */}
-            <div className="hidden md:block">
-              {/* Tags */}
-              <div>
-                <p className="text-xs text-gray-500 mb-2" id="tags-label">Technologies</p>
-                <div 
-                  className="flex flex-wrap gap-2" 
-                  role="group" 
-                  aria-labelledby="tags-label"
-                >
-                  <Badge
-                    variant={!currentTag ? 'default' : 'outline'}
-                    className="cursor-pointer transition-colors"
-                    onClick={() => handleTagClick('')}
-                    role="button"
-                    tabIndex={0}
-                    onKeyDown={(e) => e.key === 'Enter' && handleTagClick('')}
-                    aria-pressed={!currentTag}
-                  >
-                    All
-                  </Badge>
-                  {tags.slice(0, 12).map((tag) => (
-                    <Badge
-                      key={tag.id}
-                      variant={currentTag === tag.slug ? 'default' : 'outline'}
-                      className="cursor-pointer transition-colors"
-                      style={
-                        currentTag === tag.slug
-                          ? { backgroundColor: tag.color || undefined, borderColor: tag.color || undefined }
-                          : { borderColor: tag.color ? `${tag.color}40` : undefined, color: tag.color || undefined }
-                      }
-                      onClick={() => handleTagClick(tag.slug)}
-                      role="button"
-                      tabIndex={0}
-                      onKeyDown={(e) => e.key === 'Enter' && handleTagClick(tag.slug)}
-                      aria-pressed={currentTag === tag.slug}
-                      aria-label={`Filter by ${tag.name}`}
-                    >
-                      <TagIcon className="w-3 h-3 mr-1" aria-hidden="true" />
-                      {tag.name}
-                    </Badge>
-                  ))}
-                </div>
-              </div>
-
-              {/* Active Filters */}
-              <AnimatePresence>
-                {hasActiveFilters && (
-                  <motion.div
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: 'auto' }}
-                    exit={{ opacity: 0, height: 0 }}
-                    transition={{ duration: 0.2 }}
-                    className="mt-4 pt-4 border-t border-white/10"
-                    aria-live="polite"
-                  >
-                    <div className="flex items-center justify-between flex-wrap gap-2">
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <span className="text-xs text-gray-500">Active filters:</span>
-                        {currentSearch && (
-                          <Badge variant="secondary" className="gap-1">
-                            Search: {currentSearch}
-                            <X
-                              className="w-3 h-3 cursor-pointer hover:text-red-400 transition-colors"
-                              onClick={() => {
-                                isUserInputRef.current = true;
-                                clearSearchFilter();
-                              }}
-                              role="button"
-                              tabIndex={0}
-                              onKeyDown={(e) => e.key === 'Enter' && clearSearchFilter()}
-                              aria-label="Remove search filter"
-                            />
-                          </Badge>
-                        )}
-                        {currentTag && (
-                          <Badge variant="secondary" className="gap-1">
-                            Tag: {tags.find((t) => t.slug === currentTag)?.name || currentTag}
-                            <X
-                              className="w-3 h-3 cursor-pointer hover:text-red-400 transition-colors"
-                              onClick={clearTagFilter}
-                              role="button"
-                              tabIndex={0}
-                              onKeyDown={(e) => e.key === 'Enter' && clearTagFilter()}
-                              aria-label="Remove tag filter"
-                            />
-                          </Badge>
-                        )}
-                      </div>
-                      <Button 
-                        variant="ghost" 
-                        size="sm" 
-                        onClick={clearFilters}
-                        aria-label="Clear all filters"
-                      >
-                        Clear All
-                      </Button>
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-            
-            {/* Mobile layout - only rendered on client after mount */}
-            {hasMounted && !isDesktop && isFilterOpen && (
-              <div className="md:hidden">
-                {/* Same tags content, mobile-styled */}
-                <div>
-                  <p className="text-xs text-gray-500 mb-2" id="tags-label-mobile">Technologies</p>
-                  <div 
-                    className="flex flex-wrap gap-2" 
-                    role="group" 
-                    aria-labelledby="tags-label-mobile"
-                  >
-                    <Badge
-                      variant={!currentTag ? 'default' : 'outline'}
-                      className="cursor-pointer transition-colors"
-                      onClick={() => handleTagClick('')}
-                      role="button"
-                      tabIndex={0}
-                      aria-pressed={!currentTag}
-                    >
-                      All
-                    </Badge>
-                    {tags.slice(0, 12).map((tag) => (
-                      <Badge
-                        key={tag.id}
-                        variant={currentTag === tag.slug ? 'default' : 'outline'}
-                        className="cursor-pointer transition-colors"
-                        style={
-                          currentTag === tag.slug
-                            ? { backgroundColor: tag.color || undefined, borderColor: tag.color || undefined }
-                            : { borderColor: tag.color ? `${tag.color}40` : undefined, color: tag.color || undefined }
-                        }
-                        onClick={() => handleTagClick(tag.slug)}
-                        role="button"
-                        tabIndex={0}
-                        aria-pressed={currentTag === tag.slug}
-                        aria-label={`Filter by ${tag.name}`}
-                      >
-                        <TagIcon className="w-3 h-3 mr-1" aria-hidden="true" />
-                        {tag.name}
-                      </Badge>
-                    ))}
-                  </div>
-                </div>
-                
-                {/* Mobile active filters */}
-                {hasActiveFilters && (
-                  <div className="mt-4 pt-4 border-t border-white/10">
-                    <div className="flex items-center justify-between flex-wrap gap-2">
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <span className="text-xs text-gray-500">Active filters:</span>
-                        {currentSearch && (
-                          <Badge variant="secondary" className="gap-1">
-                            Search: {currentSearch}
-                            <X
-                              className="w-3 h-3 cursor-pointer"
-                              onClick={() => {
-                                isUserInputRef.current = true;
-                                clearSearchFilter();
-                              }}
-                              aria-label="Remove search filter"
-                            />
-                          </Badge>
-                        )}
-                        {currentTag && (
-                          <Badge variant="secondary" className="gap-1">
-                            Tag: {tags.find((t) => t.slug === currentTag)?.name || currentTag}
-                            <X
-                              className="w-3 h-3 cursor-pointer"
-                              onClick={clearTagFilter}
-                              aria-label="Remove tag filter"
-                            />
-                          </Badge>
-                        )}
-                      </div>
-                      <Button variant="ghost" size="sm" onClick={clearFilters}>
-                        Clear All
-                      </Button>
-                    </div>
-                  </div>
-                )}
-              </div>
-            )}
-          </motion.div>
-        )}
-      </AnimatePresence>
-      </div>
     </div>
   );
 }
