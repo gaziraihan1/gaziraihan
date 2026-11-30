@@ -1,177 +1,90 @@
-'use client';
-
-import { useEffect, useState } from 'react';
-import { ArrowRight, Mail, MapPin } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import Image from 'next/image';
 import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 import { siteConfig } from '@/config/site';
 
-const roles = [
-  'Full-Stack Developer',
-  'React & Next.js Specialist',
-  'TypeScript Enthusiast',
-  'UI/UX Thinker',
+const facts = [
+  { value: '59', label: 'GitHub repositories' },
+  { value: '1,089', label: 'contributions in the last year' },
+  { value: '2', label: 'npm packages published' },
+  { value: '2023', label: 'learning web development since' },
 ];
 
 export function HeroSection() {
-  const [roleIndex, setRoleIndex] = useState(0);
-  const [displayText, setDisplayText] = useState('');
-  const [isDeleting, setIsDeleting] = useState(false);
-
-  useEffect(() => {
-    const currentRole = roles[roleIndex];
-    let timeout: NodeJS.Timeout;
-
-    if (!isDeleting && displayText === currentRole) {
-      timeout = setTimeout(() => setIsDeleting(true), 2000);
-    } else if (isDeleting && displayText === '') {
-      setIsDeleting(false);
-      setRoleIndex((prev) => (prev + 1) % roles.length);
-    } else {
-      timeout = setTimeout(
-        () => {
-          setDisplayText(
-            isDeleting
-              ? currentRole.substring(0, displayText.length - 1)
-              : currentRole.substring(0, displayText.length + 1)
-          );
-        },
-        isDeleting ? 30 : 60
-      );
-    }
-
-    return () => clearTimeout(timeout);
-  }, [displayText, isDeleting, roleIndex]);
-
   return (
-    <section className="container mx-auto relative min-h-screen flex items-center overflow-hidden">
-      {/* Background grid pattern */}
-      <div
-        className="absolute inset-0 opacity-[0.03]"
-        style={{
-          backgroundImage: `linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)`,
-          backgroundSize: '60px 60px',
-        }}
-      />
+    <section className="wrap section-pad pb-0">
+      <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+        <div className="lg:col-span-7">
+          <p className="mb-6 font-mono text-xs tracking-widest text-fog uppercase">
+            Full-Stack Developer — Dhaka, Bangladesh
+          </p>
 
-      {/* Floating orbs */}
-      <div className="absolute top-1/4 right-1/4 w-96 h-96 rounded-full bg-amber-500/5 blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-1/4 left-1/6 w-72 h-72 rounded-full bg-orange-500/5 blur-[100px] pointer-events-none" />
+          <h1 className="mb-8 font-display text-[clamp(3.75rem,11vw,8rem)] leading-[0.92] font-bold tracking-tight text-balance uppercase">
+            Raihan
+            <br />
+            <span className="text-lime">Gazi</span>
+          </h1>
 
-      <div className="w-full px-6 md:px-10 lg:px-14 py-24 relative z-10">
-        <div className=" ">
-          <div className="grid grid-cols-1 xl:grid-cols-2  gap-12 lg:gap-16 items-center">
-            {/* Left - Text */}
-            <div className="">
-              <div className="flex items-center gap-2 mb-8">
-                <span className="relative flex h-2.5 w-2.5">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
-                </span>
-                <span className="text-sm text-emerald-400/90 font-medium">Available for work</span>
-              </div>
+          <p className="mb-8 max-w-[60ch] text-lg leading-relaxed text-fog md:text-xl">
+            I build and ship complete web products — interface, API, database
+            and auth — mostly with Next.js, TypeScript and PostgreSQL.
+          </p>
 
-              <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-white tracking-tight leading-[0.92] mb-8">
-                I build things
-                <br />
-                <span className="text-transparent bg-clip-text bg-linear-to-r from-amber-300 via-orange-400 to-rose-400">
-                  for the web.
-                </span>
-              </h1>
+          <p className="mb-10 flex items-center gap-2.5 text-sm text-paper">
+            <span aria-hidden="true" className="h-2 w-2 shrink-0 bg-lime" />
+            Available for roles — Dhaka / Remote
+          </p>
 
-              <div className="flex items-center gap-3 mb-10">
-                <span className="text-gray-500 font-mono text-sm">&gt;</span>
-                <span className="font-mono text-lg md:text-xl text-gray-300">
-                  {displayText}
-                  <span className="inline-block w-0.5 h-5 bg-amber-400 ml-0.5 animate-pulse" />
-                </span>
-              </div>
-
-              <p className="text-gray-400 text-lg md:text-xl max-w-xl leading-relaxed mb-12">
-                {siteConfig.name.split(' ')[1]}, a developer in{' '}
-                <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="w-4 h-4 text-amber-400/70" />
-                  Dhaka
-                </span>
-                {' '}— turning ideas into performant, polished web applications with
-                React, Next.js, and TypeScript.
-              </p>
-
-              <div className="flex flex-wrap gap-4">
-                <Button size="lg" asChild className="group">
-                  <Link href="/projects">
-                    See my work
-                    <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                  </Link>
-                </Button>
-                <Button size="lg" variant="outline" asChild>
-                  <Link href={siteConfig.links.email}>
-                    <Mail className="mr-2 h-4 w-4" />
-                    Get in touch
-                  </Link>
-                </Button>
-              </div>
-
-              <div className="flex flex-wrap gap-2 mt-14 pt-8 border-t border-white/10">
-                {['React', 'Next.js', 'TypeScript', 'Node.js', 'Prisma', 'Tailwind'].map((tech) => (
-                  <span
-                    key={tech}
-                    className="text-xs font-mono px-3 py-1.5 rounded-md border border-white/10 bg-white/[0.03] text-gray-400 hover:text-amber-300 hover:border-amber-400/30 transition-colors"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            {/* Right - Code Editor Visual */}
-            <div className="flex justify-center items-center">
-              <div className="relative w-full max-w-lg">
-                {/* Glow */}
-                <div className="absolute inset-0 bg-amber-500/8 rounded-3xl blur-[60px]" />
-
-                {/* Editor frame */}
-                <div className="relative rounded-2xl border border-white/10 bg-[#0d0d0d] overflow-hidden shadow-2xl">
-                  {/* Title bar */}
-                  <div className="flex items-center gap-2 px-4 py-3 border-b border-white/10 bg-white/[0.02]">
-                    <div className="w-3 h-3 rounded-full bg-red-400/80" />
-                    <div className="w-3 h-3 rounded-full bg-amber-400/80" />
-                    <div className="w-3 h-3 rounded-full bg-emerald-400/80" />
-                    <span className="text-[11px] font-mono text-gray-600 ml-3">raihan.tsx</span>
-                  </div>
-
-                  {/* Code */}
-                  <div className="p-6 font-mono text-[13px] leading-[1.8]">
-                    <div><span className="text-purple-400">const</span> <span className="text-amber-300">developer</span> <span className="text-gray-500">=</span> <span className="text-gray-500">{'{'}</span></div>
-                    <div className="pl-5"><span className="text-blue-300">name</span><span className="text-gray-500">:</span> <span className="text-emerald-400">&quot;Raihan&quot;</span><span className="text-gray-500">,</span></div>
-                    <div className="pl-5"><span className="text-blue-300">role</span><span className="text-gray-500">:</span> <span className="text-emerald-400">&quot;Full-Stack Dev&quot;</span><span className="text-gray-500">,</span></div>
-                    <div className="pl-5"><span className="text-blue-300">location</span><span className="text-gray-500">:</span> <span className="text-emerald-400">&quot;Dhaka, BD&quot;</span><span className="text-gray-500">,</span></div>
-                    <div className="pl-5"><span className="text-blue-300">stack</span><span className="text-gray-500">:</span> <span className="text-gray-500">[</span></div>
-                    <div className="pl-10"><span className="text-emerald-400">&quot;React&quot;</span><span className="text-gray-500">,</span> <span className="text-emerald-400">&quot;Next.js&quot;</span><span className="text-gray-500">,</span></div>
-                    <div className="pl-10"><span className="text-emerald-400">&quot;TypeScript&quot;</span><span className="text-gray-500">,</span> <span className="text-emerald-400">&quot;PostgreSQL&quot;</span></div>
-                    <div className="pl-5"><span className="text-gray-500">]</span><span className="text-gray-500">,</span></div>
-                    <div className="pl-5"><span className="text-blue-300">passion</span><span className="text-gray-500">:</span> <span className="text-amber-400">∞</span></div>
-                    <div><span className="text-gray-500">{'}'}</span><span className="text-gray-500">;</span></div>
-                    <div className="mt-5"><span className="text-gray-600">// building web apps that</span></div>
-                    <div><span className="text-gray-600">// actually work for people</span></div>
-                    <div className="mt-4"><span className="text-purple-400">return</span> <span className="text-amber-300">developer</span><span className="text-gray-500">.</span><span className="text-blue-300">build</span><span className="text-gray-500">();</span></div>
-                  </div>
-                </div>
-
-                {/* Floating accents */}
-                <div className="absolute -top-3 -right-3 w-7 h-7 rounded-full bg-amber-400/20 border border-amber-400/30" />
-                <div className="absolute -bottom-3 -left-3 w-5 h-5 rounded-full bg-orange-400/20 border border-orange-400/30" />
-              </div>
-            </div>
+          <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
+            <Link
+              href="/projects"
+              className="group inline-flex min-h-12 items-center gap-2 bg-lime px-6 font-semibold text-ink transition-colors hover:bg-paper"
+            >
+              See the work
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </Link>
+            <Link
+              href={siteConfig.links.email}
+              className="inline-flex min-h-12 items-center font-medium text-paper underline decoration-lime decoration-2 underline-offset-8 transition-colors hover:text-lime"
+            >
+              Get in touch
+            </Link>
           </div>
+        </div>
+
+        <div className="lg:col-span-5">
+          <figure className="mx-auto max-w-sm lg:max-w-none">
+            <div className="relative aspect-[4/5] overflow-hidden border border-line bg-panel">
+              <Image
+                src="/portfolio-image-for-gaziraihan.png"
+                alt="Portrait of Mohammad Raihan Gazi"
+                fill
+                priority
+                className="object-cover"
+                sizes="(max-width: 1024px) 24rem, 40vw"
+              />
+            </div>
+            <figcaption className="flex items-baseline justify-between gap-4 pt-4 text-sm">
+              <span className="text-paper">Mohammad Raihan Gazi</span>
+              <span className="font-mono text-xs text-fog">Dhaka, Bangladesh</span>
+            </figcaption>
+          </figure>
         </div>
       </div>
 
-      {/* Scroll indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
-        <span className="text-[10px] font-mono text-gray-600 uppercase tracking-widest">Scroll</span>
-        <div className="w-px h-8 bg-gradient-to-b from-white/20 to-transparent" />
-      </div>
+      <dl className="mt-16 grid grid-cols-2 border-t border-line lg:grid-cols-4">
+        {facts.map((fact) => (
+          <div
+            key={fact.label}
+            className="flex flex-col border-b border-line px-1 py-6 lg:border-b-0 lg:border-l lg:py-8 lg:pl-6 lg:first:border-l-0 lg:first:pl-1"
+          >
+            <dd className="order-1 font-display text-3xl font-bold text-paper md:text-4xl">
+              {fact.value}
+            </dd>
+            <dt className="order-2 mt-1 text-sm text-fog">{fact.label}</dt>
+          </div>
+        ))}
+      </dl>
     </section>
   );
 }

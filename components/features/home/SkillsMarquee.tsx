@@ -1,58 +1,67 @@
-'use client';
-
 import { TechSkill } from '@/types/skills';
 
 interface SkillsMarqueeProps {
   skills: TechSkill[];
 }
 
-const categoryColors: Record<string, string> = {
-  Frontend: 'text-amber-400',
-  Backend: 'text-emerald-400',
-  Database: 'text-purple-400',
-  Design: 'text-rose-400',
-  DevOps: 'text-orange-400',
-  Mobile: 'text-blue-400',
-  Other: 'text-gray-400',
-};
+/**
+ * The Stack — skills grouped as a plain text index.
+ * (This file previously rendered the scrolling skills marquee with
+ * proficiency percentages; the redesign replaces it with grouped
+ * lists. The component name is kept so app/page.tsx is unchanged.
+ * Proficiency values are intentionally never rendered.)
+ */
+const GROUP_ORDER: Array<{ label: string; categories: string[] }> = [
+  { label: 'Frontend', categories: ['Frontend'] },
+  { label: 'Backend', categories: ['Backend'] },
+  { label: 'Data & Tools', categories: ['Database', 'Data', 'Other', 'DevOps', 'Tools'] },
+];
 
 export function SkillsMarquee({ skills }: SkillsMarqueeProps) {
   if (skills.length === 0) return null;
 
-  const doubled = [...skills, ...skills];
+  const groups = GROUP_ORDER.map((group) => ({
+    label: group.label,
+    skills: skills.filter((skill) => group.categories.includes(skill.category)),
+  })).filter((group) => group.skills.length > 0);
+
+  // Any category not covered above still shows, under its own name.
+  const covered = new Set(GROUP_ORDER.flatMap((group) => group.categories));
+  const extraCategories = [...new Set(skills.map((skill) => skill.category))].filter(
+    (category) => !covered.has(category)
+  );
+  for (const category of extraCategories) {
+    groups.push({
+      label: category,
+      skills: skills.filter((skill) => skill.category === category),
+    });
+  }
 
   return (
-    <section className="py-12 border-y border-white/5 overflow-hidden">
-      <div className="container mx-auto px-4 md:px-8 xl:px-4 mb-6">
-        <p className="text-xs font-mono text-gray-600 uppercase tracking-widest">
-          // skills & tools
-        </p>
+    <section className="wrap section-pad">
+      <div className="mb-12 flex items-baseline gap-4">
+        <span className="font-mono text-sm text-lime">02</span>
+        <h2 className="text-3xl font-bold tracking-tight text-paper md:text-4xl">
+          The Stack
+        </h2>
       </div>
 
-      <div className="relative">
-        {/* Fade edges */}
-        <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-[#100e0b] to-transparent z-10 pointer-events-none" />
-        <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-[#100e0b] to-transparent z-10 pointer-events-none" />
-
-        {/* Scrolling track */}
-        <div className="flex gap-3 animate-marquee whitespace-nowrap">
-          {doubled.map((skill, i) => (
-            <div
-              key={`${skill.id}-${i}`}
-              className="flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/[0.03] shrink-0 hover:bg-white/[0.06] hover:border-white/20 transition-colors group"
-            >
-              <span className={`text-xs font-mono ${categoryColors[skill.category] || 'text-gray-400'}`}>
-                {skill.category.slice(0, 3).toUpperCase()}
-              </span>
-              <span className="text-sm text-gray-300 group-hover:text-white transition-colors">
-                {skill.name}
-              </span>
-              <span className="text-[10px] text-gray-600 font-mono">
-                {skill.proficiency}%
-              </span>
-            </div>
-          ))}
-        </div>
+      <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-12">
+        {groups.map((group) => (
+          <div key={group.label}>
+            <h3 className="mb-2 text-base font-semibold text-paper">{group.label}</h3>
+            <ul>
+              {group.skills.map((skill) => (
+                <li
+                  key={skill.id}
+                  className="border-b border-line py-2.5 text-fog last:border-b-0"
+                >
+                  {skill.name}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
     </section>
   );

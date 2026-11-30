@@ -169,21 +169,21 @@ export default async function HomePage() {
   const data = await getHomeData();
 
   return (
-    <div className="min-h-screen m">
-      {/* Hero - full viewport height, bold statement */}
+    <div className="min-h-screen">
+      {/* Hero — portrait, intro and verified facts */}
       <HeroSection />
 
-      {/* Skills - infinite horizontal scroll marquee */}
-      <Suspense fallback={<HomeSkeleton variant="marquee" />}>
-        <SkillsMarquee skills={data.skills} />
-      </Suspense>
-
-      {/* Featured Work - asymmetric project grid */}
+      {/* 01 Selected Work — numbered editorial rows */}
       <Suspense fallback={<HomeSkeleton variant="projects" />}>
         <FeaturedWork projects={data.projects} />
       </Suspense>
 
-      {/* Experience + GitHub - side by side */}
+      {/* 02 The Stack — grouped plain-text index (formerly the marquee) */}
+      <Suspense fallback={<HomeSkeleton variant="marquee" />}>
+        <SkillsMarquee skills={data.skills} />
+      </Suspense>
+
+      {/* 03 Experience + GitHub */}
       <Suspense fallback={<HomeSkeleton variant="experience" />}>
         <ExperienceSection
           experience={data.experience}
@@ -191,12 +191,12 @@ export default async function HomePage() {
         />
       </Suspense>
 
-      {/* Blog Posts */}
+      {/* 04 Writing */}
       <Suspense fallback={<HomeSkeleton variant="blog" />}>
         <BlogSection posts={data.blogPosts} />
       </Suspense>
 
-      {/* CTA */}
+      {/* 05 Contact */}
       <CtaSection />
     </div>
   );

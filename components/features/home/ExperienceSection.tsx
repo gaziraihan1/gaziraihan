@@ -1,23 +1,12 @@
-'use client';
-
-import { motion } from 'framer-motion';
-import { Briefcase, Star, GitFork, Code, ExternalLink } from 'lucide-react';
-import { Badge } from '@/components/ui/badge';
+import Link from 'next/link';
+import { ArrowUpRight } from 'lucide-react';
 import { ExperienceItem } from '@/types/experience';
 import { GitHubStats } from '@/components/features/home/GithubStatsCard';
-import Link from 'next/link';
+import { siteConfig } from '@/config/site';
 
 interface ExperienceSectionProps {
   experience: ExperienceItem[];
   githubStats: GitHubStats;
-}
-
-function formatNumber(num: number | undefined | null): string {
-  const safeNum = Number(num);
-  if (!Number.isFinite(safeNum)) return '0';
-  if (safeNum >= 1_000_000) return (safeNum / 1_000_000).toFixed(1).replace(/\.0$/, '') + 'M';
-  if (safeNum >= 1_000) return (safeNum / 1_000).toFixed(1).replace(/\.0$/, '') + 'k';
-  return safeNum.toString();
 }
 
 function formatDate(date: Date | null) {
@@ -28,165 +17,102 @@ function formatDate(date: Date | null) {
   });
 }
 
-const USERNAME = process.env.NEXT_PUBLIC_GITHUB_USERNAME ?? 'gaziraihan1';
-
 export function ExperienceSection({ experience, githubStats }: ExperienceSectionProps) {
+  const hasGitHubNumbers =
+    githubStats.publicRepos > 0 || githubStats.followers > 0 || githubStats.totalStars > 0;
+
   return (
-    <section className="py-24 container mx-auto px-4 md:px-10 xl:px-14">
-      <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-16">
-        {/* Experience - takes 3 columns */}
-        <div className="lg:col-span-3">
-          <div className="mb-12">
-            <p className="text-xs font-mono text-gray-600 uppercase tracking-widest mb-3">
-              // experience
-            </p>
-            <div className="flex items-end justify-between">
-              <h2 className="text-3xl md:text-4xl font-bold text-white tracking-tight">
-                Where I&apos;ve Worked
-              </h2>
-              <Link
-                href="/about"
-                className="group text-sm text-amber-300/80 hover:text-amber-200 transition-colors"
-              >
-                Full timeline
-                <span className="inline-block ml-1 transition-transform group-hover:translate-x-0.5">→</span>
-              </Link>
-            </div>
-          </div>
+    <section className="wrap section-pad">
+      <div className="mb-4 flex items-baseline gap-4">
+        <span className="font-mono text-sm text-lime">03</span>
+        <h2 className="text-3xl font-bold tracking-tight text-paper md:text-4xl">
+          Experience
+        </h2>
+      </div>
 
-          <div className="space-y-0">
-            {experience.map((job, index) => (
-              <motion.div
-                key={job.id}
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: '-30px' }}
-                transition={{ duration: 0.4, delay: index * 0.08 }}
-                className="group relative pl-8 pb-10 last:pb-0 border-l border-white/10 hover:border-amber-400/30 transition-colors"
-              >
-                {/* Dot */}
-                <div className="absolute -left-[5px] top-1 w-2.5 h-2.5 rounded-full border-2 border-[#100e0b] bg-white/20 group-hover:bg-amber-400 group-hover:border-amber-400 transition-colors" />
-
-                <div className="space-y-2">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="text-base font-semibold text-white">
-                      {job.role}
-                    </h3>
-                    {job.isCurrent && (
-                      <Badge className="text-[10px] px-1.5 py-0 bg-emerald-500/15 text-emerald-400 border-emerald-500/20">
-                        Current
-                      </Badge>
-                    )}
-                  </div>
-
-                  <p className="text-sm text-gray-400">
-                    {job.company}
-                    {job.location && <span className="text-gray-600"> · {job.location}</span>}
-                  </p>
-
-                  <p className="text-xs text-gray-600 font-mono">
-                    {formatDate(job.startDate)} — {formatDate(job.endDate)}
-                  </p>
-
-                  {job.highlights.length > 0 && (
-                    <ul className="text-sm text-gray-500 space-y-1 mt-3">
-                      {job.highlights.slice(0, 2).map((highlight, i) => (
-                        <li key={i} className="flex items-start gap-2">
-                          <span className="text-amber-400/60 mt-1.5 text-[10px]">▸</span>
-                          <span>{highlight}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-
-        {/* GitHub stats - takes 2 columns */}
-        <div className="lg:col-span-2">
-          <div className="mb-12">
-            <p className="text-xs font-mono text-gray-600 uppercase tracking-widest mb-3">
-              // open source
-            </p>
-            <h2 className="text-3xl md:text-4xl font-bold text-white tracking-tight">
-              GitHub
-            </h2>
-          </div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 space-y-6"
+      <div className="border-b border-line">
+        {experience.map((job) => (
+          <article
+            key={job.id}
+            className="grid gap-4 border-t border-line py-10 md:grid-cols-[11rem_1fr] md:gap-10"
           >
-            {/* Stats grid */}
-            <div className="grid grid-cols-3 gap-4">
-              <div className="text-center">
-                <p className="text-2xl md:text-3xl font-bold text-white font-mono tabular-nums">
-                  {formatNumber(githubStats.followers)}
-                </p>
-                <p className="text-[10px] text-gray-500 uppercase tracking-wider mt-1">Followers</p>
-              </div>
-              <div className="text-center">
-                <p className="text-2xl md:text-3xl font-bold text-white font-mono tabular-nums">
-                  {formatNumber(githubStats.publicRepos)}
-                </p>
-                <p className="text-[10px] text-gray-500 uppercase tracking-wider mt-1">Repos</p>
-              </div>
-              <div className="text-center">
-                <p className="text-2xl md:text-3xl font-bold text-amber-400 font-mono tabular-nums">
-                  {formatNumber(githubStats.totalStars)}
-                </p>
-                <p className="text-[10px] text-gray-500 uppercase tracking-wider mt-1">Stars</p>
-              </div>
+            <p className="font-mono text-sm text-fog">
+              {formatDate(job.startDate)} — {job.isCurrent ? 'Present' : formatDate(job.endDate)}
+            </p>
+
+            <div>
+              <h3 className="text-xl font-bold text-paper">
+                {job.role}
+                {job.isCurrent && <span className="text-lime"> — current</span>}
+              </h3>
+              <p className="mt-1 text-fog">
+                {job.company}
+                {job.location && <span> · {job.location}</span>}
+              </p>
+
+              {job.description && (
+                <p className="mt-4 max-w-[65ch] leading-relaxed text-fog">{job.description}</p>
+              )}
+
+              {job.highlights.length > 0 && (
+                <ul className="mt-4 space-y-2">
+                  {job.highlights.map((highlight, i) => (
+                    <li key={i} className="flex max-w-[65ch] gap-2.5 leading-relaxed text-fog">
+                      <span aria-hidden="true" className="mt-[9px] h-1.5 w-1.5 shrink-0 bg-lime" />
+                      <span>{highlight}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              {job.technologies.length > 0 && (
+                <p className="mt-5 text-sm text-fog">{job.technologies.join(' · ')}</p>
+              )}
             </div>
+          </article>
+        ))}
+      </div>
 
-            {/* Divider */}
-            <div className="border-t border-white/10" />
-
-            {/* Top repos */}
-            {githubStats.topRepos && githubStats.topRepos.length > 0 && (
-              <div className="space-y-3">
-                <p className="text-xs text-gray-600 font-mono uppercase tracking-wider">Top Repos</p>
-                {githubStats.topRepos.map((repo, index) => (
+      <div className="mt-12 grid gap-4 md:grid-cols-[11rem_1fr] md:gap-10">
+        <p className="font-mono text-sm text-fog">Open source</p>
+        <div>
+          <p className="max-w-[65ch] leading-relaxed text-fog">
+            I write in the open. Most of my projects live on GitHub — feel free
+            to look through the code.
+          </p>
+          {hasGitHubNumbers && (
+            <p className="mt-3 text-paper">
+              {githubStats.publicRepos} public repositories · {githubStats.followers}{' '}
+              followers · {githubStats.totalStars} stars
+            </p>
+          )}
+          {githubStats.topRepos && githubStats.topRepos.length > 0 && (
+            <ul className="mt-4 space-y-1">
+              {githubStats.topRepos.map((repo) => (
+                <li key={repo.url}>
                   <Link
-                    key={repo.url || index}
-                    href={repo.url || '#'}
+                    href={repo.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between group/repo p-2 -mx-2 rounded-lg hover:bg-white/[0.04] transition-colors"
+                    className="group inline-flex min-h-11 items-center gap-1.5 text-fog transition-colors hover:text-lime"
                   >
-                    <div className="min-w-0">
-                      <p className="text-sm font-medium text-white group-hover/repo:text-amber-300 transition-colors truncate">
-                        {repo.name}
-                      </p>
-                      {repo.language && (
-                        <p className="text-[10px] text-gray-600">{repo.language}</p>
-                      )}
-                    </div>
-                    <div className="flex items-center gap-1 text-amber-400/80 shrink-0 ml-3">
-                      <Star className="w-3 h-3" />
-                      <span className="text-xs font-mono">{formatNumber(repo.stars)}</span>
-                    </div>
+                    <span className="font-mono text-sm">{repo.name}</span>
+                    {repo.language && <span className="text-sm">· {repo.language}</span>}
+                    <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </Link>
-                ))}
-              </div>
-            )}
-
-            {/* Profile link */}
-            <Link
-              href={`https://github.com/${USERNAME}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-center gap-1.5 w-full py-2.5 rounded-lg border border-white/10 text-sm text-gray-400 hover:text-white hover:border-white/20 hover:bg-white/[0.04] transition-all"
-            >
-              View Profile
-              <ExternalLink className="w-3 h-3" />
-            </Link>
-          </motion.div>
+                </li>
+              ))}
+            </ul>
+          )}
+          <Link
+            href={siteConfig.links.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group mt-2 inline-flex min-h-11 items-center gap-1.5 font-medium text-lime"
+          >
+            View GitHub profile
+            <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </Link>
         </div>
       </div>
     </section>
