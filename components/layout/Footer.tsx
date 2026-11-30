@@ -20,11 +20,7 @@ export function Footer() {
           <Wordmark variant="footer" />
         </div>
 
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-4">
-          <div className="md:col-span-2">
-            <p className="max-w-md leading-relaxed text-fog">{siteConfig.description}</p>
-          </div>
-
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 md:max-w-xl">
           <nav aria-label="Footer">
             <h3 className="mb-4 text-sm font-semibold text-paper">Navigation</h3>
             <ul>
@@ -72,9 +68,9 @@ export function Footer() {
 
         <div className="mt-12 flex flex-col justify-between gap-3 border-t border-line pt-8 md:flex-row md:items-center">
           <p className="text-sm text-fog">
-            © {currentYear} {siteConfig.name}. All rights reserved.
+            © {currentYear}. All rights reserved.
           </p>
-          <p className="text-sm text-fog">Made in Dhaka, with a lot of chai.</p>
+          <p className="text-sm text-fog">Made in Dhaka, with a lot of chaa.</p>
         </div>
       </div>
     </footer>

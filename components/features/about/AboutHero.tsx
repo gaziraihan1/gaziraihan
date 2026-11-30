@@ -24,17 +24,15 @@ export function AboutHero() {
             sizes="(max-width: 768px) 100vw, 50vw"
           />
         </div>
-        <figcaption className="flex items-baseline justify-between gap-4 pt-4 text-sm">
-          <span className="text-paper">Mohammad Raihan Gazi</span>
+        <figcaption className="flex items-baseline justify-end gap-4 pt-4 text-sm">
           <span className="font-mono text-xs text-fog">Dhaka, Bangladesh</span>
         </figcaption>
       </figure>
 
       <div>
-        <h1 className="h-page mb-4 font-display font-bold text-balance text-paper">
-          Hi, I&apos;m Mohammad Raihan Gazi
+        <h1 className="h-page mb-6 font-display font-bold text-balance text-paper">
+          Full-Stack <span className="text-lime">Developer</span>
         </h1>
-        <p className="mb-6 text-xl text-lime">Full-Stack Developer</p>
 
         <p className="max-w-[60ch] leading-relaxed text-fog">
           I&apos;m a full-stack developer from Dhaka, Bangladesh. I enjoy the
@@ -43,16 +41,18 @@ export function AboutHero() {
           my work is in React, Next.js, and TypeScript.
         </p>
 
-        <dl className="mt-10 border-b border-line">
+        <dl className="mt-8 border-b border-line">
           {info.map((item) => (
             <div
               key={item.label}
-              className="grid grid-cols-[8rem_1fr] gap-4 border-t border-line py-4"
+              className="group grid grid-cols-[7.5rem_1fr] items-baseline gap-4 border-t border-line py-2.5 transition-[padding] duration-200 hover:pl-1.5"
             >
-              <dt className="font-mono text-xs tracking-widest text-fog uppercase">
+              <dt className="font-mono text-xs tracking-widest text-lime uppercase">
                 {item.label}
               </dt>
-              <dd className="break-all text-paper">{item.value}</dd>
+              <dd className="font-display font-medium break-all text-paper">
+                {item.value}
+              </dd>
             </div>
           ))}
         </dl>
