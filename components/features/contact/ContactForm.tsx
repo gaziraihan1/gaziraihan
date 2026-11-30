@@ -166,11 +166,14 @@ export function ContactForm() {
           )}
         </div>
 
+        {/* The shared Button's default variant is the old indigo —
+            override it with the site's primary CTA treatment:
+            solid lime, charcoal text, darker lime on hover. */}
         <Button
           type="submit"
           size="lg"
           disabled={isSubmitting}
-          className="min-h-12 w-full gap-2"
+          className="min-h-12 w-full gap-2 rounded-none bg-lime font-semibold text-ink transition-colors hover:bg-[#b4dc35] hover:text-ink"
           aria-busy={isSubmitting}
         >
           {isSubmitting ? (
