@@ -1,95 +1,81 @@
 import Link from 'next/link';
-import Image from 'next/image';
+import { ArrowUpRight } from 'lucide-react';
 import { siteConfig } from '@/config/site';
-import { Mail } from 'lucide-react';
-import { FaGithub, FaLinkedin, FaTwitter } from 'react-icons/fa';
+
+const connectLinks = [
+  { label: 'GitHub', href: siteConfig.links.github, external: true },
+  { label: 'LinkedIn', href: siteConfig.links.linkedin, external: true },
+  { label: 'X', href: siteConfig.links.twitter, external: true },
+  { label: 'Email', href: siteConfig.links.email, external: false },
+];
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-white/10 bg-[#100e0b]">
-      <div className="container mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+    <footer className="border-t border-line bg-ink">
+      <div className="wrap py-14">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-4">
           <div className="md:col-span-2">
-            <Link href="/" className="flex items-center gap-2">
-              <Image
-                src="/raihan-logo.png"
-                alt="Raihan Gazi logo"
-                width={32}
-                height={32}
-                className="h-8 w-8 rounded-lg object-cover"
-              />
-              <span className="text-xl font-bold tracking-tight">
-                <span className="text-white">Raihan </span>
-                <span className="text-orange-400">Gazi</span>
+            <Link href="/" className="flex min-h-11 items-center gap-2.5 text-lg font-bold tracking-tight text-paper">
+              <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 bg-lime" />
+              <span>
+                Raihan <span className="text-lime">Gazi</span>
               </span>
             </Link>
-            <p className="mt-4 text-[#a39b90] max-w-md">
-              {siteConfig.description}
-            </p>
+            <p className="mt-4 max-w-md leading-relaxed text-fog">{siteConfig.description}</p>
           </div>
 
-          <div>
-            <h3 className="text-sm font-semibold text-white mb-4">Navigation</h3>
-            <ul className="space-y-2">
+          <nav aria-label="Footer">
+            <h3 className="mb-4 text-sm font-semibold text-paper">Navigation</h3>
+            <ul>
               {siteConfig.navItems.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-sm text-[#a39b90] hover:text-orange-400 transition-colors"
+                    className="flex min-h-11 items-center text-sm text-fog transition-colors hover:text-lime"
                   >
                     {item.title}
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  href="/uses"
+                  className="flex min-h-11 items-center text-sm text-fog transition-colors hover:text-lime"
+                >
+                  Uses
+                </Link>
+              </li>
             </ul>
-          </div>
+          </nav>
 
           <div>
-            <h4 className="text-sm font-semibold text-white mb-4">Connect</h4>
-            <div className="flex flex-col gap-3">
-              <Link
-                href={siteConfig.links.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 text-sm text-[#a39b90] hover:text-orange-400 transition-colors"
-              >
-                <FaGithub className="w-4 h-4" /> GitHub
-              </Link>
-              <Link
-                href={siteConfig.links.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 text-sm text-[#a39b90] hover:text-orange-400 transition-colors"
-              >
-                <FaLinkedin className="w-4 h-4" /> LinkedIn
-              </Link>
-              <Link
-                href={siteConfig.links.twitter}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 text-sm text-[#a39b90] hover:text-orange-400 transition-colors"
-              >
-                <FaTwitter className="w-4 h-4" /> Twitter
-              </Link>
-              <Link
-                href={siteConfig.links.email}
-                className="flex items-center gap-2 text-sm text-[#a39b90] hover:text-orange-400 transition-colors"
-              >
-                <Mail className="w-4 h-4" /> Email
-              </Link>
-            </div>
+            <h3 className="mb-4 text-sm font-semibold text-paper">Connect</h3>
+            <ul>
+              {connectLinks.map((link) => (
+                <li key={link.label}>
+                  <Link
+                    href={link.href}
+                    {...(link.external
+                      ? { target: '_blank', rel: 'noopener noreferrer' }
+                      : {})}
+                    className="flex min-h-11 items-center gap-1.5 text-sm text-fog transition-colors hover:text-lime"
+                  >
+                    {link.label}
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 
-        <div className="mt-12 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-sm text-[#6b655c]">
+        <div className="mt-12 flex flex-col justify-between gap-3 border-t border-line pt-8 md:flex-row md:items-center">
+          <p className="text-sm text-fog">
             © {currentYear} {siteConfig.name}. All rights reserved.
           </p>
-          <p className="text-sm text-[#6b655c]">
-            Made in Dhaka, with a lot of chai.
-          </p>
+          <p className="text-sm text-fog">Made in Dhaka, with a lot of chai.</p>
         </div>
       </div>
     </footer>

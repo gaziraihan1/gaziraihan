@@ -23,7 +23,7 @@ const jetbrainsMono = JetBrains_Mono({
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  variable: "--font-display",
+  variable: "--font-grotesk",
   display: "swap",
   weight: ["400", "500", "600", "700"],
 });
@@ -71,7 +71,7 @@ export default async function RootLayout({
 
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.variable} ${jetbrainsMono.variable} ${spaceGrotesk.variable} font-sans antialiased bg-background text-white`}>
+      <body className={`${inter.variable} ${jetbrainsMono.variable} ${spaceGrotesk.variable} font-sans antialiased bg-ink text-paper`}>
         <AuthProvider session={session}>
           <AuraBackground>{children}</AuraBackground>
           <PageTransitionLoader />

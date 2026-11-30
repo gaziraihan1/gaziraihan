@@ -1,56 +1,42 @@
 @import "tailwindcss";
 
 @theme {
-  /* Warm, human palette — remaps the old indigo/cyan/purple AI template colors
-     to a warm orange / amber / rose accent family. Change these and the whole
-     site re-themes. */
-  --color-indigo-300: #fdba74;  /* orange-300 */
-  --color-indigo-400: #fb923c;  /* orange-400 */
-  --color-indigo-500: #f97316;  /* orange-500 */
-  --color-indigo-600: #ea580c;  /* orange-600 */
-  --color-indigo-700: #c2410c;  /* orange-700 */
+  /* Charcoal + electric lime editorial system — the single palette for the
+     whole site. No other accent colors. */
+  --color-ink: #111312;
+  --color-panel: #171917;
+  --color-line: #262826;
+  --color-paper: #f2f3ed;
+  --color-fog: #9ba096;
+  --color-lime: #c8f04a;
 
-  --color-cyan-300: #fcd34d;    /* amber-300 */
-  --color-cyan-400: #fbbf24;    /* amber-400 */
-  --color-cyan-500: #f59e0b;    /* amber-500 */
-  --color-cyan-600: #d97706;    /* amber-600 */
-
-  --color-purple-400: #fb7185;  /* rose-400 */
-  --color-purple-500: #f43f5e;  /* rose-500 */
-
-  --color-pink-400: #fb7185;    /* rose-400 */
-  --color-pink-500: #f43f5e;    /* rose-500 */
-
-  --color-violet-500: #f43f5e;  /* rose-500 */
-
-  --font-display: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, monospace;
 }
 
 @layer base {
   :root {
-    /* Warm, human dark palette — pairs with the #100e0b "Dew" aura base.
-       Everything below leans warm (tan / amber / orange) so the cool
-       teal aura reads as depth, not as the page color. */
-    --background: 36 20% 5%;
-    --foreground: 36 30% 94%;
-    --card: 36 15% 8%;
-    --card-foreground: 36 30% 94%;
-    --popover: 36 15% 8%;
-    --popover-foreground: 36 30% 94%;
-    --primary: 25 95% 53%;
-    --primary-foreground: 36 20% 98%;
-    --secondary: 36 12% 12%;
-    --secondary-foreground: 36 30% 94%;
-    --muted: 36 12% 12%;
-    --muted-foreground: 36 10% 60%;
-    --accent: 36 12% 12%;
-    --accent-foreground: 36 30% 94%;
+    --background: 120 4% 7%;
+    --foreground: 84 12% 95%;
+    --card: 120 3% 9%;
+    --card-foreground: 84 12% 95%;
+    --popover: 120 3% 9%;
+    --popover-foreground: 84 12% 95%;
+    --primary: 79 83% 62%;
+    --primary-foreground: 120 4% 7%;
+    --secondary: 120 3% 12%;
+    --secondary-foreground: 84 12% 95%;
+    --muted: 120 3% 12%;
+    --muted-foreground: 96 5% 61%;
+    --accent: 120 3% 12%;
+    --accent-foreground: 84 12% 95%;
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 98%;
-    --border: 36 12% 15%;
-    --input: 36 12% 15%;
-    --ring: 25 95% 53%;
-    --radius: 0.5rem;
+    --border: 120 3% 15%;
+    --input: 120 3% 15%;
+    --ring: 79 83% 62%;
+    --radius: 0.25rem;
   }
 
   * {
@@ -62,18 +48,14 @@
   }
 
   body {
-    /* "Dew" aura base color — MUST live on the body so the screen blend
-       layers composite against it (not against the gradient container). */
-    background-color: #100e0b;
+    background-color: #111312;
     color: hsl(var(--foreground));
   }
 
-  /* Display font for headings only */
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
   }
 
-  /* Custom Scrollbar */
   ::-webkit-scrollbar {
     width: 8px;
     height: 8px;
@@ -82,17 +64,30 @@
     background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.12);
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.22);
   }
 
-  /* Selection */
   ::selection {
-    background: rgba(249, 115, 22, 0.35);
+    background: rgba(200, 240, 74, 0.35);
     color: white;
+  }
+}
+
+@layer components {
+  /* Shared page gutter: ~20px on phones, scaling up with the viewport. */
+  .wrap {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 76rem;
+    padding-inline: clamp(1.25rem, 4vw, 3rem);
+  }
+
+  .section-pad {
+    padding-block: clamp(3.5rem, 8vw, 6.5rem);
   }
 }
 
@@ -100,40 +95,22 @@
   .text-balance {
     text-wrap: balance;
   }
-
-  .animate-float {
-    animation: float 6s ease-in-out infinite;
-  }
-
-  @keyframes float {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-20px); }
-  }
-
-  .animate-marquee {
-    animation: marquee 40s linear infinite;
-  }
-
-  .animate-marquee:hover {
-    animation-play-state: paused;
-  }
-
-  @keyframes marquee {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
-  }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .animate-marquee {
-    animation: none;
-  }
+/* Align the legacy Tailwind container used by the public page roots
+   (whose data logic is unchanged) with the editorial gutter system:
+   same 76rem measure and fluid side padding as .wrap. Unlayered on
+   purpose so it wins over the container's breakpoint max-widths. */
+.container {
+  max-width: 76rem;
+}
+
+.container.px-4 {
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
 }
 
 /* ── Brand loader ───────────────────────────────────────
-   Kept OUTSIDE @layer utilities: unlayered CSS always wins
-   and @keyframes at top-level are resolved reliably by every
-   browser, so the overlay's fade-out can never be lost. */
+   Kept outside layers so the overlay fade-out can never be lost. */
 .loader-ring {
   animation: loader-ring 1.6s ease-out infinite;
 }
@@ -161,9 +138,6 @@
   50% { transform: translateY(-6px); }
 }
 
-/* Full-screen overlay used for route transitions.
-   PageTransitionLoader unmounts it once its animation ends,
-   so it can never stay on screen after loading completes. */
 .loader-overlay {
   position: fixed;
   inset: 0;
@@ -171,7 +145,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #100e0b;
+  background-color: #111312;
   animation: loader-overlay-out 0.7s ease-in-out forwards;
 }
 
@@ -181,93 +155,6 @@
   100% { opacity: 0; visibility: hidden; }
 }
 
-/* ── "Dew" Aura background ────────────────────────────────
-   Base color (#100e0b) lives on <body>. The container below
-   must stay transparent so the screen blend layers composite
-   against the page background. */
-.aura-bg {
-  position: relative;
-  overflow: hidden;
-  min-height: 100vh;
-  /* NO background-color here — blend modes composite against body */
-}
-
-.aura-layer-1 {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse 28% 32% at 32% 34%, rgba(36,125,119,0.30) 0%, rgba(22,66,64,0.13) 45%, transparent 78%);
-  mix-blend-mode: screen;
-  filter: blur(100px);
-  transform: translateZ(0);
-  will-change: transform;
-  pointer-events: none;
-}
-
-.aura-layer-2 {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse 16% 18% at 32% 34%, rgba(82,169,160,0.14) 0%, transparent 70%);
-  mix-blend-mode: screen;
-  filter: blur(55px);
-  opacity: 0.8;
-  transform: translateZ(0);
-  will-change: transform;
-  pointer-events: none;
-}
-
-.aura-layer-3 {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse 24% 28% at 78% 72%, rgba(25,91,89,0.16) 0%, transparent 78%);
-  mix-blend-mode: screen;
-  filter: blur(100px);
-  opacity: 0.7;
-  transform: translateZ(0);
-  will-change: transform;
-  pointer-events: none;
-}
-
-.aura-grain {
-  position: absolute;
-  inset: 0;
-  mix-blend-mode: overlay;
-  opacity: 0.85;
-  pointer-events: none;
-}
-
-/* Mobile performance optimizations */
-@media (max-width: 767px) {
-  .aura-grain {
-    display: none; /* Disable expensive grain effect on mobile */
-  }
-  
-  .aura-layer-1 {
-    filter: blur(60px); /* Reduce blur on mobile */
-  }
-  
-  .aura-layer-2 {
-    filter: blur(35px); /* Reduce blur on mobile */
-  }
-  
-  .aura-layer-3 {
-    filter: blur(60px); /* Reduce blur on mobile */
-  }
-  
-  /* Disable will-change on mobile to reduce GPU memory */
-  .aura-layer-1,
-  .aura-layer-2,
-  .aura-layer-3 {
-    will-change: auto;
-  }
-}
-
-@media (min-width: 768px) {
-  .aura-layer-1 { filter: blur(144px); }
-  .aura-layer-2 { filter: blur(79px); }
-  .aura-layer-3 { filter: blur(144px); }
-}
-
-/* Respect users who prefer reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -279,8 +166,9 @@
   }
 }
 
+/* ── Long-form prose (blog posts, case studies) ───────── */
 .prose pre {
-  @apply relative my-6 rounded-lg border border-white/10 bg-[#0a0a0a] p-0 overflow-hidden;
+  @apply relative my-6 rounded border border-line bg-[#0c0d0c] p-0 overflow-hidden;
 }
 
 .prose code {
@@ -291,58 +179,51 @@
   @apply bg-transparent p-4 block overflow-x-auto text-sm;
 }
 
-/* Headings */
 .prose h1,
 .prose h2,
 .prose h3,
 .prose h4,
 .prose h5,
 .prose h6 {
-  @apply text-white font-bold mt-12 mb-6 scroll-mt-24;
+  @apply text-paper font-bold mt-12 mb-6 scroll-mt-24;
 }
 
 .prose h1 { @apply text-3xl; }
 .prose h2 { @apply text-2xl mt-10 mb-4; }
 .prose h3 { @apply text-xl mt-8 mb-3; }
 
-/* Links */
 .prose a {
-  @apply text-indigo-400 hover:text-indigo-300 underline underline-offset-4 transition-colors;
+  @apply text-lime hover:text-paper underline underline-offset-4 transition-colors;
 }
 
-/* Lists */
 .prose ul,
 .prose ol {
-  @apply text-gray-300 mb-4 space-y-2;
+  @apply text-[#c9ccc2] mb-4 space-y-2;
 }
 
 .prose ul { @apply list-disc list-inside; }
 .prose ol { @apply list-decimal list-inside; }
 
-/* Blockquotes */
 .prose blockquote {
-  @apply border-l-4 border-indigo-500 pl-4 italic text-gray-400 my-6 bg-white/5 py-4 pr-4 rounded-r-lg;
+  @apply border-l-2 border-lime pl-4 italic text-fog my-6 py-1 pr-4;
 }
 
-/* Images */
 .prose img {
-  @apply my-8 rounded-lg border border-white/10 max-w-full h-auto;
+  @apply my-8 rounded border border-line max-w-full h-auto;
 }
 
-/* Tables */
 .prose table {
-  @apply w-full my-6 border border-white/10 rounded-lg overflow-hidden;
+  @apply w-full my-6 border border-line rounded overflow-hidden;
 }
 
 .prose th {
-  @apply bg-white/5 text-white font-semibold py-3 px-4 text-left border-b border-white/10;
+  @apply bg-panel text-paper font-semibold py-3 px-4 text-left border-b border-line;
 }
 
 .prose td {
-  @apply py-3 px-4 text-gray-300 border-b border-white/10 last:border-b-0;
+  @apply py-3 px-4 text-[#c9ccc2] border-b border-line last:border-b-0;
 }
 
-/* Horizontal rule */
 .prose hr {
-  @apply my-12 border-white/10;
+  @apply my-12 border-line;
 }
