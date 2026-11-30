@@ -19,24 +19,24 @@ export function HardwareSection({ hardware }: HardwareSectionProps) {
         {hardware.map((item) => (
           <li
             key={item.id}
-            className="group grid gap-4 border-t border-line py-6 md:grid-cols-[11rem_1fr_auto] md:items-center md:gap-10"
+            className="group grid gap-3 border-t border-line py-3 md:grid-cols-[9rem_1fr_auto] md:items-center md:gap-6"
           >
             <p className="font-mono text-sm text-lime">{item.category}</p>
             <div>
-              <h3 className="text-lg font-semibold text-paper transition-colors group-hover:text-lime">{item.name}</h3>
+              <h3 className="font-display text-base font-medium text-paper transition-colors group-hover:text-lime">{item.name}</h3>
               {item.description && (
-                <p className="mt-1 max-w-[60ch] leading-relaxed text-fog">{item.description}</p>
+                <p className="mt-0.5 max-w-[60ch] text-sm leading-relaxed text-fog">{item.description}</p>
               )}
             </div>
             {item.imageUrl && (
-              <div className="relative hidden aspect-video w-40 overflow-hidden border border-line bg-[#0c0d0c] md:block">
+              <div className="relative hidden aspect-video w-28 overflow-hidden border border-line bg-[#0c0d0c] md:block">
                 <Image
                   src={item.imageUrl}
                   alt=""
                   fill
                   loading="lazy"
                   className="object-contain"
-                  sizes="10rem"
+                  sizes="7rem"
                 />
               </div>
             )}

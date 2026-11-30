@@ -130,7 +130,7 @@ export function ProjectDetail({ project, previousProject, nextProject }: Project
                 {project.tags.map((tag: ProjectTag, i: number) => (
                   <li
                     key={tag.id}
-                    className="group flex items-baseline gap-3 border-b border-line py-3 transition-[padding] duration-200 hover:pl-1.5"
+                    className="group flex items-baseline gap-3 border-b border-line py-2 transition-[padding] duration-200 hover:pl-1.5"
                   >
                     <span className="font-mono text-xs text-lime">
                       {String(i + 1).padStart(2, '0')}

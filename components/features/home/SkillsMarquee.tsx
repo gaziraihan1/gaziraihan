@@ -47,17 +47,17 @@ export function SkillsMarquee({ skills }: SkillsMarqueeProps) {
         </h2>
       </div>
 
-      <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-12">
+      <div className="space-y-8">
         {groups.map((group) => (
           <div key={group.label}>
-            <h3 className="mb-4 font-mono text-xs font-medium tracking-widest text-lime uppercase">
+            <h3 className="mb-2 font-mono text-xs font-medium tracking-widest text-lime uppercase">
               {group.label}
             </h3>
             <ul className="border-t border-line">
               {group.skills.map((skill, i) => (
                 <li
                   key={skill.id}
-                  className="group flex items-baseline gap-3 border-b border-line py-3 transition-[padding] duration-200 hover:pl-1.5"
+                  className="group flex items-baseline gap-3 border-b border-line py-2 transition-[padding] duration-200 hover:pl-1.5"
                 >
                   <span className="font-mono text-xs text-lime">
                     {String(i + 1).padStart(2, '0')}

@@ -17,11 +17,15 @@ export function LearningSection({ resources }: LearningSectionProps) {
 
       <ul className="border-b border-line">
         {resources.map((item, index) => (
-          <li key={`${item.name}-${index}`} className="border-t border-line py-6">
-            <p className="mb-2 font-mono text-xs text-lime">
+          <li
+            key={`${item.name}-${index}`}
+            className="group flex items-baseline gap-4 border-t border-line py-3"
+          >
+            <span className="font-mono text-xs text-lime">
               {String(index + 1).padStart(2, '0')}
-            </p>
-            <h3 className="text-lg font-semibold text-paper">
+            </span>
+            <div>
+            <h3 className="font-display text-base font-medium text-paper">
               {item.url ? (
                 <a
                   href={item.url}
@@ -37,8 +41,9 @@ export function LearningSection({ resources }: LearningSectionProps) {
               )}
             </h3>
             {item.description && (
-              <p className="mt-1 max-w-[65ch] leading-relaxed text-fog">{item.description}</p>
+              <p className="mt-0.5 max-w-[65ch] text-sm leading-relaxed text-fog">{item.description}</p>
             )}
+            </div>
           </li>
         ))}
       </ul>

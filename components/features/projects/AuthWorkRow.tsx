@@ -44,7 +44,7 @@ export function AuthWorkRow({ index }: AuthWorkRowProps) {
             <span className="text-lime">$</span> npm install @gablura/auth-core
             @gablura/auth-next
           </p>
-          <ul className="grid gap-x-8 text-sm text-paper sm:grid-cols-2">
+          <ul className="text-sm text-paper">
             {[
               'RS256 dual-token JWT',
               'Refresh token rotation',
@@ -53,7 +53,7 @@ export function AuthWorkRow({ index }: AuthWorkRowProps) {
             ].map((feature, i) => (
               <li
                 key={feature}
-                className="flex items-baseline gap-3 border-b border-line py-3"
+                className="flex items-baseline gap-3 border-b border-line py-2"
               >
                 <span className="font-mono text-xs text-lime">
                   {String(i + 1).padStart(2, '0')}

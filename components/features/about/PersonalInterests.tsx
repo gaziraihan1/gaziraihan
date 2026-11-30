@@ -12,12 +12,12 @@ export function PersonalInterests() {
         {interests.map((interest, index) => (
           <li
             key={interest}
-            className="group flex items-baseline gap-4 border-t border-line py-4 transition-[padding] duration-200 hover:pl-1.5"
+            className="group flex items-baseline gap-4 border-t border-line py-2.5 transition-[padding] duration-200 hover:pl-1.5"
           >
             <span className="font-mono text-sm text-lime">
               {String(index + 1).padStart(2, '0')}
             </span>
-            <span className="font-display text-lg font-semibold text-paper transition-colors group-hover:text-lime">
+            <span className="font-display text-base font-medium text-paper transition-colors group-hover:text-lime">
               {interest}
             </span>
           </li>
