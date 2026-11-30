@@ -19,7 +19,7 @@ export function HeroSection() {
             Full-Stack Developer — Dhaka, Bangladesh
           </p>
 
-          <h1 className="mb-8 font-display text-[clamp(3.75rem,11vw,8rem)] leading-[0.92] font-bold tracking-tight text-balance uppercase">
+          <h1 className="h-display mb-8 font-display font-bold text-balance uppercase">
             Raihan
             <br />
             <span className="text-lime">Gazi</span>
@@ -78,7 +78,7 @@ export function HeroSection() {
             key={fact.label}
             className="flex flex-col border-b border-line px-1 py-6 lg:border-b-0 lg:border-l lg:py-8 lg:pl-6 lg:first:border-l-0 lg:first:pl-1"
           >
-            <dd className="order-1 font-display text-3xl font-bold text-paper md:text-4xl">
+            <dd className="order-1 font-display text-2xl font-bold text-paper md:text-3xl">
               {fact.value}
             </dd>
             <dt className="order-2 mt-1 text-sm text-fog">{fact.label}</dt>

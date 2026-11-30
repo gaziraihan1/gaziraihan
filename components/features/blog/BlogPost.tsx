@@ -39,7 +39,7 @@ export function BlogPost({ post }: BlogPostProps) {
         Back to writing
       </Link>
 
-      <h1 className="mt-8 mb-6 text-4xl font-bold tracking-tight text-balance text-paper md:text-5xl">
+      <h1 className="h-page mt-8 mb-6 font-display font-bold text-balance text-paper">
         {post.title}
       </h1>
 

@@ -155,7 +155,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
   ]);
 
   return (
-    <div className="container mx-auto px-4 py-20">
+    <div className="container mx-auto px-4 py-16 md:py-24">
       <BlogHeader totalPosts={pagination.totalPosts} />
 
       <BlogFilters

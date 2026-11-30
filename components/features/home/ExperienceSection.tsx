@@ -22,10 +22,11 @@ export function ExperienceSection({ experience, githubStats }: ExperienceSection
     githubStats.publicRepos > 0 || githubStats.followers > 0 || githubStats.totalStars > 0;
 
   return (
-    <section className="wrap section-pad">
-      <div className="mb-4 flex items-baseline gap-4">
+    <section className="border-t border-line">
+      <div className="wrap section-pad">
+      <div className="mb-10 flex md:mb-12 items-baseline gap-4">
         <span className="font-mono text-sm text-lime">03</span>
-        <h2 className="text-3xl font-bold tracking-tight text-paper md:text-4xl">
+        <h2 className="h-section font-display font-bold text-paper">
           Experience
         </h2>
       </div>
@@ -115,6 +116,7 @@ export function ExperienceSection({ experience, githubStats }: ExperienceSection
           </Link>
         </div>
       </div>
+    </div>
     </section>
   );
 }

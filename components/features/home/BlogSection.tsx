@@ -25,11 +25,12 @@ export function BlogSection({ posts }: BlogSectionProps) {
   if (posts.length === 0) return null;
 
   return (
-    <section className="wrap section-pad">
-      <div className="mb-4 flex flex-wrap items-baseline justify-between gap-4">
+    <section className="border-t border-line bg-panel">
+      <div className="wrap section-pad">
+      <div className="mb-10 flex md:mb-12 flex-wrap items-baseline justify-between gap-4">
         <div className="flex items-baseline gap-4">
           <span className="font-mono text-sm text-lime">04</span>
-          <h2 className="text-3xl font-bold tracking-tight text-paper md:text-4xl">
+          <h2 className="h-section font-display font-bold text-paper">
             Writing
           </h2>
         </div>
@@ -62,6 +63,7 @@ export function BlogSection({ posts }: BlogSectionProps) {
           </Link>
         ))}
       </div>
+    </div>
     </section>
   );
 }

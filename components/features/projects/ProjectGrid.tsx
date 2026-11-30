@@ -44,7 +44,7 @@ export function ProjectGrid({ projects }: ProjectGridProps) {
       >
         <div className="lg:col-span-5">
           <p className="mb-4 font-mono text-sm text-lime">{pad(rows.length)}</p>
-          <h2 className="mb-3 text-2xl font-bold tracking-tight text-paper md:text-3xl">
+          <h2 className="mb-3 text-2xl font-bold tracking-tight text-paper">
             {project.title}
           </h2>
           <p className="mb-5 max-w-[60ch] leading-relaxed text-fog">{project.summary}</p>

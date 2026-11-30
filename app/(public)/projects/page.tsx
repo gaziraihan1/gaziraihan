@@ -175,7 +175,7 @@ export default async function ProjectsPage({ searchParams }: ProjectsPageProps) 
   const suspenseKey = `page=${page}:tag=${params.tag || ''}:search=${params.search || ''}`;
 
   return (
-    <div className="container mx-auto px-4 py-20">
+    <div className="container mx-auto px-4 py-16 md:py-24">
       <ProjectsHeader totalProjects={pagination.totalProjects} />
 
       <ProjectFilters

@@ -5,7 +5,7 @@ interface BlogHeaderProps {
 export function BlogHeader({ totalPosts }: BlogHeaderProps) {
   return (
     <div className="mb-12">
-      <h1 className="mb-5 text-4xl font-bold tracking-tight text-paper md:text-6xl">
+      <h1 className="h-page mb-5 font-display font-bold text-paper">
         Writing
       </h1>
       <p className="max-w-[60ch] text-lg leading-relaxed text-fog">

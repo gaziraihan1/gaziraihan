@@ -6,8 +6,8 @@ export function ResumeDownload() {
   const email = siteConfig.links.email.replace('mailto:', '');
 
   return (
-    <section className="border-t border-line pt-12">
-      <h2 className="mb-4 text-3xl font-bold tracking-tight text-paper">CV</h2>
+    <section className="border-t border-line pt-12 md:pt-14">
+      <h2 className="h-section mb-4 font-display font-bold text-paper">CV</h2>
       <p className="max-w-[60ch] leading-relaxed text-fog">
         I don&apos;t post my CV publicly — write to me and I&apos;ll send it
         over. The fastest way is email:

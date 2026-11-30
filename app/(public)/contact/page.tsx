@@ -50,7 +50,7 @@ export default function ContactPage() {
   return (
     <div className="wrap section-pad">
       <div className="mb-14">
-        <h1 className="mb-5 text-4xl font-bold tracking-tight text-paper md:text-6xl">
+        <h1 className="h-page mb-5 font-display font-bold text-paper">
           Contact
         </h1>
         <p className="max-w-[60ch] text-lg leading-relaxed text-fog">

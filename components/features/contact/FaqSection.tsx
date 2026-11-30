@@ -30,8 +30,8 @@ export function FAQSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
-    <section>
-      <h2 className="mb-4 text-3xl font-bold tracking-tight text-paper">Questions</h2>
+    <section className="border-t border-line pt-12 md:pt-14">
+      <h2 className="h-section mb-8 font-display font-bold text-paper">Questions</h2>
 
       <div className="border-b border-line">
         {faqs.map((faq, index) => {

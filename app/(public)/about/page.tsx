@@ -150,8 +150,8 @@ export default async function AboutPage() {
 
 
   return (
-    <div className="container mx-auto px-4 py-20 overflow-hidden">
-      <div className="max-w-5xl mx-auto space-y-20">
+    <div className="container mx-auto px-4 py-16 overflow-hidden md:py-24">
+      <div className="max-w-5xl mx-auto space-y-24">
         <AboutHero />
 
         <AboutBio />

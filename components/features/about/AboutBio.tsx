@@ -15,10 +15,10 @@ const principles = [
 
 export function AboutBio() {
   return (
-    <section>
+    <section className="border-t border-line pt-12 md:pt-14">
       <div className="flex items-baseline gap-4">
         <span className="font-mono text-sm text-lime">01</span>
-        <h2 className="text-3xl font-bold tracking-tight text-paper">How I work</h2>
+        <h2 className="h-section font-display font-bold text-paper">How I work</h2>
       </div>
 
       <blockquote className="mt-10 border-l-2 border-lime pl-6 md:pl-8">

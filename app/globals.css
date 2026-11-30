@@ -11,7 +11,7 @@
   --color-lime: #c8f04a;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-mono), ui-monospace, monospace;
 }
 
@@ -87,7 +87,27 @@
   }
 
   .section-pad {
-    padding-block: clamp(3.5rem, 8vw, 6.5rem);
+    padding-block: clamp(4rem, 9vw, 6rem);
+  }
+
+  /* One calm type scale for every public page. Bricolage Grotesque
+     carries the character; the sizes stay restrained. */
+  .h-display {
+    font-size: clamp(2.75rem, 8vw, 6rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  .h-page {
+    font-size: clamp(2.25rem, 5vw, 3.75rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+
+  .h-section {
+    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+    line-height: 1.12;
+    letter-spacing: -0.015em;
   }
 }
 
@@ -112,6 +132,7 @@
 /* ── Brand loader ───────────────────────────────────────
    Kept outside layers so the overlay fade-out can never be lost. */
 .loader-ring {
+  border: 2px solid #c8f04a;
   animation: loader-ring 1.6s ease-out infinite;
 }
 

@@ -40,7 +40,7 @@ export function FeaturedWork({ projects }: FeaturedWorkProps) {
       >
         <div className="lg:col-span-5">
           <p className="mb-4 font-mono text-sm text-lime">{pad(rows.length)}</p>
-          <h3 className="mb-3 text-2xl font-bold tracking-tight text-paper md:text-3xl">
+          <h3 className="mb-3 text-2xl font-bold tracking-tight text-paper">
             {project.title}
           </h3>
           <p className="mb-5 max-w-[60ch] leading-relaxed text-fog">{project.summary}</p>
@@ -103,11 +103,12 @@ export function FeaturedWork({ projects }: FeaturedWorkProps) {
   }
 
   return (
-    <section className="wrap section-pad">
-      <div className="mb-4 flex flex-wrap items-baseline justify-between gap-4">
+    <section className="border-t border-line">
+      <div className="wrap section-pad">
+      <div className="mb-10 flex md:mb-12 flex-wrap items-baseline justify-between gap-4">
         <div className="flex items-baseline gap-4">
           <span className="font-mono text-sm text-lime">01</span>
-          <h2 className="text-3xl font-bold tracking-tight text-paper md:text-4xl">
+          <h2 className="h-section font-display font-bold text-paper">
             Selected Work
           </h2>
         </div>
@@ -121,6 +122,7 @@ export function FeaturedWork({ projects }: FeaturedWorkProps) {
       </div>
 
       <div className="border-b border-line">{rows}</div>
+    </div>
     </section>
   );
 }

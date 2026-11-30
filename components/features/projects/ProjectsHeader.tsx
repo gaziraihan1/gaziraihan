@@ -5,7 +5,7 @@ interface ProjectsHeaderProps {
 export function ProjectsHeader({ totalProjects }: ProjectsHeaderProps) {
   return (
     <div className="mb-12">
-      <h1 className="mb-5 text-4xl font-bold tracking-tight text-paper md:text-6xl">
+      <h1 className="h-page mb-5 font-display font-bold text-paper">
         Work
       </h1>
       <p className="max-w-[60ch] text-lg leading-relaxed text-fog">

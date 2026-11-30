@@ -6,10 +6,11 @@ export function CtaSection() {
   const email = siteConfig.links.email.replace('mailto:', '');
 
   return (
-    <section className="wrap section-pad">
+    <section className="border-t border-line">
+      <div className="wrap section-pad">
       <div className="flex items-baseline gap-4">
         <span className="font-mono text-sm text-lime">05</span>
-        <h2 className="max-w-3xl text-3xl font-bold tracking-tight text-balance text-paper md:text-5xl">
+        <h2 className="h-section max-w-3xl font-display font-bold text-balance text-paper">
           Have a role or a project? Write to me.
         </h2>
       </div>
@@ -37,6 +38,7 @@ export function CtaSection() {
           <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
         </Link>
       </div>
+    </div>
     </section>
   );
 }

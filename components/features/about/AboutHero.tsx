@@ -31,7 +31,7 @@ export function AboutHero() {
       </figure>
 
       <div>
-        <h1 className="mb-4 text-4xl font-bold tracking-tight text-balance text-paper md:text-5xl">
+        <h1 className="h-page mb-4 font-display font-bold text-balance text-paper">
           Hi, I&apos;m Mohammad Raihan Gazi
         </h1>
         <p className="mb-6 text-xl text-lime">Full-Stack Developer</p>

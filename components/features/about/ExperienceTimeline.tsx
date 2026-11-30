@@ -14,10 +14,10 @@ function formatDate(date: Date | null) {
 
 export function ExperienceTimeline({ experience }: ExperienceTimelineProps) {
   return (
-    <section>
-      <div className="mb-4 flex items-baseline gap-4">
+    <section className="border-t border-line pt-12 md:pt-14">
+      <div className="mb-10 flex items-baseline gap-4">
         <span className="font-mono text-sm text-lime">02</span>
-        <h2 className="text-3xl font-bold tracking-tight text-paper">Experience</h2>
+        <h2 className="h-section font-display font-bold text-paper">Experience</h2>
       </div>
 
       <div className="border-b border-line">
