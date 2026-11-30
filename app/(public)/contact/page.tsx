@@ -9,17 +9,17 @@ const ContactForm = dynamic(
   () => import('@/components/features/contact/ContactForm').then(mod => mod.ContactForm),
   {
     loading: () => (
-      <div className="bg-white/5 border border-white/10 rounded-xl p-6 animate-pulse">
-        <div className="h-6 bg-white/10 rounded w-1/3 mb-4" />
+      <div className="animate-pulse border border-line bg-panel p-6">
+        <div className="mb-4 h-6 w-1/3 bg-white/10" />
         <div className="space-y-4">
           {[...Array(4)].map((_, i) => (
             <div key={i} className="space-y-2">
-              <div className="h-4 bg-white/10 rounded w-1/4" />
-              <div className="h-10 bg-white/10 rounded" />
+              <div className="h-4 w-1/4 bg-white/10" />
+              <div className="h-10 bg-white/10" />
             </div>
           ))}
         </div>
-        <div className="h-12 bg-white/10 rounded mt-6" />
+        <div className="mt-6 h-12 bg-white/10" />
       </div>
     ),
   }
@@ -48,30 +48,28 @@ export const revalidate = 3600;
 
 export default function ContactPage() {
   return (
-    <div className="container mx-auto px-4 py-20">
-      <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-16">
-          <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
-            Let&apos;s build something together
-          </h1>
-          <p className="text-xl text-gray-400 max-w-2xl mx-auto">
-            Got a project in mind, a job opening, or just want to say hi? Tell me
-            about it — I&apos;ll get back to you within a day or two.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-16">
-          <div className="lg:col-span-2">
-            <ContactForm />
-          </div>
-
-          <div className="lg:col-span-1">
-            <ContactInfo />
-          </div>
-        </div>
-
-        <FAQSection />
+    <div className="wrap section-pad">
+      <div className="mb-14">
+        <h1 className="mb-5 text-4xl font-bold tracking-tight text-paper md:text-6xl">
+          Contact
+        </h1>
+        <p className="max-w-[60ch] text-lg leading-relaxed text-fog">
+          Got a project in mind, a job opening, or just want to say hi? Tell me
+          about it — I&apos;ll get back to you within a day or two.
+        </p>
       </div>
+
+      <div className="mb-20 grid grid-cols-1 gap-12 lg:grid-cols-3 lg:gap-10">
+        <div className="lg:col-span-2">
+          <ContactForm />
+        </div>
+
+        <div className="lg:col-span-1">
+          <ContactInfo />
+        </div>
+      </div>
+
+      <FAQSection />
     </div>
   );
 }

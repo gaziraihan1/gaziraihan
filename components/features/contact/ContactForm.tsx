@@ -4,7 +4,6 @@ import { useState, useCallback } from 'react';
 import { Send, CheckCircle, AlertCircle, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { submitContactForm } from '@/actions/contactAction';
 
 interface FormState {
@@ -96,159 +95,123 @@ export function ContactForm() {
   );
 
   const inputClass =
-    'bg-white/5 border-white/10 text-white placeholder:text-gray-500';
+    'min-h-11 border-line bg-ink text-paper placeholder:text-fog focus-visible:ring-lime';
+
+  const fields: Array<{
+    id: keyof FormState;
+    label: string;
+    placeholder: string;
+    type?: string;
+  }> = [
+    { id: 'name', label: 'Name', placeholder: 'Your name' },
+    { id: 'email', label: 'Email', placeholder: 'you@example.com', type: 'email' },
+    { id: 'subject', label: 'Subject', placeholder: 'What is this about?' },
+  ];
 
   return (
-    <Card className="bg-white/5 border-white/10">
-      <CardHeader>
-        <CardTitle className="text-white flex items-center gap-2">
-          <Send className="w-5 h-5 text-indigo-400" />
-          Send a Message
-        </CardTitle>
-      </CardHeader>
-      <CardContent>
-        <form onSubmit={handleSubmit} className="space-y-6" noValidate>
-          <div className="space-y-2">
-            <label htmlFor="name" className="text-sm font-medium text-gray-300">
-              Name <span className="text-red-400">*</span>
+    <div className="border border-line bg-panel p-6 md:p-8">
+      <h2 className="mb-8 flex items-center gap-2.5 text-xl font-bold text-paper">
+        <Send className="h-5 w-5 text-lime" />
+        Send a Message
+      </h2>
+
+      <form onSubmit={handleSubmit} className="space-y-6" noValidate>
+        {fields.map((field) => (
+          <div key={field.id} className="space-y-2">
+            <label htmlFor={field.id} className="text-sm font-medium text-paper">
+              {field.label} <span className="text-lime">*</span>
             </label>
             <Input
-              id="name"
-              name="name"
-              value={formData.name}
+              id={field.id}
+              name={field.id}
+              type={field.type}
+              value={formData[field.id]}
               onChange={handleChange}
-              placeholder="Your name"
+              placeholder={field.placeholder}
               className={inputClass}
               disabled={isSubmitting}
-              aria-invalid={!!errors.name}
-              aria-describedby={errors.name ? 'name-error' : undefined}
+              aria-invalid={!!errors[field.id]}
+              aria-describedby={errors[field.id] ? `${field.id}-error` : undefined}
             />
-            {errors.name && (
-              <p id="name-error" className="text-sm text-red-400 flex items-center gap-1" role="alert">
-                <AlertCircle className="w-3 h-3" />
-                {errors.name}
+            {errors[field.id] && (
+              <p id={`${field.id}-error`} className="flex items-center gap-1 text-sm text-red-400" role="alert">
+                <AlertCircle className="h-3 w-3" />
+                {errors[field.id]}
               </p>
             )}
           </div>
+        ))}
 
-          <div className="space-y-2">
-            <label htmlFor="email" className="text-sm font-medium text-gray-300">
-              Email <span className="text-red-400">*</span>
-            </label>
-            <Input
-              id="email"
-              name="email"
-              type="email"
-              value={formData.email}
-              onChange={handleChange}
-              placeholder="you@example.com"
-              className={inputClass}
-              disabled={isSubmitting}
-              aria-invalid={!!errors.email}
-              aria-describedby={errors.email ? 'email-error' : undefined}
-            />
-            {errors.email && (
-              <p id="email-error" className="text-sm text-red-400 flex items-center gap-1" role="alert">
-                <AlertCircle className="w-3 h-3" />
-                {errors.email}
-              </p>
-            )}
-          </div>
-
-          <div className="space-y-2">
-            <label htmlFor="subject" className="text-sm font-medium text-gray-300">
-              Subject <span className="text-red-400">*</span>
-            </label>
-            <Input
-              id="subject"
-              name="subject"
-              value={formData.subject}
-              onChange={handleChange}
-              placeholder="What is this about?"
-              className={inputClass}
-              disabled={isSubmitting}
-              aria-invalid={!!errors.subject}
-              aria-describedby={errors.subject ? 'subject-error' : undefined}
-            />
-            {errors.subject && (
-              <p id="subject-error" className="text-sm text-red-400 flex items-center gap-1" role="alert">
-                <AlertCircle className="w-3 h-3" />
-                {errors.subject}
-              </p>
-            )}
-          </div>
-
-          <div className="space-y-2">
-            <label htmlFor="message" className="text-sm font-medium text-gray-300">
-              Message <span className="text-red-400">*</span>
-            </label>
-            <textarea
-              id="message"
-              name="message"
-              rows={6}
-              value={formData.message}
-              onChange={handleChange}
-              placeholder="Tell me a little about your project..."
-              className="w-full px-3 py-2 rounded-md border border-white/20 bg-white/5 text-white placeholder:text-gray-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0a] disabled:cursor-not-allowed disabled:opacity-50 resize-none"
-              disabled={isSubmitting}
-              aria-invalid={!!errors.message}
-              aria-describedby={errors.message ? 'message-error' : undefined}
-            />
-            {errors.message && (
-              <p id="message-error" className="text-sm text-red-400 flex items-center gap-1" role="alert">
-                <AlertCircle className="w-3 h-3" />
-                {errors.message}
-              </p>
-            )}
-          </div>
-
-          <Button
-            type="submit"
-            size="lg"
+        <div className="space-y-2">
+          <label htmlFor="message" className="text-sm font-medium text-paper">
+            Message <span className="text-lime">*</span>
+          </label>
+          <textarea
+            id="message"
+            name="message"
+            rows={6}
+            value={formData.message}
+            onChange={handleChange}
+            placeholder="Tell me a little about your project..."
+            className="w-full resize-none border border-line bg-ink px-3 py-2 text-paper placeholder:text-fog focus-visible:ring-2 focus-visible:ring-lime focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50"
             disabled={isSubmitting}
-            className="w-full gap-2"
-            aria-busy={isSubmitting}
+            aria-invalid={!!errors.message}
+            aria-describedby={errors.message ? 'message-error' : undefined}
+          />
+          {errors.message && (
+            <p id="message-error" className="flex items-center gap-1 text-sm text-red-400" role="alert">
+              <AlertCircle className="h-3 w-3" />
+              {errors.message}
+            </p>
+          )}
+        </div>
+
+        <Button
+          type="submit"
+          size="lg"
+          disabled={isSubmitting}
+          className="min-h-12 w-full gap-2"
+          aria-busy={isSubmitting}
+        >
+          {isSubmitting ? (
+            <>
+              <Loader2 className="h-4 w-4 animate-spin" />
+              Sending...
+            </>
+          ) : (
+            <>
+              <Send className="h-4 w-4" />
+              Send Message
+            </>
+          )}
+        </Button>
+
+        {status.type === 'success' && (
+          <div
+            className="flex items-start gap-3 border border-emerald-500/30 bg-emerald-500/10 p-4"
+            role="status"
+            aria-live="polite"
           >
-            {isSubmitting ? (
-              <>
-                <Loader2 className="w-4 h-4 animate-spin" />
-                Sending...
-              </>
-            ) : (
-              <>
-                <Send className="w-4 h-4" />
-                Send Message
-              </>
-            )}
-          </Button>
+            <CheckCircle className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />
+            <p className="text-sm text-emerald-300">{status.message}</p>
+          </div>
+        )}
 
-          {status.type === 'success' && (
-            <div
-              className="p-4 rounded-lg bg-green-500/10 border border-green-500/20 flex items-start gap-3"
-              role="status"
-              aria-live="polite"
-            >
-              <CheckCircle className="w-5 h-5 text-green-400 mt-0.5" />
-              <p className="text-sm text-green-400">{status.message}</p>
-            </div>
-          )}
+        {status.type === 'error' && (
+          <div
+            className="flex items-start gap-3 border border-red-500/30 bg-red-500/10 p-4"
+            role="alert"
+            aria-live="assertive"
+          >
+            <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-red-400" />
+            <p className="text-sm text-red-300">{status.message}</p>
+          </div>
+        )}
 
-          {status.type === 'error' && (
-            <div
-              className="p-4 rounded-lg bg-red-500/10 border border-red-500/20 flex items-start gap-3"
-              role="alert"
-              aria-live="assertive"
-            >
-              <AlertCircle className="w-5 h-5 text-red-400 mt-0.5" />
-              <p className="text-sm text-red-400">{status.message}</p>
-            </div>
-          )}
-
-          <p className="text-xs text-gray-500 text-center pt-2">
-            Your details stay between us — no spam, no sharing.
-          </p>
-        </form>
-      </CardContent>
-    </Card>
+        <p className="pt-2 text-center text-xs text-fog">
+          Your details stay between us — no spam, no sharing.
+        </p>
+      </form>
+    </div>
   );
 }

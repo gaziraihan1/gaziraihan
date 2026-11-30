@@ -1,123 +1,62 @@
-'use client';
-
-import { motion } from 'framer-motion';
-import { Mail, MapPin, Clock } from 'lucide-react';
-import { FaGithub, FaLinkedin, FaTwitter } from 'react-icons/fa';
-import { Card, CardContent } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { siteConfig } from '@/config/site';
 import Link from 'next/link';
+import { ArrowUpRight } from 'lucide-react';
+import { siteConfig } from '@/config/site';
 
 export function ContactInfo() {
   const email = siteConfig.links.email.replace('mailto:', '');
 
-  const contactMethods = [
-    {
-      icon: <Mail className="w-5 h-5" />,
-      title: 'Email',
-      value: email,
-      href: siteConfig.links.email,
-      color: 'text-indigo-400',
-      bg: 'bg-indigo-500/10',
-    },
-    {
-      icon: <MapPin className="w-5 h-5" />,
-      title: 'Location',
-      value: 'Dhaka, Bangladesh',
-      href: '#',
-      color: 'text-cyan-400',
-      bg: 'bg-cyan-500/10',
-    },
-    {
-      icon: <Clock className="w-5 h-5" />,
-      title: 'Response Time',
-      value: 'Usually within 24-48 hours',
-      href: '#',
-      color: 'text-green-400',
-      bg: 'bg-green-500/10',
-    },
+  const details = [
+    { label: 'Email', value: email, href: siteConfig.links.email },
+    { label: 'Location', value: 'Dhaka, Bangladesh', href: null },
+    { label: 'Response Time', value: 'Usually within 24-48 hours', href: null },
   ];
 
-  const socialLinks = [
-    {
-      icon: <FaGithub className="w-5 h-5" />,
-      href: siteConfig.links.github,
-      label: 'GitHub',
-    },
-    {
-      icon: <FaLinkedin className="w-5 h-5" />,
-      href: siteConfig.links.linkedin,
-      label: 'LinkedIn',
-    },
-    {
-      icon: <FaTwitter className="w-5 h-5" />,
-      href: siteConfig.links.twitter,
-      label: 'Twitter',
-    },
+  const socials = [
+    { label: 'GitHub', href: siteConfig.links.github },
+    { label: 'LinkedIn', href: siteConfig.links.linkedin },
+    { label: 'X', href: siteConfig.links.twitter },
   ];
 
   return (
-    <div className="space-y-6">
-      {contactMethods.map((method, index) => (
-        <motion.div
-          key={method.title}
-          initial={{ opacity: 0, x: 20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: index * 0.1 }}
-        >
-          <Card className="bg-white/5 border-white/10 hover:border-white/20 transition-colors">
-            <CardContent className="p-4 flex items-center gap-4">
-              <div className={`p-3 rounded-lg ${method.bg}`}>
-                <span className={method.color}>{method.icon}</span>
-              </div>
-              <div className="min-w-0">
-                <p className="text-xs text-gray-500">{method.title}</p>
+    <div>
+      <dl className="border-b border-line">
+        {details.map((detail) => (
+          <div key={detail.label} className="border-t border-line py-5">
+            <dt className="mb-1.5 font-mono text-xs tracking-widest text-fog uppercase">
+              {detail.label}
+            </dt>
+            <dd>
+              {detail.href ? (
                 <Link
-                  href={method.href}
-                  className="text-sm text-white hover:text-indigo-400 transition-colors break-all"
+                  href={detail.href}
+                  className="inline-flex min-h-11 items-center break-all text-paper underline decoration-lime decoration-2 underline-offset-8 transition-colors hover:text-lime"
                 >
-                  {method.value}
+                  {detail.value}
                 </Link>
-              </div>
-            </CardContent>
-          </Card>
-        </motion.div>
-      ))}
+              ) : (
+                <span className="text-paper">{detail.value}</span>
+              )}
+            </dd>
+          </div>
+        ))}
+      </dl>
 
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.4 }}
-      >
-        <Card className="bg-white/5 border-white/10">
-          <CardContent className="p-6">
-            <h3 className="text-sm font-semibold text-white mb-4">
-              Connect With Me
-            </h3>
-            <div className="grid grid-cols-1 gap-3">
-              {socialLinks.map((social) => (
-                <Button
-                  key={social.label}
-                  variant="outline"
-                  size="sm"
-                  asChild
-                  className="justify-start gap-2"
-                >
-                  <Link
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-gray-400 hover:text-white transition-colors"
-                  >
-                    {social.icon}
-                    <span className="text-xs">{social.label}</span>
-                  </Link>
-                </Button>
-              ))}
-            </div>
-          </CardContent>
-        </Card>
-      </motion.div>
+      <h3 className="mt-10 mb-2 text-base font-semibold text-paper">Connect With Me</h3>
+      <ul>
+        {socials.map((social) => (
+          <li key={social.label} className="border-b border-line last:border-b-0">
+            <Link
+              href={social.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex min-h-12 items-center justify-between text-paper transition-colors hover:text-lime"
+            >
+              {social.label}
+              <ArrowUpRight className="h-4 w-4 text-fog transition-all group-hover:text-lime" />
+            </Link>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
