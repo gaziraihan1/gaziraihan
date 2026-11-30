@@ -1,40 +1,20 @@
-'use client';
-
-import { motion } from 'framer-motion';
-import { Code2, FolderOpen } from 'lucide-react';
-
 interface ProjectsHeaderProps {
   totalProjects: number;
 }
 
 export function ProjectsHeader({ totalProjects }: ProjectsHeaderProps) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
-      className="mb-12"
-    >
-      <div className="flex items-center gap-3 mb-4">
-        <div className="p-3 rounded-xl bg-indigo-500/10 border border-indigo-500/20">
-          <FolderOpen className="w-6 h-6 text-indigo-400" />
-        </div>
-        <h1 className="text-3xl md:text-4xl font-bold text-white">Projects</h1>
-      </div>
-
-      <p className="text-gray-400 text-lg max-w-2xl mb-6">
+    <div className="mb-12">
+      <h1 className="mb-5 text-4xl font-bold tracking-tight text-paper md:text-6xl">
+        Work
+      </h1>
+      <p className="max-w-[60ch] text-lg leading-relaxed text-fog">
         A selection of things I&apos;ve built — client work, side projects, and
         experiments. Each one taught me something worth keeping.
       </p>
-
-      <div className="flex items-center gap-4 text-sm text-gray-500">
-        <div className="flex items-center gap-2">
-          <Code2 className="w-4 h-4" />
-          <span>{totalProjects} Projects</span>
-        </div>
-        <div className="w-1 h-1 rounded-full bg-gray-600" />
-        <span>Full-Stack • Frontend • UI/UX</span>
-      </div>
-    </motion.div>
+      <p className="mt-6 font-mono text-sm text-fog">
+        {totalProjects} projects · Full-stack — frontend — packages
+      </p>
+    </div>
   );
 }
