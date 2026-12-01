@@ -51,14 +51,18 @@ export function AuthWorkRow({ index }: AuthWorkRowProps) {
               'Redis-backed sessions',
               'TOTP two-factor authentication',
             ].map((feature, i) => (
-              <li
-                key={feature}
-                className="flex items-baseline gap-3 border-b border-line py-2"
-              >
-                <span className="font-mono text-xs text-lime">
-                  {String(i + 1).padStart(2, '0')}
+              <li key={feature} className="group flex items-baseline py-2">
+                <span className="transition-all duration-200 group-hover:translate-x-1 group-hover:text-lime">
+                  <sup className="mr-2 font-mono text-[11px] font-normal text-lime">
+                    {String(i + 1).padStart(2, '0')}
+                  </sup>
+                  {feature}
                 </span>
-                {feature}
+                <span
+                  aria-hidden="true"
+                  className="mx-3 min-w-8 flex-1 border-b-2 border-dotted border-line transition-colors duration-200 group-hover:border-lime"
+                />
+                <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 bg-lime" />
               </li>
             ))}
           </ul>

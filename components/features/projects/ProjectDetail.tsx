@@ -126,19 +126,20 @@ export function ProjectDetail({ project, previousProject, nextProject }: Project
               Technologies
             </h2>
             {project.tags.length > 0 ? (
-              <ul className="border-t border-line">
+              <ul>
                 {project.tags.map((tag: ProjectTag, i: number) => (
-                  <li
-                    key={tag.id}
-                    className="group flex items-center gap-3 border-b border-line py-2 transition-colors duration-200 hover:bg-lime/5"
-                  >
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center border border-line font-mono text-[11px] text-lime transition-colors duration-200 group-hover:border-lime">
-                      {String(i + 1).padStart(2, '0')}
-                    </span>
-                    <span aria-hidden="true" className="h-px w-0 shrink-0 bg-lime transition-all duration-200 group-hover:w-4" />
-                    <span className="font-display font-medium text-paper transition-colors group-hover:text-lime">
+                  <li key={tag.id} className="group flex items-baseline py-2">
+                    <span className="font-display text-lg font-medium text-paper transition-all duration-200 group-hover:translate-x-1 group-hover:text-lime">
+                      <sup className="mr-2 font-mono text-[11px] font-normal text-lime">
+                        {String(i + 1).padStart(2, '0')}
+                      </sup>
                       {tag.name}
                     </span>
+                    <span
+                      aria-hidden="true"
+                      className="mx-3 min-w-8 flex-1 border-b-2 border-dotted border-line transition-colors duration-200 group-hover:border-lime"
+                    />
+                    <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 bg-lime" />
                   </li>
                 ))}
               </ul>
