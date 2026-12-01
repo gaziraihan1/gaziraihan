@@ -28,7 +28,6 @@ export async function getUsesData() {
           proficiency: true,
           order: true,
         },
-        where: { order: { gt: -1 } },
         orderBy: [{ category: 'asc' }, { order: 'asc' }],
       }) as UsesSkill[];
       

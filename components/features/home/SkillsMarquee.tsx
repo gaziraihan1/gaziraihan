@@ -57,14 +57,20 @@ export function SkillsMarquee({ skills }: SkillsMarqueeProps) {
               {group.skills.map((skill, i) => (
                 <li
                   key={skill.id}
-                  className="group flex items-baseline gap-3 border-b border-line py-2 transition-[padding] duration-200 hover:pl-1.5"
+                  className="group flex items-center gap-3 border-b border-line py-2 transition-colors duration-200 hover:bg-lime/5"
                 >
-                  <span className="font-mono text-xs text-lime">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center border border-line font-mono text-[11px] text-lime transition-colors duration-200 group-hover:border-lime">
                     {String(i + 1).padStart(2, '0')}
                   </span>
+                  <span aria-hidden="true" className="h-px w-0 shrink-0 bg-lime transition-all duration-200 group-hover:w-4" />
                   <span className="font-display font-medium text-paper transition-colors group-hover:text-lime">
                     {skill.name}
                   </span>
+                  {group.label === 'Data & Tools' && (
+                    <span className="ml-auto font-mono text-[11px] tracking-widest text-fog uppercase">
+                      {skill.category}
+                    </span>
+                  )}
                 </li>
               ))}
             </ul>

@@ -64,9 +64,7 @@ async function getHomeSkills() {
     async () => {
       const skills = await prisma.skill.findMany({
         select: { id: true, name: true, category: true, icon: true, proficiency: true, order: true },
-        where: { order: { gt: -1 } },
-        orderBy: { order: "asc" },
-        take: 12,
+        orderBy: [{ category: "asc" }, { order: "asc" }],
       });
       return skills as TechSkill[];
     },

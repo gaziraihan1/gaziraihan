@@ -30,9 +30,12 @@ export function AboutHero() {
       </figure>
 
       <div>
-        <h1 className="h-page mb-6 font-display font-bold text-balance text-paper">
-          Full-Stack <span className="text-lime">Developer</span>
+        <h1 className="h-page mb-3 font-display font-bold text-balance text-paper">
+          Mohammad Raihan <span className="text-lime">Gazi</span>
         </h1>
+        <p className="mb-6 font-mono text-sm tracking-widest text-lime uppercase">
+          Full-Stack Developer
+        </p>
 
         <p className="max-w-[60ch] leading-relaxed text-fog">
           I&apos;m a full-stack developer from Dhaka, Bangladesh. I enjoy the
