@@ -11,7 +11,7 @@ export function ProjectGallery({ images }: { images: string[] }) {
 
   return (
     <>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 gap-4 min-w-0 md:grid-cols-2 lg:grid-cols-3">
         {images.map((image, index) => (
           <motion.div
             key={index}
@@ -19,7 +19,7 @@ export function ProjectGallery({ images }: { images: string[] }) {
             whileInView={{ opacity: 1, scale: 1 }}
             transition={{ delay: index * 0.1 }}
             viewport={{ once: true }}
-            className="relative aspect-video rounded-lg overflow-hidden border border-white/10 group cursor-pointer"
+            className="group relative aspect-video min-w-0 cursor-pointer overflow-hidden rounded-lg border border-white/10"
             onClick={() => setSelectedImage(image)}
           >
             <Image

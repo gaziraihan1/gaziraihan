@@ -45,11 +45,14 @@
 
   html {
     scroll-behavior: auto;
+    overflow-x: clip;
   }
 
   body {
     background-color: #111312;
     color: hsl(var(--foreground));
+    overflow-x: clip;
+    max-width: 100%;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -188,8 +191,23 @@
 }
 
 /* ── Long-form prose (blog posts, case studies) ───────── */
+/* Case-study prose must never widen the page: it lives in a grid
+   column, so it (and every wide child) is capped at the column
+   width and wide content scrolls/wraps inside its own box. */
+.prose {
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
 .prose pre {
   @apply relative my-6 rounded border border-line bg-[#0c0d0c] p-0 overflow-hidden;
+  max-width: 100%;
+}
+
+.prose > div {
+  max-width: 100%;
+  min-width: 0;
 }
 
 .prose code {
@@ -215,6 +233,7 @@
 
 .prose a {
   @apply text-lime hover:text-paper underline underline-offset-4 transition-colors;
+  overflow-wrap: anywhere;
 }
 
 .prose ul,
@@ -234,7 +253,12 @@
 }
 
 .prose table {
-  @apply w-full my-6 border border-line rounded overflow-hidden;
+  @apply my-6 border border-line rounded;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .prose th {

@@ -29,7 +29,7 @@ export function ProjectDetail({ project, previousProject, nextProject }: Project
   const status = statusLabels[project.status] ?? project.status;
 
   return (
-    <article className="wrap section-pad">
+    <article className="wrap section-pad min-w-0 overflow-x-clip">
       <Link
         href="/projects"
         className="inline-flex min-h-11 items-center gap-2 text-sm text-fog transition-colors hover:text-lime"
@@ -115,12 +115,12 @@ export function ProjectDetail({ project, previousProject, nextProject }: Project
         </div>
       )}
 
-      <div className="mt-16 grid gap-12 lg:grid-cols-12">
-        <div className="lg:col-span-8">
+      <div className="mt-16 grid min-w-0 gap-12 lg:grid-cols-12">
+        <div className="min-w-0 lg:col-span-8">
           <ProjectMarkdown content={project.description} />
         </div>
 
-        <aside className="lg:col-span-4">
+        <aside className="min-w-0 lg:col-span-4">
           <div className="lg:sticky lg:top-24">
             <h2 className="mb-4 font-mono text-xs font-medium tracking-widest text-lime uppercase">
               Technologies
@@ -136,7 +136,7 @@ export function ProjectDetail({ project, previousProject, nextProject }: Project
                       <p className="font-mono text-[11px] tracking-widest text-fog uppercase">
                         {String(i + 1).padStart(2, '0')}
                       </p>
-                      <p className="font-display text-xl font-semibold text-paper transition-colors duration-200 group-hover:text-lime md:text-2xl">
+                      <p className="font-display text-xl font-semibold break-words text-paper transition-colors duration-200 group-hover:text-lime md:text-2xl">
                         {tag.name}
                       </p>
                     </div>

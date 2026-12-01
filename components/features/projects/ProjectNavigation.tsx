@@ -22,12 +22,12 @@ export function ProjectNavigation({
   if (!previous && !next) return null;
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-8 border-t border-white/10 pt-12">
+    <div className="grid grid-cols-1 gap-8 border-t border-white/10 pt-12 md:grid-cols-2">
       {previous && (
-        <Link href={`/projects/${previous.slug}`} className="group">
+        <Link href={`/projects/${previous.slug}`} className="group min-w-0">
           <motion.div
             whileHover={{ x: -5 }}
-            className="flex items-center gap-4"
+            className="flex min-w-0 items-center gap-4"
           >
             <div className="relative w-24 h-16 rounded-lg overflow-hidden border border-white/10 shrink-0">
               <Image
@@ -38,12 +38,12 @@ export function ProjectNavigation({
                 loading='lazy'
               />
             </div>
-            <div>
+            <div className="min-w-0">
               <div className="flex items-center gap-2 text-sm text-gray-500 mb-1">
                 <ArrowLeft className="w-4 h-4" />
                 Previous Project
               </div>
-              <h3 className="text-lg font-semibold text-white group-hover:text-amber-300 transition-colors">
+              <h3 className="text-lg font-semibold break-words text-white group-hover:text-amber-300 transition-colors">
                 {previous.title}
               </h3>
             </div>
@@ -52,17 +52,17 @@ export function ProjectNavigation({
       )}
       
       {next && (
-        <Link href={`/projects/${next.slug}`} className="group md:text-right md:col-start-2">
+        <Link href={`/projects/${next.slug}`} className="group min-w-0 md:text-right md:col-start-2">
           <motion.div
             whileHover={{ x: 5 }}
-            className="flex items-center justify-end gap-4"
+            className="flex min-w-0 items-center justify-end gap-4"
           >
-            <div>
+            <div className="min-w-0">
               <div className="flex items-center justify-end gap-2 text-sm text-gray-500 mb-1">
                 Next Project
                 <ArrowRight className="w-4 h-4" />
               </div>
-              <h3 className="text-lg font-semibold text-white group-hover:text-amber-300 transition-colors">
+              <h3 className="text-lg font-semibold break-words text-white group-hover:text-amber-300 transition-colors">
                 {next.title}
               </h3>
             </div>
