@@ -43,6 +43,8 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://gaziraihan.vercel.app",
     siteName: "Raihan Gazi",
+    title: "Raihan Gazi — Full-Stack Developer",
+    description: siteConfig.description,
     images: [{
       url: "/og-image.png",
       width: 1200,
