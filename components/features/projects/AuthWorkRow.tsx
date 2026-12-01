@@ -44,25 +44,25 @@ export function AuthWorkRow({ index }: AuthWorkRowProps) {
             <span className="text-lime">$</span> npm install @gablura/auth-core
             @gablura/auth-next
           </p>
-          <ul className="text-sm text-paper">
+          <ul className="space-y-2">
             {[
               'RS256 dual-token JWT',
               'Refresh token rotation',
               'Redis-backed sessions',
               'TOTP two-factor authentication',
             ].map((feature, i) => (
-              <li key={feature} className="group flex items-baseline py-2">
-                <span className="transition-all duration-200 group-hover:translate-x-1 group-hover:text-lime">
-                  <sup className="mr-2 font-mono text-[11px] font-normal text-lime">
+              <li
+                key={feature}
+                className="group border-l-2 border-lime/40 py-3 pl-4 transition-colors duration-200 hover:border-lime md:pl-5"
+              >
+                <div className="transition-transform duration-200 group-hover:translate-x-1">
+                  <p className="font-mono text-[11px] tracking-widest text-fog uppercase">
                     {String(i + 1).padStart(2, '0')}
-                  </sup>
-                  {feature}
-                </span>
-                <span
-                  aria-hidden="true"
-                  className="mx-3 min-w-8 flex-1 border-b-2 border-dotted border-line transition-colors duration-200 group-hover:border-lime"
-                />
-                <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 bg-lime" />
+                  </p>
+                  <p className="font-display text-xl font-semibold text-paper transition-colors duration-200 group-hover:text-lime md:text-2xl">
+                    {feature}
+                  </p>
+                </div>
               </li>
             ))}
           </ul>

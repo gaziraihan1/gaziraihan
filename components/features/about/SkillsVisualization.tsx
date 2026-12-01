@@ -30,23 +30,23 @@ export function SkillsVisualization({ skillsByCategory }: SkillsVisualizationPro
       <div className="space-y-8">
         {categories.map(([category, skills]) => (
           <div key={category}>
-            <h3 className="mb-2 font-mono text-xs font-medium tracking-widest text-lime uppercase">
+            <h3 className="mb-3 font-mono text-xs font-medium tracking-widest text-lime uppercase">
               {category}
             </h3>
-            <ul>
+            <ul className="space-y-2">
               {skills.map((skill, i) => (
-                <li key={skill.id} className="group flex items-baseline py-2">
-                  <span className="font-display text-lg font-medium text-paper transition-all duration-200 group-hover:translate-x-1 group-hover:text-lime">
-                    <sup className="mr-2 font-mono text-[11px] font-normal text-lime">
+                <li
+                  key={skill.id}
+                  className="group border-l-2 border-lime/40 py-3 pl-4 transition-colors duration-200 hover:border-lime md:pl-5"
+                >
+                  <div className="transition-transform duration-200 group-hover:translate-x-1">
+                    <p className="font-mono text-[11px] tracking-widest text-fog uppercase">
                       {String(i + 1).padStart(2, '0')}
-                    </sup>
-                    {skill.name}
-                  </span>
-                  <span
-                    aria-hidden="true"
-                    className="mx-3 min-w-8 flex-1 border-b-2 border-dotted border-line transition-colors duration-200 group-hover:border-lime"
-                  />
-                  <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 bg-lime" />
+                    </p>
+                    <p className="font-display text-xl font-semibold text-paper transition-colors duration-200 group-hover:text-lime md:text-2xl">
+                      {skill.name}
+                    </p>
+                  </div>
                 </li>
               ))}
             </ul>
