@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Inter, JetBrains_Mono } from "next/font/google";
+import { Fraunces, Instrument_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import AuthProvider from "@/components/providers/SessionProvider";
 import { AuraBackground } from "@/components/layout/AuraBackground";
@@ -7,9 +7,9 @@ import { PageTransitionLoader } from "@/components/layout/PageTransitionLoader";
 import { auth } from "@/lib/auth";
 import { siteConfig } from "@/config/site";
 
-const inter = Inter({
+const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-instrument-sans",
   display: "swap",
   weight: ["400", "500", "600", "700"],
 });
@@ -21,11 +21,12 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ["400", "500"],
 });
 
-const bricolage = Bricolage_Grotesque({
+const fraunces = Fraunces({
   subsets: ["latin"],
-  variable: "--font-bricolage",
+  variable: "--font-fraunces",
   display: "swap",
-  weight: ["500", "600", "700", "800"],
+  weight: ["500", "600", "700"],
+  axes: ["opsz"],
 });
 
 export const metadata: Metadata = {
@@ -73,7 +74,7 @@ export default async function RootLayout({
 
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.variable} ${jetbrainsMono.variable} ${bricolage.variable} font-sans antialiased bg-ink text-paper`}>
+      <body className={`${instrumentSans.variable} ${jetbrainsMono.variable} ${fraunces.variable} font-sans antialiased bg-ink text-paper`}>
         <AuthProvider session={session}>
           <AuraBackground>{children}</AuraBackground>
           <PageTransitionLoader />

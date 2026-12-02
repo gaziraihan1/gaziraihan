@@ -4,7 +4,7 @@
  * nav:    the Interlocked RG logo mark beside the name (RAIHAN in
  *         paper, GAZI in lime) and a mono role line underneath.
  * footer: the logo mark beside the name set big across the footer
- *         top in Bricolage, with a mono detail row. No gradients,
+ *         top in Fraunces, with a mono detail row. No gradients,
  *         no glow — the mark and the type do the work.
  */
 import { Logo } from './Logo';
@@ -15,7 +15,7 @@ export function Wordmark({ variant = 'nav' }: { variant?: 'nav' | 'footer' }) {
       <div>
         <div className="flex items-center gap-4 sm:gap-6">
           <Logo className="h-12 w-12 shrink-0 text-paper sm:h-16 sm:w-16" />
-          <p className="font-display text-[clamp(2.5rem,7.5vw,5rem)] leading-none font-extrabold tracking-tight uppercase">
+          <p className="font-display text-[clamp(2.5rem,7.5vw,5rem)] leading-none font-bold tracking-tight uppercase">
             Raihan <span className="text-lime">Gazi</span>
           </p>
         </div>

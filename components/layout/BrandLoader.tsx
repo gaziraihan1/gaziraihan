@@ -1,7 +1,7 @@
 /**
  * Brand loader — restyled to the charcoal + lime system.
  * The Interlocked RG logo mark inside a lime ring,
- * the name set in Bricolage, and a solid lime progress bar.
+ * the name set in Fraunces, and a solid lime progress bar.
  * No gradients, no other colors. Show/hide timing lives in
  * PageTransitionLoader and the .loader-* classes in globals.css,
  * which are unchanged.
