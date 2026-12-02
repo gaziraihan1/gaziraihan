@@ -26,7 +26,6 @@ const fraunces = Fraunces({
   variable: "--font-fraunces",
   display: "swap",
   weight: ["500", "600", "700"],
-  axes: ["opsz"],
 });
 
 export const metadata: Metadata = {
