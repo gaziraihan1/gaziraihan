@@ -55,7 +55,7 @@ export function SkillsMarquee({ skills }: SkillsMarqueeProps) {
             <h3 className="mb-3 font-mono text-xs font-medium tracking-widest text-lime uppercase">
               {group.label}
             </h3>
-            <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {group.skills.map((skill, i) => {
                 const detail =
                   group.label === 'Data & Tools'

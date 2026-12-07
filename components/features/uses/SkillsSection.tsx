@@ -25,7 +25,7 @@ export function SkillsSection({ skillsByCategory }: SkillsSectionProps) {
             <h3 className="mb-3 font-mono text-xs font-medium tracking-widest text-lime uppercase">
               {category}
             </h3>
-            <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {skills.map((skill, i) => (
                 <li
                   key={skill.id}

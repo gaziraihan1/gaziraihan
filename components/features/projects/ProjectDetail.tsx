@@ -126,7 +126,7 @@ export function ProjectDetail({ project, previousProject, nextProject }: Project
               Technologies
             </h2>
             {project.tags.length > 0 ? (
-              <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-2">
+              <ul className="grid grid-cols-2 gap-3 sm:grid-cols-2 lg:grid-cols-2">
                 {project.tags.map((tag: ProjectTag, i: number) => (
                   <li
                     key={tag.id}
