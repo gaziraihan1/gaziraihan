@@ -55,7 +55,7 @@ export function SkillsMarquee({ skills }: SkillsMarqueeProps) {
             <h3 className="mb-3 font-mono text-xs font-medium tracking-widest text-lime uppercase">
               {group.label}
             </h3>
-            <ul className="space-y-2">
+            <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {group.skills.map((skill, i) => {
                 const detail =
                   group.label === 'Data & Tools'
@@ -64,13 +64,13 @@ export function SkillsMarquee({ skills }: SkillsMarqueeProps) {
                 return (
                   <li
                     key={skill.id}
-                    className="group border-l-2 border-lime/40 py-3 pl-4 transition-colors duration-200 hover:border-lime md:pl-5"
+                    className="group min-w-0 border-l-2 border-lime/40 py-3 pl-4 transition-colors duration-200 hover:border-lime md:pl-5"
                   >
                     <div className="transition-transform duration-200 group-hover:translate-x-1">
                       <p className="font-mono text-[11px] tracking-widest text-fog uppercase">
                         {detail}
                       </p>
-                      <p className="font-display text-xl font-semibold text-paper transition-colors duration-200 group-hover:text-lime md:text-2xl">
+                      <p className="font-display text-xl font-semibold break-words text-paper transition-colors duration-200 group-hover:text-lime md:text-2xl">
                         {skill.name}
                       </p>
                     </div>

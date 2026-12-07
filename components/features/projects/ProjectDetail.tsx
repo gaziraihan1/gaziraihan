@@ -126,11 +126,11 @@ export function ProjectDetail({ project, previousProject, nextProject }: Project
               Technologies
             </h2>
             {project.tags.length > 0 ? (
-              <ul className="space-y-2">
+              <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-2">
                 {project.tags.map((tag: ProjectTag, i: number) => (
                   <li
                     key={tag.id}
-                    className="group border-l-2 border-lime/40 py-3 pl-4 transition-colors duration-200 hover:border-lime md:pl-5"
+                    className="group min-w-0 border-l-2 border-lime/40 py-3 pl-4 transition-colors duration-200 hover:border-lime md:pl-5"
                   >
                     <div className="transition-transform duration-200 group-hover:translate-x-1">
                       <p className="font-mono text-[11px] tracking-widest text-fog uppercase">
