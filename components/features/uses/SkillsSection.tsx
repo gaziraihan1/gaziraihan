@@ -5,7 +5,9 @@ interface SkillsSectionProps {
 }
 
 /**
- * Skills as a plain grouped text index.
+ * Skills as grouped ledger cards: a framed card with a lime top
+ * rule, a big faded ghost index number, the skill name set large in
+ * the display face, and a mono detail line (index — category) below.
  * Proficiency percentages are intentionally never rendered.
  */
 export function SkillsSection({ skillsByCategory }: SkillsSectionProps) {
@@ -29,14 +31,18 @@ export function SkillsSection({ skillsByCategory }: SkillsSectionProps) {
               {skills.map((skill, i) => (
                 <li
                   key={skill.id}
-                  className="group min-w-0 border-l-2 border-lime/40 py-3 pl-4 transition-colors duration-200 hover:border-lime md:pl-5"
+                  className="group min-w-0 overflow-hidden rounded-lg border border-line bg-panel transition-all duration-200 hover:-translate-y-0.5 hover:border-lime"
                 >
-                  <div className="transition-transform duration-200 group-hover:translate-x-1">
-                    <p className="font-mono text-[11px] tracking-widest text-fog uppercase">
+                  <span aria-hidden="true" className="block h-[3px] bg-lime" />
+                  <div className="p-4 md:p-5">
+                    <p className="font-display text-2xl leading-none font-bold text-fog/40 md:text-3xl">
                       {String(i + 1).padStart(2, '0')}
                     </p>
-                    <p className="font-display text-xl font-semibold break-words text-paper transition-colors duration-200 group-hover:text-lime md:text-2xl">
+                    <p className="mt-2 font-display text-xl font-semibold break-words text-paper transition-colors duration-200 group-hover:text-lime md:text-2xl">
                       {skill.name}
+                    </p>
+                    <p className="mt-1.5 font-mono text-[11px] tracking-widest text-fog uppercase">
+                      {String(i + 1).padStart(2, '0')} — {category}
                     </p>
                   </div>
                 </li>
