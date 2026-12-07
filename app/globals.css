@@ -11,7 +11,7 @@
   --color-lime: #c8f04a;
 
   --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-display: var(--font-playfair), ui-serif, Georgia, serif;
   --font-mono: var(--font-mono), ui-monospace, monospace;
 }
 
@@ -57,9 +57,6 @@
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display), ui-serif, Georgia, serif;
-    /* Fraunces WONK axis on: the wonky alternate letterforms are what
-       make the display face visibly different from a plain serif. */
-    font-variation-settings: "WONK" 1;
   }
 
   ::-webkit-scrollbar {
@@ -96,8 +93,8 @@
     padding-block: clamp(4rem, 9vw, 6rem);
   }
 
-  /* One calm type scale for every public page. Fraunces (serif,
-     WONK axis on) carries the character; the sizes stay
+  /* One calm type scale for every public page. Playfair Display
+     (high-contrast Didone serif) carries the character; the sizes stay
      restrained, with the looser tracking a serif reads best at. */
   .h-display {
     font-size: clamp(2.75rem, 8vw, 6rem);
@@ -278,10 +275,5 @@
 }
 
 
-/* Fraunces WONK on every display-face element, not just headings:
-   .font-display is also used on specimen list names, hero stats and
-   the wordmark (p / dd / span elements). Unlayered on purpose so it
-   wins over the layered Tailwind utility of the same name. */
-.font-display {
-  font-variation-settings: "WONK" 1;
-}
+/* (No font-variation-settings here: Playfair Display needs none —
+   its thick/thin contrast and sharp serifs are in the letterforms.) */

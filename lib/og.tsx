@@ -2,7 +2,7 @@
  * Social image rendering — the OG image and touch icon are generated
  * with next/og so the previews always match the site: charcoal #111312,
  * off-white #F2F3ED, fog #9BA096, lime #C8F04A, hairline #262826,
- * Fraunces for the name, JetBrains Mono for the labels.
+ * Playfair Display for the name, JetBrains Mono for the labels.
  * Flat colors only — no gradients, no glow.
  */
 export const OG_SIZE = { width: 1200, height: 630 };
@@ -18,17 +18,17 @@ export const MARK_SRC =
   'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDAgMjQwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlJhaWhhbiBHYXppIGxvZ28iPgogIDwhLS0gSW50ZXJsb2NrZWQgUkcg4oCUIG9uZSBzaGFyZWQgc3RlbTsgdGhlIFIncyBsZWcgZGl2ZXMgaW50byB0aGUgRydzIGJvd2wKICAgICAgIGFuZCBsYW5kcyBvbiB0aGUgRydzIGNyb3NzYmFyLCB0aGUgc2luZ2xlIGxpbWUgc2VnbWVudC4gLS0+CiAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRjJGM0VEIiBzdHJva2Utd2lkdGg9IjMwIj4KICAgIDxwYXRoIGQ9Ik03OCAzNiBWMjA0IiBzdHJva2UtbGluZWNhcD0ic3F1YXJlIi8+CiAgICA8cGF0aCBkPSJNNzggMzYgSDEzMCBBMzMgMzMgMCAwIDEgMTMwIDEwMiBINzgiIHN0cm9rZS1saW5lY2FwPSJzcXVhcmUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICAgIDxwYXRoIGQ9Ik0xMDQgMTAyIEwxMzggMTM2IiBzdHJva2UtbGluZWNhcD0ic3F1YXJlIi8+CiAgICA8cGF0aCBkPSJNMTQ1IDEwNiBBNDkgNDkgMCAxIDAgMTc3IDE1MiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPC9nPgogIDxwYXRoIGQ9Ik0xNzcgMTUyIEgxNDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0M4RjA0QSIgc3Ryb2tlLXdpZHRoPSIzMCIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiLz4KPC9zdmc+Cg==';
 
 const FONT_URLS = {
-  fraunces:
-    'https://cdn.jsdelivr.net/fontsource/fonts/fraunces@latest/latin-700-normal.woff',
+  playfair:
+    'https://cdn.jsdelivr.net/fontsource/fonts/playfair-display@latest/latin-700-normal.woff',
   jetbrains:
     'https://cdn.jsdelivr.net/fontsource/fonts/jetbrains-mono@latest/latin-500-normal.woff',
 };
 
 /** Fonts for the OG image, fetched once from the Fontsource CDN. */
 export async function loadOgFonts() {
-  const [fraunces, jetbrains] = await Promise.all([
-    fetch(FONT_URLS.fraunces).then((res) => {
-      if (!res.ok) throw new Error(`Fraunces font fetch failed: ${res.status}`);
+  const [playfair, jetbrains] = await Promise.all([
+    fetch(FONT_URLS.playfair).then((res) => {
+      if (!res.ok) throw new Error(`Playfair Display font fetch failed: ${res.status}`);
       return res.arrayBuffer();
     }),
     fetch(FONT_URLS.jetbrains).then((res) => {
@@ -37,7 +37,7 @@ export async function loadOgFonts() {
     }),
   ]);
   return [
-    { name: 'Fraunces', data: fraunces, style: 'normal' as const, weight: 700 as const },
+    { name: 'Playfair Display', data: playfair, style: 'normal' as const, weight: 700 as const },
     { name: 'JetBrains Mono', data: jetbrains, style: 'normal' as const, weight: 500 as const },
   ];
 }
@@ -70,7 +70,7 @@ export function OgImage() {
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           <div
             style={{
-              fontFamily: 'Fraunces',
+              fontFamily: 'Playfair Display',
               fontWeight: 700,
               fontSize: 96,
               lineHeight: 1.04,
@@ -82,7 +82,7 @@ export function OgImage() {
           <div
             style={{
               display: 'flex',
-              fontFamily: 'Fraunces',
+              fontFamily: 'Playfair Display',
               fontWeight: 700,
               fontSize: 96,
               lineHeight: 1.04,

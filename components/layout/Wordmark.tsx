@@ -4,7 +4,7 @@
  * nav:    the Interlocked RG logo mark beside the name (RAIHAN in
  *         paper, GAZI in lime) and a mono role line underneath.
  * footer: the logo mark beside the name set big across the footer
- *         top in Fraunces, with a mono detail row. No gradients,
+ *         top in Playfair Display, with a mono detail row. No gradients,
  *         no glow — the mark and the type do the work.
  */
 import { Logo } from './Logo';

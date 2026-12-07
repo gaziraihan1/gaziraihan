@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fraunces, Instrument_Sans, JetBrains_Mono } from "next/font/google";
+import { Playfair_Display, Instrument_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import AuthProvider from "@/components/providers/SessionProvider";
 import { AuraBackground } from "@/components/layout/AuraBackground";
@@ -21,16 +21,11 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ["400", "500"],
 });
 
-const fraunces = Fraunces({
+const playfair = Playfair_Display({
   subsets: ["latin"],
-  variable: "--font-fraunces",
+  variable: "--font-playfair",
   display: "swap",
-  // Variable weight is required when axes are defined (next/font/google
-  // forbids axes together with a weight array). WONK is Fraunces' wonky
-  // alternate letterforms axis (0 = off, 1 = on); the value is switched
-  // on in globals.css via font-variation-settings.
-  weight: "variable",
-  axes: ["WONK"],
+  weight: ["600", "700"],
 });
 
 export const metadata: Metadata = {
@@ -78,7 +73,7 @@ export default async function RootLayout({
 
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${instrumentSans.variable} ${jetbrainsMono.variable} ${fraunces.variable} font-sans antialiased bg-ink text-paper`}>
+      <body className={`${instrumentSans.variable} ${jetbrainsMono.variable} ${playfair.variable} font-sans antialiased bg-ink text-paper`}>
         <AuthProvider session={session}>
           <AuraBackground>{children}</AuraBackground>
           <PageTransitionLoader />
