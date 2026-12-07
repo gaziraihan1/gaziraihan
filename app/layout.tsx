@@ -25,7 +25,12 @@ const fraunces = Fraunces({
   subsets: ["latin"],
   variable: "--font-fraunces",
   display: "swap",
-  weight: ["500", "600", "700"],
+  // Variable weight is required when axes are defined (next/font/google
+  // forbids axes together with a weight array). WONK is Fraunces' wonky
+  // alternate letterforms axis (0 = off, 1 = on); the value is switched
+  // on in globals.css via font-variation-settings.
+  weight: "variable",
+  axes: ["WONK"],
 });
 
 export const metadata: Metadata = {

@@ -57,6 +57,9 @@
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display), ui-serif, Georgia, serif;
+    /* Fraunces WONK axis on: the wonky alternate letterforms are what
+       make the display face visibly different from a plain serif. */
+    font-variation-settings: "WONK" 1;
   }
 
   ::-webkit-scrollbar {
@@ -94,7 +97,7 @@
   }
 
   /* One calm type scale for every public page. Fraunces (serif,
-     optical sizing on) carries the character; the sizes stay
+     WONK axis on) carries the character; the sizes stay
      restrained, with the looser tracking a serif reads best at. */
   .h-display {
     font-size: clamp(2.75rem, 8vw, 6rem);
@@ -274,3 +277,11 @@
   @apply my-12 border-line;
 }
 
+
+/* Fraunces WONK on every display-face element, not just headings:
+   .font-display is also used on specimen list names, hero stats and
+   the wordmark (p / dd / span elements). Unlayered on purpose so it
+   wins over the layered Tailwind utility of the same name. */
+.font-display {
+  font-variation-settings: "WONK" 1;
+}
