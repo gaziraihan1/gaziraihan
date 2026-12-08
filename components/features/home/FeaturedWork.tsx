@@ -1,7 +1,7 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { AuthWorkRow } from '@/components/features/projects/AuthWorkRow';
+import { ProjectWorkCard } from '@/components/features/projects/ProjectWorkCard';
 
 interface FeaturedWorkProps {
   projects: Array<{
@@ -22,83 +22,25 @@ function pad(index: number) {
 }
 
 /**
- * Selected Work — "Overlap editorial" cards.
+ * Selected Work — "Overlap editorial" cards, shared with the /projects
+ * index (see ProjectWorkCard) so both pages render identical cards.
  * Each project is its own framed card with generous space between cards,
- * so the cards read as separate cards at a glance: screenshot on top,
- * a giant lime index overlapping the bottom-left corner of the visual,
- * and the text block below. Project metrics from the database are
- * intentionally never rendered (they are invented numbers), and
- * screenshots use object-contain so nothing is ever cropped mid-text.
+ * so the cards read as separate cards at a glance. Project metrics from
+ * the database are intentionally never rendered (they are invented
+ * numbers), and screenshots use object-contain so nothing is ever
+ * cropped mid-text.
  */
 export function FeaturedWork({ projects }: FeaturedWorkProps) {
   // The @gablura/auth card sits second, after the first database project.
   const rows: React.ReactNode[] = [];
 
   projects.forEach((project, index) => {
-    const stack = project.tags.map((tag) => tag.name).join(' · ');
     rows.push(
-      <article
+      <ProjectWorkCard
         key={project.id}
-        className="relative overflow-hidden rounded-xl border border-line bg-panel"
-      >
-        <div className="relative">
-          <Link href={`/projects/${project.slug}`} className="block">
-            <div className="relative aspect-video overflow-hidden border-b border-line bg-[#0c0d0c]">
-              <Image
-                src={project.thumbnail}
-                alt={`${project.title} screenshot`}
-                fill
-                loading="lazy"
-                className="object-contain"
-                sizes="(max-width: 1024px) 100vw, 1216px"
-              />
-            </div>
-          </Link>
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute -bottom-5 left-5 font-display text-5xl font-bold text-lime md:-bottom-7 md:left-8 md:text-7xl"
-          >
-            {pad(rows.length)}
-          </span>
-        </div>
-
-        <div className="p-6 pt-10 md:p-8 md:pt-12">
-          <h3 className="mb-3 text-2xl font-bold tracking-tight text-paper">
-            {project.title}
-          </h3>
-          <p className="mb-5 max-w-[60ch] leading-relaxed text-fog">{project.summary}</p>
-          {stack && <p className="mb-6 text-sm text-fog">{stack}</p>}
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-            <Link
-              href={`/projects/${project.slug}`}
-              className="group inline-flex min-h-11 items-center gap-1.5 font-medium text-lime"
-            >
-              View case study
-              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </Link>
-            {project.demoUrl && (
-              <Link
-                href={project.demoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center text-sm text-fog underline decoration-line underline-offset-8 transition-colors hover:text-paper"
-              >
-                Live site
-              </Link>
-            )}
-            {project.repoUrl && (
-              <Link
-                href={project.repoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center text-sm text-fog underline decoration-line underline-offset-8 transition-colors hover:text-paper"
-              >
-                Source
-              </Link>
-            )}
-          </div>
-        </div>
-      </article>
+        project={project}
+        index={pad(rows.length)}
+      />
     );
 
     if (index === 0) {
