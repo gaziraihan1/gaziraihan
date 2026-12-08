@@ -22,13 +22,16 @@ function pad(index: number) {
 }
 
 /**
- * Selected Work — numbered editorial rows.
- * Project metrics from the database are intentionally never rendered
- * (they are invented numbers), and screenshots use object-contain so
- * nothing is ever cropped mid-text.
+ * Selected Work — "Overlap editorial" cards.
+ * Each project is its own framed card with generous space between cards,
+ * so the cards read as separate cards at a glance: screenshot on top,
+ * a giant lime index overlapping the bottom-left corner of the visual,
+ * and the text block below. Project metrics from the database are
+ * intentionally never rendered (they are invented numbers), and
+ * screenshots use object-contain so nothing is ever cropped mid-text.
  */
 export function FeaturedWork({ projects }: FeaturedWorkProps) {
-  // The @gablura/auth row sits second, after the first database project.
+  // The @gablura/auth card sits second, after the first database project.
   const rows: React.ReactNode[] = [];
 
   projects.forEach((project, index) => {
@@ -36,10 +39,30 @@ export function FeaturedWork({ projects }: FeaturedWorkProps) {
     rows.push(
       <article
         key={project.id}
-        className="grid gap-8 border-t border-line py-10 lg:grid-cols-12 lg:gap-10"
+        className="relative overflow-hidden rounded-xl border border-line bg-panel"
       >
-        <div className="lg:col-span-5">
-          <p className="mb-4 font-mono text-sm text-lime">{pad(rows.length)}</p>
+        <div className="relative">
+          <Link href={`/projects/${project.slug}`} className="block">
+            <div className="relative aspect-video overflow-hidden border-b border-line bg-[#0c0d0c]">
+              <Image
+                src={project.thumbnail}
+                alt={`${project.title} screenshot`}
+                fill
+                loading="lazy"
+                className="object-contain"
+                sizes="(max-width: 1024px) 100vw, 1216px"
+              />
+            </div>
+          </Link>
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-5 left-5 font-display text-5xl font-bold text-lime md:-bottom-7 md:left-8 md:text-7xl"
+          >
+            {pad(rows.length)}
+          </span>
+        </div>
+
+        <div className="p-6 pt-10 md:p-8 md:pt-12">
           <h3 className="mb-3 text-2xl font-bold tracking-tight text-paper">
             {project.title}
           </h3>
@@ -75,21 +98,6 @@ export function FeaturedWork({ projects }: FeaturedWorkProps) {
             )}
           </div>
         </div>
-
-        <div className="lg:col-span-7">
-          <Link href={`/projects/${project.slug}`} className="block">
-            <div className="relative aspect-video overflow-hidden border border-line bg-[#0c0d0c]">
-              <Image
-                src={project.thumbnail}
-                alt={`${project.title} screenshot`}
-                fill
-                loading="lazy"
-                className="object-contain"
-                sizes="(max-width: 1024px) 100vw, 58vw"
-              />
-            </div>
-          </Link>
-        </div>
       </article>
     );
 
@@ -121,7 +129,7 @@ export function FeaturedWork({ projects }: FeaturedWorkProps) {
         </Link>
       </div>
 
-      <div className="border-b border-line">{rows}</div>
+      <div className="space-y-10 md:space-y-12">{rows}</div>
     </div>
     </section>
   );
