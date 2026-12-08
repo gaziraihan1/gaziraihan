@@ -56,11 +56,11 @@ export function AuthWorkRow({ index }: AuthWorkRowProps) {
               return (
                 <li
                   key={feature}
-                  className="group flex min-w-0 items-center gap-3 rounded-lg border border-line bg-panel p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-lime md:p-5"
+                  className="group flex min-w-0 flex-col items-center gap-3 rounded-lg border border-line bg-panel p-4 text-center transition-all duration-200 hover:-translate-y-0.5 hover:border-lime md:p-5"
                 >
                   <Icon
                     aria-hidden="true"
-                    className="h-6 w-6 shrink-0 text-lime"
+                    className="h-8 w-8 shrink-0 text-lime"
                   />
                   <p className="min-w-0 font-display text-base font-semibold break-words text-paper transition-colors duration-200 group-hover:text-lime md:text-lg">
                     {feature}
