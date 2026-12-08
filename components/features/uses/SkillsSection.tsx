@@ -1,13 +1,15 @@
 import type { UsesSkill } from '@/types/uses';
+import { iconForName } from '@/lib/list-icons';
 
 interface SkillsSectionProps {
   skillsByCategory: Record<string, UsesSkill[]>;
 }
 
 /**
- * Skills as grouped ledger cards: a framed card with a lime top
- * rule, a big faded ghost index number, the skill name set large in
- * the display face, and a mono detail line (index — category) below.
+ * Skills as grouped name-only icon cards: a framed card with the
+ * skill's brand icon in lime on the left and the name set large in
+ * the display face beside it. No index number, no detail line — the
+ * category heading above each grid carries the category.
  * Proficiency percentages are intentionally never rendered.
  */
 export function SkillsSection({ skillsByCategory }: SkillsSectionProps) {
@@ -28,25 +30,23 @@ export function SkillsSection({ skillsByCategory }: SkillsSectionProps) {
               {category}
             </h3>
             <ul className="grid grid-cols-2 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {skills.map((skill, i) => (
-                <li
-                  key={skill.id}
-                  className="group min-w-0 overflow-hidden rounded-lg border border-line bg-panel transition-all duration-200 hover:-translate-y-0.5 hover:border-lime"
-                >
-                  <span aria-hidden="true" className="block h-[3px] bg-lime" />
-                  <div className="p-4 md:p-5">
-                    <p className="font-display text-2xl leading-none font-bold text-fog/40 md:text-3xl">
-                      {String(i + 1).padStart(2, '0')}
-                    </p>
-                    <p className="mt-2 font-display text-xl font-semibold break-words text-paper transition-colors duration-200 group-hover:text-lime md:text-2xl">
+              {skills.map((skill) => {
+                const Icon = iconForName(skill.name);
+                return (
+                  <li
+                    key={skill.id}
+                    className="group flex min-w-0 items-center gap-3 rounded-lg border border-line bg-panel p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-lime md:p-5"
+                  >
+                    <Icon
+                      aria-hidden="true"
+                      className="h-6 w-6 shrink-0 text-lime"
+                    />
+                    <p className="min-w-0 font-display text-xl font-semibold break-words text-paper transition-colors duration-200 group-hover:text-lime md:text-2xl">
                       {skill.name}
                     </p>
-                    <p className="mt-1.5 font-mono text-[11px] tracking-widest text-fog uppercase">
-                      {String(i + 1).padStart(2, '0')} — {category}
-                    </p>
-                  </div>
-                </li>
-              ))}
+                  </li>
+                );
+              })}
             </ul>
           </div>
         ))}

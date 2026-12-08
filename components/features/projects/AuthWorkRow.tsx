@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
+import { iconForName } from '@/lib/list-icons';
 
 interface AuthWorkRowProps {
   /** Display index, e.g. "02" */
@@ -50,25 +51,23 @@ export function AuthWorkRow({ index }: AuthWorkRowProps) {
               'Refresh token rotation',
               'Redis-backed sessions',
               'TOTP two-factor authentication',
-            ].map((feature, i) => (
-              <li
-                key={feature}
-                className="group min-w-0 overflow-hidden rounded-lg border border-line bg-panel transition-all duration-200 hover:-translate-y-0.5 hover:border-lime"
-              >
-                <span aria-hidden="true" className="block h-[3px] bg-lime" />
-                <div className="p-4 md:p-5">
-                  <p className="font-display text-2xl leading-none font-bold text-fog/40 md:text-3xl">
-                    {String(i + 1).padStart(2, '0')}
-                  </p>
-                  <p className="mt-2 font-display text-xl font-semibold break-words text-paper transition-colors duration-200 group-hover:text-lime md:text-2xl">
+            ].map((feature) => {
+              const Icon = iconForName(feature);
+              return (
+                <li
+                  key={feature}
+                  className="group flex min-w-0 items-center gap-3 rounded-lg border border-line bg-panel p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-lime md:p-5"
+                >
+                  <Icon
+                    aria-hidden="true"
+                    className="h-6 w-6 shrink-0 text-lime"
+                  />
+                  <p className="min-w-0 font-display text-xl font-semibold break-words text-paper transition-colors duration-200 group-hover:text-lime md:text-2xl">
                     {feature}
                   </p>
-                  <p className="mt-1.5 font-mono text-[11px] tracking-widest text-fog uppercase">
-                    {String(i + 1).padStart(2, '0')} — @gablura/auth
-                  </p>
-                </div>
-              </li>
-            ))}
+                </li>
+              );
+            })}
           </ul>
         </div>
       </div>

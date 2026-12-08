@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { ProjectMarkdown } from './ProjectMarkdown';
 import { ProjectGallery } from './ProjectGallery';
 import { ProjectNavigation } from './ProjectNavigation';
+import { iconForName } from '@/lib/list-icons';
 import type { ProjectDetailProps, ProjectTag } from '@/types/project';
 
 const statusLabels: Record<string, string> = {
@@ -127,25 +128,23 @@ export function ProjectDetail({ project, previousProject, nextProject }: Project
             </h2>
             {project.tags.length > 0 ? (
               <ul className="grid grid-cols-2 gap-3 sm:grid-cols-2 lg:grid-cols-2">
-                {project.tags.map((tag: ProjectTag, i: number) => (
-                  <li
-                    key={tag.id}
-                    className="group min-w-0 overflow-hidden rounded-lg border border-line bg-panel transition-all duration-200 hover:-translate-y-0.5 hover:border-lime"
-                  >
-                    <span aria-hidden="true" className="block h-[3px] bg-lime" />
-                    <div className="p-4 md:p-5">
-                      <p className="font-display text-2xl leading-none font-bold text-fog/40 md:text-3xl">
-                        {String(i + 1).padStart(2, '0')}
-                      </p>
-                      <p className="mt-2 font-display text-xl font-semibold break-words text-paper transition-colors duration-200 group-hover:text-lime md:text-2xl">
+                {project.tags.map((tag: ProjectTag) => {
+                  const Icon = iconForName(tag.name);
+                  return (
+                    <li
+                      key={tag.id}
+                      className="group flex min-w-0 items-center gap-3 rounded-lg border border-line bg-panel p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-lime md:p-5"
+                    >
+                      <Icon
+                        aria-hidden="true"
+                        className="h-6 w-6 shrink-0 text-lime"
+                      />
+                      <p className="min-w-0 font-display text-xl font-semibold break-words text-paper transition-colors duration-200 group-hover:text-lime md:text-2xl">
                         {tag.name}
                       </p>
-                      <p className="mt-1.5 font-mono text-[11px] tracking-widest text-fog uppercase">
-                        {String(i + 1).padStart(2, '0')} — Technology
-                      </p>
-                    </div>
-                  </li>
-                ))}
+                    </li>
+                  );
+                })}
               </ul>
             ) : (
               <p className="border-t border-line pt-4 text-fog">—</p>
