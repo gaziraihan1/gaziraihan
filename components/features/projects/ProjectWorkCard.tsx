@@ -12,49 +12,37 @@ interface ProjectWorkCardProps {
     demoUrl?: string | null;
     repoUrl?: string | null;
   };
-  /** Display index, e.g. "01" */
-  index: string;
   /** Heading level for the title — h3 in the home Selected Work
    *  section (under its h2), h2 on the /projects index. */
   titleTag?: 'h2' | 'h3';
 }
 
 /**
- * "Overlap editorial" project card, shared by the home Selected Work
+ * "Clean card" project card, shared by the home Selected Work
  * section and the /projects index so both pages render identical cards:
  * each project is its own framed card with generous space between cards,
- * the screenshot on top, a giant lime index overlapping the visual's
- * bottom-left corner, and the text block below. The screenshot visual
- * hugs the image's true height (see ProjectVisual), so the number
- * straddles the actual image edge identically on every card.
- * Screenshots use object-contain so nothing is ever cropped mid-text,
- * and project metrics are never rendered (they are invented numbers).
+ * the screenshot on top, and the text block below — no index number.
+ * The screenshot visual hugs the image's true height (see ProjectVisual),
+ * so there is no letterboxing. Screenshots use object-contain so nothing
+ * is ever cropped mid-text, and project metrics are never rendered (they
+ * are invented numbers).
  */
 export function ProjectWorkCard({
   project,
-  index,
   titleTag = 'h3',
 }: ProjectWorkCardProps) {
   const stack = project.tags.map((tag) => tag.name).join(' · ');
   const TitleTag = titleTag;
 
   return (
-    <article className="relative overflow-hidden rounded-xl border border-line bg-panel">
-      <div className="relative">
-        <ProjectVisual
-          href={`/projects/${project.slug}`}
-          src={project.thumbnail}
-          alt={`${project.title} screenshot`}
-        />
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-5 left-5 font-display text-5xl font-bold text-lime md:-bottom-7 md:left-8 md:text-7xl"
-        >
-          {index}
-        </span>
-      </div>
+    <article className="overflow-hidden rounded-xl border border-line bg-panel">
+      <ProjectVisual
+        href={`/projects/${project.slug}`}
+        src={project.thumbnail}
+        alt={`${project.title} screenshot`}
+      />
 
-      <div className="p-6 pt-10 md:p-8 md:pt-12">
+      <div className="p-6 md:p-8">
         <TitleTag className="mb-3 text-2xl font-bold tracking-tight text-paper">
           {project.title}
         </TitleTag>

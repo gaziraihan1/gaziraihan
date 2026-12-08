@@ -17,12 +17,8 @@ interface FeaturedWorkProps {
   }>;
 }
 
-function pad(index: number) {
-  return String(index + 1).padStart(2, '0');
-}
-
 /**
- * Selected Work — "Overlap editorial" cards, shared with the /projects
+ * Selected Work — "Clean card" cards, shared with the /projects
  * index (see ProjectWorkCard) so both pages render identical cards.
  * Each project is its own framed card with generous space between cards,
  * so the cards read as separate cards at a glance. Project metrics from
@@ -35,21 +31,15 @@ export function FeaturedWork({ projects }: FeaturedWorkProps) {
   const rows: React.ReactNode[] = [];
 
   projects.forEach((project, index) => {
-    rows.push(
-      <ProjectWorkCard
-        key={project.id}
-        project={project}
-        index={pad(rows.length)}
-      />
-    );
+    rows.push(<ProjectWorkCard key={project.id} project={project} />);
 
     if (index === 0) {
-      rows.push(<AuthWorkRow key="gablura-auth" index={pad(rows.length)} />);
+      rows.push(<AuthWorkRow key="gablura-auth" />);
     }
   });
 
   if (projects.length === 0) {
-    rows.push(<AuthWorkRow key="gablura-auth" index="01" />);
+    rows.push(<AuthWorkRow key="gablura-auth" />);
   }
 
   return (
