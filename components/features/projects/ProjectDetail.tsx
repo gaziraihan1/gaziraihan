@@ -139,7 +139,7 @@ export function ProjectDetail({ project, previousProject, nextProject }: Project
                         aria-hidden="true"
                         className="h-6 w-6 shrink-0 text-lime"
                       />
-                      <p className="min-w-0 font-display text-xl font-semibold break-words text-paper transition-colors duration-200 group-hover:text-lime md:text-2xl">
+                      <p className="min-w-0 font-display text-base font-semibold break-words text-paper transition-colors duration-200 group-hover:text-lime md:text-lg">
                         {tag.name}
                       </p>
                     </li>
