@@ -56,7 +56,7 @@ export function HeroSection() {
           <figure className="mx-auto max-w-sm lg:max-w-none">
             <div className="relative aspect-[4/5] overflow-hidden border border-line bg-panel">
               <Image
-                src="/portfolio-image-for-gaziraihan.png"
+                src="/portfolio-image-for-gaziraihan.png?v=7816ab0"
                 alt="Portrait of Mohammad Raihan Gazi"
                 fill
                 priority

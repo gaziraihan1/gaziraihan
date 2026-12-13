@@ -16,7 +16,7 @@ export function AboutHero() {
       <figure>
         <div className="relative aspect-square overflow-hidden border border-line bg-panel">
           <Image
-            src="/portfolio-image-for-gaziraihan.png"
+            src="/portfolio-image-for-gaziraihan.png?v=7816ab0"
             alt="Mohammad Raihan Gazi"
             fill
             className="object-cover"
