@@ -54,13 +54,13 @@ export function HeroSection() {
 
         <div className="lg:col-span-5">
           <figure className="mx-auto max-w-sm lg:max-w-none">
-            <div className="relative aspect-[4/5] overflow-hidden border border-line bg-panel">
+            <div className="relative aspect-[40/43] overflow-hidden border border-line bg-panel">
               <Image
                 src="/portfolio-image-for-gaziraihan.png?v=7816ab0"
                 alt="Portrait of Mohammad Raihan Gazi"
                 fill
                 priority
-                className="object-cover"
+                className="object-cover object-top"
                 sizes="(max-width: 1024px) 24rem, 40vw"
               />
             </div>
