@@ -6,6 +6,13 @@ const nextConfig = {
   },
   allowedDevOrigins: ["192.168.1.104", "192.168.1.102"],
   images: {
+    localPatterns: [
+      { pathname: "**", search: "" },
+      {
+        pathname: "/portfolio-image-for-gaziraihan.png",
+        search: "?v=7816ab0",
+      },
+    ],
     remotePatterns: [
       { protocol: "https", hostname: "images.unsplash.com" },
       { protocol: "https", hostname: "github.com" },
